@@ -229,93 +229,129 @@
   -webkit-mask-image: none;
   mask-image: none;
 }
+/* The track starts at the stage origin. Each slot gets native CSS dimensions
+   from the carousel, independent from the screen mockup's transform. */
+.hv .hv-track { top: 0; left: 0 }
+.hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto; container: cover / inline-size }
+.hv .hv-stage__mask > .hv-stage__in { will-change: auto }
 .hv .hv-card {
-  --cr: calc(var(--cw)*.066);
+  --cr: calc(var(--cw)*.073);
   --cp: 0px;
-  --tab-height: calc(var(--cw)*.25);
-  --tab-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M0 13Q0 0 13 0H93C110 0 107 11 124 11H187Q200 11 200 24V50H0Z'/%3E%3C/svg%3E");
+  --tab-height: calc(var(--cw)*.252);
+  --tab-pad: calc(var(--cw)*.07);
+  --tab-icon: max(16px, var(--cw)*var(--icon-ratio,.137));
+  --tab-font: max(12px, var(--cw)*var(--label-ratio,.085));
   background: none;
-  box-shadow: none;
+  box-shadow: 0 2px 6px -4px #17182730;
   transition: translate .4s var(--e-ui);
 }
-.hv .hv-pl__sh { border-radius: calc(var(--cw)*.066) }
+@supports (width: round(nearest, 1px, 1px)) {
+  .hv .hv-card {
+    --tab-height: round(nearest, calc(var(--cw)*.252), 1px);
+    --tab-pad: round(nearest, calc(var(--cw)*.07), 1px);
+    --tab-icon: round(nearest, max(16px, var(--cw)*var(--icon-ratio,.137)), 2px);
+    --tab-font: round(nearest, max(12px, var(--cw)*var(--label-ratio,.085)), 1px);
+  }
+}
+.hv .hv-pl__sh { border-radius: calc(var(--cw)*.073) }
 .hv .hv-card__in {
   outline: 1px solid #ffffff36;
   outline-offset: -1px;
-  box-shadow: 0 2px 6px -4px #17182730;
+  clip-path: inset(0 round var(--cr));
+  overflow: visible;
+  box-shadow: none;
 }
 .hv .hv-chip i, .hv .hv-card__tt { display: none }
 
-/* A shallow frosted pocket. Only the bottom of the artwork diffuses. */
-.hv .hv-card__scrim {
-  inset: auto 0 0;
-  height: var(--tab-height);
-  background: linear-gradient(0deg,#ffffff68,transparent 95%),
-    linear-gradient(125deg,#ffffffba,#ffffff8f 44%,#ffffff5e 76%,#ffffffa1);
-  -webkit-backdrop-filter: blur(14px) saturate(170%);
-  backdrop-filter: blur(14px) saturate(170%);
-  -webkit-mask: var(--tab-shape) center/100% 100% no-repeat;
-  mask: var(--tab-shape) center/100% 100% no-repeat;
-  box-shadow: inset 0 -2px 5px #ffffff42, inset 0 0 0 1px #ffffff50;
-}
-.hv .hv-card__scrim::before {
-  content: "";
+/* Only the translucent pocket samples the artwork. The live label, rim and
+   arrow are separate foreground elements with no filter or image mask. */
+.hv .hv-card__scrim, .hv .hv-card__rim {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg,#ffffffeb,#ffffff78 36%,white 59%,#ffffff97);
-  -webkit-mask: var(--tab-shape) 0 1.4px/100% 100% no-repeat,linear-gradient(white,white);
-  -webkit-mask-composite: xor;
-  mask: var(--tab-shape) 0 1.4px/100% 100% no-repeat,linear-gradient(white,white);
-  mask-composite: exclude;
+  inset: auto 0 0;
+  width: 100%;
+  height: var(--tab-height);
+  pointer-events: none;
 }
+.hv .hv-card__scrim {
+  background:
+    linear-gradient(0deg,#ffffff8a,transparent 82%),
+    linear-gradient(124deg,#ffffffc2,#ffffff80 47%,#ffffff57 72%,#ffffffa6);
+  -webkit-backdrop-filter: blur(13px) saturate(175%);
+  backdrop-filter: blur(13px) saturate(175%);
+  box-shadow: inset 0 -2px 6px #ffffff42, inset 0 -1px 0 #ffffff9e;
+}
+.hv .hv-card__rim { overflow: visible }
 .hv .hv-chip {
-  inset: auto auto 0 calc(var(--cw)*.066);
+  inset: auto auto 0 var(--tab-pad);
   height: calc(var(--tab-height)*.93);
   padding: 0;
-  font-size: min(calc(var(--cw)*.078), 26px);
+  font-size: var(--tab-font);
   font-weight: 500;
-  letter-spacing: -.024em;
-  line-height: 1.1;
+  letter-spacing: -.025em;
+  line-height: 1.15;
   background: none;
   box-shadow: none;
-  color: var(--ink);
+  color: #141416;
 }
 .hv .hv-card__go {
   top: auto;
-  right: calc(var(--cw)*.046);
-  bottom: calc(var(--cw)*.037);
-  width: calc(var(--cw)*.124);
-  height: calc(var(--cw)*.124);
-  background: #17171ce0;
-  color: #fff;
+  right: calc(var(--cw)*.05);
+  bottom: calc((var(--tab-height)*.78 - var(--tab-icon))*.5);
+  width: var(--tab-icon);
+  height: var(--tab-icon);
+  background: #232329;
+  background:
+    linear-gradient(148deg, #ffffff35, transparent 56%),
+    radial-gradient(100% 110% at 15% 0%, color-mix(in srgb, var(--kc) 35%, var(--kb)),transparent 86%),
+    linear-gradient(150deg,var(--kb),var(--ka) 87%);
+  color: white;
   opacity: 1;
   transform: none;
-  box-shadow: inset 0 1px 1px #ffffff4d, 0 1px 2px #15152514;
+  box-shadow: inset 0 1px 1px #ffffff72, inset 0 0 0 1px #ffffff22,
+              0 1px 3px #13131b26, 0 0 0 1px #ffffff7d;
 }
 .hv .hv-card__go .i {
-  width: 61%;
-  height: 61%;
-  stroke-width: 1.55;
+  width: max(12px, var(--tab-icon)*.68);
+  height: max(12px, var(--tab-icon)*.68);
+}
+@supports (width: round(nearest, 1px, 1px)) {
+  .hv .hv-card__go {
+    right: round(nearest, calc(var(--cw)*.05), 1px);
+    bottom: round(nearest, calc((var(--tab-height)*.78 - var(--tab-icon))*.5), 1px);
+  }
+  .hv .hv-card__go .i {
+    width: round(nearest, max(12px, var(--tab-icon)*.68), 2px);
+    height: round(nearest, max(12px, var(--tab-icon)*.68), 2px);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hv .hv-card:hover { translate: 0 -4px }
+  .hv .hv-card__go .i { transition: transform .24s var(--ease-out) }
+  .hv .hv-card:is(:hover, :focus-visible) .hv-card__go .i { transform: translate(1px,-1px) }
 }
 
+/* Below this width the photo is more useful than a cropped name. */
+@container cover (max-width: 97px) {
+  .hv .hv-slot :is(.hv-chip,.hv-card__go,.hv-card__scrim,.hv-card__rim) { display: none }
+}
 /* A partly visible cover gets one detail, aligned to the side facing the screen. */
 .hv [data-peek^="label-"] .hv-card__go,
 .hv [data-peek^="icon-"] .hv-chip,
 .hv [data-peek="sliver"] :is(.hv-chip,.hv-card__go),
-.hv .hv-pl__c :is(.hv-chip,.hv-card__scrim,.hv-card__go) { display: none }
-.hv [data-peek^="label-"] .hv-chip { height: calc(var(--tab-height)*.86) }
+.hv .hv-pl__c :is(.hv-chip,.hv-card__scrim,.hv-card__rim,.hv-card__go) { display: none }
+.hv [data-peek^="label-"] .hv-chip { height: calc(var(--tab-height)*.86); font-size: min(var(--tab-font), calc(var(--cw)*.09)) }
 .hv [data-peek="label-left"] .hv-chip {
   left: auto;
-  right: calc(var(--cw)*.066);
+  right: var(--tab-pad);
 }
-.hv [data-peek^="icon-"] .hv-card__go { bottom: calc(var(--cw)*.047) }
+.hv [data-peek^="icon-"] .hv-card__go { bottom: calc((var(--tab-height)*.86 - var(--tab-icon))*.5) }
 .hv [data-peek="icon-right"] .hv-card__go {
-  left: calc(var(--cw)*.046);
+  left: calc(var(--cw)*.05);
   right: auto;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hv .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__go) { transition: opacity .24s var(--ease-out) }
-  .hv.is-pl .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__go) { opacity: 0 }
+  .hv .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__rim,.hv-card__go) { transition: opacity .24s var(--ease-out) }
+  .hv.is-pl .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__rim,.hv-card__go) { opacity: 0 }
 }
 .hv .hv-cap__go .hv-pill__i { color: inherit; background: transparent }
 .hv .hv-cap__it:not(.is-on) { pointer-events: none }
