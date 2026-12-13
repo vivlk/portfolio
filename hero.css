@@ -73,8 +73,8 @@
   .hv.is-in .hv__bg { opacity: .38 }
 }
 
-/* Only the floating controls use a glass material. */
-.hv :is(.hv-hbar, .hv-seg, .hv-rb) {
+/* Floating controls */
+.hv :is(.hv-hbar, .hv-seg, .hv-rb, .hv-now) {
   background: linear-gradient(155deg, #ffffff50, #ffffff04 52%, #ffffff26), var(--material-ultrathin-tint);
   -webkit-backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
   backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
@@ -223,19 +223,100 @@
 .hv .hv-cases-arrow { width: 16px; height: 16px; transition: transform .22s var(--e-out) }
 .hv .hv__text.is-away * { pointer-events: none }
 
-/* Covers share a quiet edge; the caption belongs to the selected project. */
+/* The images stay opaque right up to the viewport, including the entrance. */
 .hv .hv-stage { --sb: var(--edge); --ctlh: 68px; --stack-tools: 0 }
+.hv .hv-stage__mask, .hv .hv-pl__deck {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
 .hv .hv-card {
-  --cr: calc(var(--cw) * .039);
+  --cr: calc(var(--cw)*.066);
   --cp: 0px;
+  --tab-height: calc(var(--cw)*.25);
+  --tab-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath d='M0 13Q0 0 13 0H93C110 0 107 11 124 11H187Q200 11 200 24V50H0Z'/%3E%3C/svg%3E");
   background: none;
   box-shadow: none;
   transition: translate .4s var(--e-ui);
 }
-.hv .hv-card__in { box-shadow: none; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px }
-.hv .hv-card__scrim, .hv .hv-chip, .hv .hv-card__tt, .hv .hv-card__go { display: none }
-.hv .hv-stage__mask, .hv .hv-pl__deck { mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) }
-.hv .hv-pl__sh { border-radius: calc(var(--cw)*.039) }
+.hv .hv-pl__sh { border-radius: calc(var(--cw)*.066) }
+.hv .hv-card__in {
+  outline: 1px solid #ffffff36;
+  outline-offset: -1px;
+  box-shadow: 0 2px 6px -4px #17182730;
+}
+.hv .hv-chip i, .hv .hv-card__tt { display: none }
+
+/* A shallow frosted pocket. Only the bottom of the artwork diffuses. */
+.hv .hv-card__scrim {
+  inset: auto 0 0;
+  height: var(--tab-height);
+  background: linear-gradient(0deg,#ffffff68,transparent 95%),
+    linear-gradient(125deg,#ffffffba,#ffffff8f 44%,#ffffff5e 76%,#ffffffa1);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-mask: var(--tab-shape) center/100% 100% no-repeat;
+  mask: var(--tab-shape) center/100% 100% no-repeat;
+  box-shadow: inset 0 -2px 5px #ffffff42, inset 0 0 0 1px #ffffff50;
+}
+.hv .hv-card__scrim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,#ffffffeb,#ffffff78 36%,white 59%,#ffffff97);
+  -webkit-mask: var(--tab-shape) 0 1.4px/100% 100% no-repeat,linear-gradient(white,white);
+  -webkit-mask-composite: xor;
+  mask: var(--tab-shape) 0 1.4px/100% 100% no-repeat,linear-gradient(white,white);
+  mask-composite: exclude;
+}
+.hv .hv-chip {
+  inset: auto auto 0 calc(var(--cw)*.066);
+  height: calc(var(--tab-height)*.93);
+  padding: 0;
+  font-size: min(calc(var(--cw)*.078), 26px);
+  font-weight: 500;
+  letter-spacing: -.024em;
+  line-height: 1.1;
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+}
+.hv .hv-card__go {
+  top: auto;
+  right: calc(var(--cw)*.046);
+  bottom: calc(var(--cw)*.037);
+  width: calc(var(--cw)*.124);
+  height: calc(var(--cw)*.124);
+  background: #17171ce0;
+  color: #fff;
+  opacity: 1;
+  transform: none;
+  box-shadow: inset 0 1px 1px #ffffff4d, 0 1px 2px #15152514;
+}
+.hv .hv-card__go .i {
+  width: 61%;
+  height: 61%;
+  stroke-width: 1.55;
+}
+
+/* A partly visible cover gets one detail, aligned to the side facing the screen. */
+.hv [data-peek^="label-"] .hv-card__go,
+.hv [data-peek^="icon-"] .hv-chip,
+.hv [data-peek="sliver"] :is(.hv-chip,.hv-card__go),
+.hv .hv-pl__c :is(.hv-chip,.hv-card__scrim,.hv-card__go) { display: none }
+.hv [data-peek^="label-"] .hv-chip { height: calc(var(--tab-height)*.86) }
+.hv [data-peek="label-left"] .hv-chip {
+  left: auto;
+  right: calc(var(--cw)*.066);
+}
+.hv [data-peek^="icon-"] .hv-card__go { bottom: calc(var(--cw)*.047) }
+.hv [data-peek="icon-right"] .hv-card__go {
+  left: calc(var(--cw)*.046);
+  right: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hv .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__go) { transition: opacity .24s var(--ease-out) }
+  .hv.is-pl .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__go) { opacity: 0 }
+}
 .hv .hv-cap__go .hv-pill__i { color: inherit; background: transparent }
 .hv .hv-cap__it:not(.is-on) { pointer-events: none }
 .hv .hv-cap__go { height: 44px; padding-left: 18px; gap: 5px }
@@ -259,10 +340,9 @@
   padding: 5px 5px 5px 13px;
   text-align: center;
   flex: 0 1 auto;
-  border: 1px solid #14141673;
-  background: #ffffffa8;
-  box-shadow: 0 1px 2px #00000006;
-  transition: border-color .16s, background-color .16s, transform .2s var(--ease-out);
+  border: none;
+  background-color: var(--material-thin-tint);
+  transition: background-color .16s, transform .2s var(--ease-out);
 }
 .hv .hv-now__ic, .hv .hv-now__tx small { display: none }
 .hv .hv-now__go { width: 36px; height: 36px }
@@ -308,7 +388,7 @@
   .hv .hv-hbar__nav a:hover, .hv .hv-hbar__lang:hover { background: #18181c0d; color: var(--ink) }
   .hv .hv-hbar .hv-pill:hover, .hv .hv__cta .hv-pill--ink:hover, .hv .hv-cap__go:hover { background: var(--ink-2) }
   .hv .hv-cases:hover .hv-cases-arrow { transform: translateX(3px) }
-  .hv .hv-now:hover { border-color: var(--ink); background-color: #fff }
+  .hv .hv-now:hover { background-color: #fff }
   .hv .hv__cta .hv-pill:hover .hv-pill__i, .hv .hv-now:hover .hv-now__go { transform: none }
   .hv .hv-rb:hover { background-color: #fff; translate: 0 -1px }
   .hv .hv-seg__b[aria-pressed=false]:hover { color: var(--ink) }
@@ -404,10 +484,10 @@
   .hv .hv-pill:hover .hv-pill__i .i + .i, .hv .hv-now:hover .hv-now__go .i + .i { transform: translate(-24px,24px) }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hv :is(.hv-hbar, .hv-seg, .hv-rb) { background: #fffffff0 }
+  .hv :is(.hv-hbar, .hv-seg, .hv-rb, .hv-now, .hv-card__scrim) { background: #fffffff0 }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .hv :is(.hv-hbar, .hv-seg, .hv-rb) {
+  .hv :is(.hv-hbar, .hv-seg, .hv-rb, .hv-now) {
     background: white;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -416,7 +496,7 @@
   .hv .hv-rb { background: #fff; color: var(--ink) }
   .hv .hv-seg__th { background: #141416; color: white }
   .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
-  .hv .hv-now { background: #fff; border-color: var(--ink) }
+  .hv .hv-card__scrim { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
   .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go { background: var(--ink) }
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after { display: none }
