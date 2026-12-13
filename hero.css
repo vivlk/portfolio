@@ -20,15 +20,25 @@
 .hv .hv__pin { overflow: clip }
 .hv .hv__fg { padding-top: clamp(14px, 2.45svh, 30px) }
 
+/* Keep the middle of the hero light in both rendering modes. */
+.hv .hv__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse 54% 96% at 50% 49%,
+    #ffffffdc 18%, #ffffffb8 46%, #ffffff66 73%, #ffffff36 100%);
+}
+
 /* A stationary grain keeps the fine texture sharp above the low-resolution
    moving colour, but below the heading, controls, covers and device. */
 .hv .hv__bg::after {
   z-index: 2;
-  opacity: .175;
+  opacity: .08;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 1.4 0 0 -.5 .6 1.4 0 0 -.5 .6 1.4 0 0 -.5 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 176px 176px;
   mix-blend-mode: hard-light;
-  -webkit-mask-image: radial-gradient(ellipse 52% 85% at 50% 52%, transparent 28%, #000 100%);
-  mask-image: radial-gradient(ellipse 52% 85% at 50% 52%, transparent 28%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse 54% 96% at 50% 49%, transparent 42%, #000 100%);
+  mask-image: radial-gradient(ellipse 54% 96% at 50% 49%, transparent 42%, #000 100%);
 }
 
 /* When WebGL is unavailable the same two hues crossfade in CSS. */
