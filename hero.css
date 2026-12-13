@@ -234,125 +234,82 @@
 .hv .hv-track { top: 0; left: 0 }
 .hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto; container: cover / inline-size }
 .hv .hv-stage__mask > .hv-stage__in { will-change: auto }
+/* The photo is unbroken from edge to edge. The inset label is painted as
+   one element, without sampling a moving backdrop or masking the image. */
 .hv .hv-card {
-  --cr: calc(var(--cw)*.073);
-  --cp: 0px;
-  --tab-height: calc(var(--cw)*.252);
-  --tab-pad: calc(var(--cw)*.07);
-  --tab-icon: max(16px, var(--cw)*var(--icon-ratio,.137));
-  --tab-font: max(12px, var(--cw)*var(--label-ratio,.085));
-  background: none;
-  box-shadow: 0 2px 6px -4px #17182730;
-  transition: translate .4s var(--e-ui);
+  --inset: max(6px, var(--cw)*.055);
+  --label-size: max(12px, var(--cw)*var(--label-ratio,.083));
+  -webkit-tap-highlight-color: transparent;
 }
 @supports (width: round(nearest, 1px, 1px)) {
   .hv .hv-card {
-    --tab-height: round(nearest, calc(var(--cw)*.252), 1px);
-    --tab-pad: round(nearest, calc(var(--cw)*.07), 1px);
-    --tab-icon: round(nearest, max(16px, var(--cw)*var(--icon-ratio,.137)), 2px);
-    --tab-font: round(nearest, max(12px, var(--cw)*var(--label-ratio,.085)), 1px);
+    --inset: round(nearest, max(6px, var(--cw)*.055), 1px);
+    --label-size: round(nearest, max(12px, var(--cw)*var(--label-ratio,.083)), 1px);
   }
 }
-.hv .hv-pl__sh { border-radius: calc(var(--cw)*.073) }
-.hv .hv-card__in {
-  outline: 1px solid #ffffff36;
-  outline-offset: -1px;
-  clip-path: inset(0 round var(--cr));
-  overflow: visible;
-  box-shadow: none;
-}
-.hv .hv-chip i, .hv .hv-card__tt { display: none }
-
-/* Only the translucent pocket samples the artwork. The live label, rim and
-   arrow are separate foreground elements with no filter or image mask. */
-.hv .hv-card__scrim, .hv .hv-card__rim {
+.hv .hv-card__label {
   position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: var(--tab-height);
+  bottom: var(--inset);
+  left: var(--inset);
+  display: inline-flex;
+  align-items: center;
+  gap: .3em;
+  width: max-content;
+  max-width: calc(100% - 2*var(--inset));
+  padding: .47em .59em .47em .78em;
+  border-radius: 999px;
   pointer-events: none;
-}
-.hv .hv-card__scrim {
-  background:
-    linear-gradient(0deg,#ffffff8a,transparent 82%),
-    linear-gradient(124deg,#ffffffc2,#ffffff80 47%,#ffffff57 72%,#ffffffa6);
-  -webkit-backdrop-filter: blur(13px) saturate(175%);
-  backdrop-filter: blur(13px) saturate(175%);
-  box-shadow: inset 0 -2px 6px #ffffff42, inset 0 -1px 0 #ffffff9e;
-}
-.hv .hv-card__rim { overflow: visible }
-.hv .hv-chip {
-  inset: auto auto 0 var(--tab-pad);
-  height: calc(var(--tab-height)*.93);
-  padding: 0;
-  font-size: var(--tab-font);
+  white-space: nowrap;
+  font-size: var(--label-size);
   font-weight: 500;
   letter-spacing: -.025em;
   line-height: 1.15;
-  background: none;
-  box-shadow: none;
-  color: #141416;
+  color: #fff;
+  background-color: #151519ac;
+  background-image:
+    linear-gradient(122deg,#ffffff26,transparent 50%,#ffffff0d),
+    linear-gradient(30deg,color-mix(in srgb,var(--kb) 45%,transparent),transparent 90%);
+  box-shadow: inset 0 1px 1px #ffffff45, inset 0 0 0 1px #ffffff1a, 0 1px 4px #0001;
 }
-.hv .hv-card__go {
-  top: auto;
-  right: calc(var(--cw)*.05);
-  bottom: calc((var(--tab-height)*.78 - var(--tab-icon))*.5);
-  width: var(--tab-icon);
-  height: var(--tab-icon);
-  background: #232329;
-  background:
-    linear-gradient(148deg, #ffffff35, transparent 56%),
-    radial-gradient(100% 110% at 15% 0%, color-mix(in srgb, var(--kc) 35%, var(--kb)),transparent 86%),
-    linear-gradient(150deg,var(--kb),var(--ka) 87%);
-  color: white;
-  opacity: 1;
-  transform: none;
-  box-shadow: inset 0 1px 1px #ffffff72, inset 0 0 0 1px #ffffff22,
-              0 1px 3px #13131b26, 0 0 0 1px #ffffff7d;
+.hv .hv-card__arrow {
+  flex: none;
+  width: .91em;
+  height: .91em;
+  opacity: .7;
 }
-.hv .hv-card__go .i {
-  width: max(12px, var(--tab-icon)*.68);
-  height: max(12px, var(--tab-icon)*.68);
+.hv [data-before] .hv-card__label { left: auto; right: var(--inset) }
+.hv [data-peek="compact"] .hv-card__label {
+  font-size: clamp(11px, var(--cw)*.071, var(--label-size));
+  padding-inline: .55em;
 }
-@supports (width: round(nearest, 1px, 1px)) {
-  .hv .hv-card__go {
-    right: round(nearest, calc(var(--cw)*.05), 1px);
-    bottom: round(nearest, calc((var(--tab-height)*.78 - var(--tab-icon))*.5), 1px);
-  }
-  .hv .hv-card__go .i {
-    width: round(nearest, max(12px, var(--tab-icon)*.68), 2px);
-    height: round(nearest, max(12px, var(--tab-icon)*.68), 2px);
-  }
+.hv [data-peek="compact"] .hv-card__arrow,
+.hv [data-peek="sliver"] .hv-card__label,
+.hv .hv-pl__c .hv-card__label { display: none }
+@container cover (max-width: 103px) {
+  .hv .hv-card__label { display: none }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hv .hv-card:hover { translate: 0 -4px }
-  .hv .hv-card__go .i { transition: transform .24s var(--ease-out) }
-  .hv .hv-card:is(:hover, :focus-visible) .hv-card__go .i { transform: translate(1px,-1px) }
+@container cover (max-width: 133px) {
+  .hv [data-peek="compact"] .hv-card__label { display: none }
 }
-
-/* Below this width the photo is more useful than a cropped name. */
-@container cover (max-width: 97px) {
-  .hv .hv-slot :is(.hv-chip,.hv-card__go,.hv-card__scrim,.hv-card__rim) { display: none }
+@media (forced-colors: active) {
+  .hv .hv-card__label { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
 }
-/* A partly visible cover gets one detail, aligned to the side facing the screen. */
-.hv [data-peek^="label-"] .hv-card__go,
-.hv [data-peek^="icon-"] .hv-chip,
-.hv [data-peek="sliver"] :is(.hv-chip,.hv-card__go),
-.hv .hv-pl__c :is(.hv-chip,.hv-card__scrim,.hv-card__rim,.hv-card__go) { display: none }
-.hv [data-peek^="label-"] .hv-chip { height: calc(var(--tab-height)*.86); font-size: min(var(--tab-font), calc(var(--cw)*.09)) }
-.hv [data-peek="label-left"] .hv-chip {
-  left: auto;
-  right: var(--tab-pad);
-}
-.hv [data-peek^="icon-"] .hv-card__go { bottom: calc((var(--tab-height)*.86 - var(--tab-icon))*.5) }
-.hv [data-peek="icon-right"] .hv-card__go {
-  left: calc(var(--cw)*.05);
-  right: auto;
+@media (hover: hover) {
+  .hv .hv-card:hover .hv-card__label { background-color: #151519da }
+  .hv .hv-card:hover .hv-card__arrow { opacity: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hv .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__rim,.hv-card__go) { transition: opacity .24s var(--ease-out) }
-  .hv.is-pl .hv-slot :is(.hv-chip,.hv-card__scrim,.hv-card__rim,.hv-card__go) { opacity: 0 }
+  .hv .hv-card { transition: translate .25s var(--ease-out), scale .15s var(--ease-out) }
+  .hv .hv-card:active { scale: .96 }
+  .hv .hv-card__label { transition: opacity .2s var(--ease-out), background-color .15s }
+  .hv.is-pl .hv-slot .hv-card__label { opacity: 0 }
+  @media (hover: hover) {
+    .hv .hv-card:hover { translate: 0 -3px }
+    .hv .hv-card__arrow { transition: translate .2s var(--ease-out), opacity .15s }
+    .hv .hv-card:hover .hv-card__arrow { translate: 1px -1px }
+  }
 }
+
 .hv .hv-cap__go .hv-pill__i { color: inherit; background: transparent }
 .hv .hv-cap__it:not(.is-on) { pointer-events: none }
 .hv .hv-cap__go { height: 44px; padding-left: 18px; gap: 5px }
@@ -520,7 +477,7 @@
   .hv .hv-pill:hover .hv-pill__i .i + .i, .hv .hv-now:hover .hv-now__go .i + .i { transform: translate(-24px,24px) }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hv :is(.hv-hbar, .hv-seg, .hv-rb, .hv-now, .hv-card__scrim) { background: #fffffff0 }
+  .hv :is(.hv-hbar, .hv-seg, .hv-rb, .hv-now) { background: #fffffff0 }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .hv :is(.hv-hbar, .hv-seg, .hv-rb, .hv-now) {
@@ -532,7 +489,7 @@
   .hv .hv-rb { background: #fff; color: var(--ink) }
   .hv .hv-seg__th { background: #141416; color: white }
   .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
-  .hv .hv-card__scrim { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
+  .hv .hv-card__label { background: white; color: var(--ink); box-shadow: none }
   .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go { background: var(--ink) }
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after { display: none }
