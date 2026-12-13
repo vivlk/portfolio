@@ -1,19 +1,84 @@
 /* The opening gallery. All selectors stay inside the pinned hero. */
 .hv {
-  --ink: #171a18;
-  --ink-2: #323831;
-  --mute: #565c57;
-  --lime: #ddfa56;
-  --green: #165c42;
-  --paper: #fafbf8;
+  --ink: #141416;
+  --ink-2: #343439;
+  --mute: #56565b;
+  --paper: #fcfbf9;
+  --case-ink: #134838;
+  --case-tint: #57a37d;
+  --material-ultrathin-tint: rgba(255,255,255,.44);
+  --material-thin-tint: rgba(255,255,255,.60);
+  --material-blur: 20px;
+  --material-saturate: 180%;
+  --shadow-2: 0 2px 8px #0000000f, 0 1px 2px #00000014;
+  --ease-out: cubic-bezier(.23,1,.32,1);
+  --glass-edge: inset 0 1px 1px #fffe, inset 0 0 0 1px #ffffff61, inset 0 -1px 2px #36324613;
   --tools: 48px;
   --edge: clamp(24px, 4.2svh, 52px);
   -webkit-font-smoothing: antialiased;
 }
 .hv .hv__pin { overflow: clip }
 .hv .hv__fg { padding-top: clamp(14px, 2.45svh, 30px) }
-.hv.is-in .hv__bg { opacity: .14 }
+
+/* Each background layer follows the same selection as the device screen.
+   Crossfade just the two painted layers, including on devices without WebGL. */
 .hv .hv__bg::after { opacity: .04 }
+.hv.gl-on .hv-bggl { opacity: .32 }
+.hv .hv-bgcss, .hv.gl-on .hv-bgcss {
+  --crest: min(23svh, 19.5vw);
+  --orb-shift: max(0px, var(--crest) - max(100px, 15svh));
+  inset: -9svh 0 0;
+  z-index: 1;
+  opacity: 1;
+}
+.hv .hv-bgcss__d { animation: none; isolation: isolate }
+.hv .hv-bgcss i {
+  --diameter: min(36vw, 59svh);
+  --offset: 8vw;
+  --wash: 15%;
+  background:
+    radial-gradient(ellipse 52% 56% at 0% 12%, color-mix(in srgb, var(--p1) var(--wash), transparent), transparent 87%),
+    radial-gradient(ellipse 54% 60% at 99% 15%, color-mix(in srgb, var(--p2) var(--wash), transparent), transparent 85%),
+    radial-gradient(ellipse 32% 30% at 50% 62%, color-mix(in srgb, var(--p2) 12%, transparent), transparent 98%);
+  mix-blend-mode: plus-lighter;
+  transition: opacity .86s var(--ease-out);
+}
+.hv.gl-on .hv-bgcss i { --wash: 6% }
+.hv .hv-bgcss i::before, .hv .hv-bgcss i::after {
+  content: "";
+  position: absolute;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  top: calc(100% - var(--crest));
+  border-radius: 50%;
+  --tint: color-mix(in srgb, var(--pigment) 83%, white);
+  --milk: color-mix(in srgb, var(--pigment) 11%, #fffaf7);
+  --depth: color-mix(in srgb, var(--pigment) 73%, #080513);
+  /* Static paper grain over broad, asymmetric pools of colour and a fine rim. */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") 0 0/157px 157px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='wash' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014 .02' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 .23'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wash)'/%3E%3C/svg%3E") 0 0/100% 100%,
+    radial-gradient(circle closest-side, transparent 90%, #ffffff38 96%, transparent 98%, var(--pigment) 105%),
+    radial-gradient(ellipse 19% 5% at 34% 4%, #fff9, transparent 80%),
+    radial-gradient(ellipse 6% 18% at 91% 23%, #ffffffa6, transparent 80%),
+    radial-gradient(ellipse 33% 24% at 24% 20%, var(--milk) 5%, transparent 100%),
+    radial-gradient(ellipse 41% 30% at 83% 44%, var(--milk) 5%, transparent 96%),
+    radial-gradient(ellipse 24% 19% at 73% 10%, var(--pigment) 4%, transparent 94%),
+    radial-gradient(ellipse 31% 29% at 39% 48%, var(--depth) 7%, transparent 99%),
+    radial-gradient(ellipse 31% 12% at 43% 0%, var(--pigment), transparent),
+    linear-gradient(117deg, var(--pigment) 7%, var(--tint) 27%, var(--milk) 75%);
+  background-blend-mode: soft-light, overlay, normal, normal, normal, normal, normal, normal, normal, normal, normal;
+}
+.hv .hv-bgcss i::before { --pigment: var(--p1); left: var(--offset); transform: translateX(-50%) rotate(-11deg) }
+.hv .hv-bgcss i::after { --pigment: var(--p2); right: var(--offset); transform: translateX(50%) rotate(17deg) }
+
+/* Only the floating controls use a glass material. */
+.hv :is(.hv-hbar, .hv-seg, .hv-rb) {
+  background: linear-gradient(155deg, #ffffff50, #ffffff04 52%, #ffffff26), var(--material-ultrathin-tint);
+  -webkit-backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+  backdrop-filter: blur(var(--material-blur)) saturate(var(--material-saturate));
+  box-shadow: var(--glass-edge), 0 6px 20px -7px #16162229, 0 1px 2px #16162214;
+}
 .hv .hv-hbar {
   display: flex;
   justify-content: center;
@@ -22,10 +87,9 @@
   gap: clamp(12px, 1.8vw, 32px);
   height: 58px;
   padding: 6px 6px 6px 15px;
-  background: var(--ink);
-  color: #fff;
+  background-color: var(--material-thin-tint);
+  color: var(--ink);
   border-radius: 999px;
-  box-shadow: 0 2px 3px #1021140d, 0 10px 24px -8px #10211426;
 }
 .hv .hv-hbar__start { gap: 7px }
 .hv .hv-hbar__brand { gap: 6px; font-size: 16px; letter-spacing: -.035em; color: inherit }
@@ -33,11 +97,11 @@
 .hv .hv-mark rect { fill: transparent }
 .hv .hv-mark g { transform: translate(12px,12px) scale(.92) translate(-12px,-12px) }
 .hv .hv-mark path { stroke: currentColor; stroke-width: 2.1 }
-.hv .hv-status { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; align-self: center }
+.hv .hv-status { width: 6px; height: 6px; background: var(--case-ink); border-radius: 50%; align-self: center; transition: background-color .7s }
 .hv .hv-hbar__where { display: none }
 .hv .hv-hbar__nav { background: none; box-shadow: none; gap: 0; padding: 0 }
 .hv .hv-hbar__nav a, .hv .hv-hbar__lang {
-  color: #ededeb;
+  color: var(--ink-2);
   background: transparent;
   box-shadow: none;
   padding: 0 clamp(10px, 1.05vw, 17px);
@@ -64,20 +128,20 @@
   margin: auto;
   inset-block: 0;
   width: 1px;
-  background: #ffffff40;
+  background: #19191d26;
 }
 .hv .hv-pill { box-shadow: none; transition: transform .18s var(--e-out), background-color .2s, color .2s }
-.hv .hv-pill--ink { background: var(--lime); color: var(--ink) }
+.hv .hv-pill--ink { background: var(--ink); color: white }
 .hv .hv-hbar .hv-pill { height: 46px; padding: 0 18px; font-size: 14px; gap: 9px }
-.hv .hv-hbar .hv-pill__i { width: 16px; height: 16px; border-radius: 0; background: none }
-.hv .hv-hbar :focus-visible { outline-color: #fff; outline-offset: 1px }
+.hv .hv-hbar .hv-pill__i { color: inherit; width: 16px; height: 16px; border-radius: 0; background: none }
+.hv :is(button,a):focus-visible { outline: 2px solid #0062ce; outline-offset: 3px }
 
 /* Keep the text above and below the artwork in the original exit sequence. */
 .hv .hv__text { width: 100%; gap: 0; pointer-events: none }
 .hv .hv__h {
   font-size: clamp(44px,min(7.5vw,9.7svh),116px);
-  font-weight: 500;
-  letter-spacing: -.055em;
+  font-weight: 400;
+  letter-spacing: -.052em;
   word-spacing: .023em;
   line-height: 1.04;
   color: var(--ink);
@@ -85,14 +149,7 @@
   pointer-events: auto;
 }
 .hv .hv-wt { padding-right: .04em; margin-right: -.04em }
-.hv .hv-accent {
-  color: var(--green);
-  background: linear-gradient(98deg, transparent 0%, #e8f9a2 96%);
-  background-repeat: no-repeat;
-  background-position: left 64%;
-  background-size: 100% .87em;
-  padding-right: .075em;
-}
+.hv .hv-brm ~ .hv-w .hv-wt { color: #707074 }
 .hv .hv-tail {
   position: absolute;
   inset-inline: 0;
@@ -118,12 +175,20 @@
   display: grid;
   place-items: center;
   height: 100%;
-  background: var(--lime);
+  background: var(--ink);
   border-radius: 999px;
   padding: 0 23px;
   transition: background-color .2s, transform .32s var(--e-out);
 }
-.hv .hv__cta .hv-pill--ink .hv-pill__i { padding: 0; width: auto; aspect-ratio: 1 }
+.hv .hv__cta .hv-pill--ink .hv-pill__i {
+  padding: 0;
+  width: auto;
+  aspect-ratio: 1;
+  background: radial-gradient(ellipse at 30% 5%, #ffffff6b, transparent 62%), var(--case-ink);
+  box-shadow: var(--glass-edge), var(--shadow-2);
+  color: white;
+  transition: background-color .7s, transform .35s var(--ease-out);
+}
 .hv .hv__cta .hv-pill__i .i { width: 18px; height: 18px; margin: -9px 0 0 -9px }
 .hv .hv-cases { padding: 0 5px; background: none; gap: 9px; color: var(--ink) }
 .hv .hv-cases-arrow { width: 16px; height: 16px; transition: transform .22s var(--e-out) }
@@ -142,15 +207,16 @@
 .hv .hv-card__scrim, .hv .hv-chip, .hv .hv-card__tt, .hv .hv-card__go { display: none }
 .hv .hv-stage__mask, .hv .hv-pl__deck { mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) }
 .hv .hv-pl__sh { border-radius: calc(var(--cw)*.039) }
-.hv .hv-cap__go .hv-pill__i { background: transparent }
+.hv .hv-cap__go .hv-pill__i { color: inherit; background: transparent }
 .hv .hv-cap__it:not(.is-on) { pointer-events: none }
 .hv .hv-cap__go { height: 44px; padding-left: 18px; gap: 5px }
 .hv .hv-cap__nm { font-weight: 500; letter-spacing: -.05em }
 .hv .hv-dock { justify-content: space-between; gap: 8px; bottom: calc(var(--sb) + env(safe-area-inset-bottom,0px)) }
-.hv .hv-isl { height: var(--tools); box-shadow: none; background: transparent }
-.hv .hv-seg { padding: 3px; gap: 0; background: #101a130d }
-.hv .hv-seg__th { top: 3px; height: calc(100% - 6px); background: var(--ink); box-shadow: none }
-.hv .hv-seg__b { width: 46px; height: 44px; justify-content: center; padding: 0; color: #545a54 }
+.hv .hv-isl { height: var(--tools) }
+.hv .hv-now, .hv .hv-nav2 { box-shadow: none; background: transparent }
+.hv .hv-seg { padding: 3px; gap: 0 }
+.hv .hv-seg__th { top: 3px; height: calc(100% - 6px); --lens: var(--case-ink) }
+.hv .hv-seg__b { width: 46px; height: 44px; justify-content: center; padding: 0; color: var(--ink-2) }
 .hv .hv-seg__b .i { stroke-width: 1.5 }
 .hv .hv-seg__b[aria-pressed=true] { color: white }
 .hv .hv-seg__b span {
@@ -162,11 +228,17 @@
 .hv .hv-now__go { width: 22px; height: 22px; color: var(--ink); background: none }
 .hv .hv-now__tx b { font-size: 14px; letter-spacing: -.02em }
 .hv .hv-nav2 { display: flex; padding: 0; gap: 0 }
-.hv .hv-rb { width: 46px; height: 46px; background: transparent; box-shadow: none }
+.hv .hv-rb { width: 46px; height: 46px; color: white; --ink: #fff; --lens: var(--case-tint) }
+.hv .hv-rb, .hv .hv-seg__th {
+  background-color: #22232ccc;
+  background-color: color-mix(in srgb, var(--lens) 50%, #0c081ccc);
+  background-image: linear-gradient(147deg, #ffffff69, transparent 55%, #ffffff14);
+  box-shadow: var(--glass-edge), 0 4px 14px -6px #0003;
+  transition: background-color .55s, translate .25s var(--ease-out), transform .3s var(--ease-out);
+}
+.hv .hv-rb .i { width: 19px; height: 19px }
 .hv .hv-rb__ring { inset: 1px; width: 44px; height: 44px }
-.hv .hv-rb--next:has(.is-dim) { box-shadow: inset 0 0 0 1px #171a1824 }
-.hv .hv-rb--prev { box-shadow: inset 0 0 0 1px #171a1824; width: 44px; height: 44px }
-.hv .hv-idx { font-size: 11px; margin: 0 12px; color: var(--mute) }
+.hv .hv-idx { font-size: 11px; margin: 0 12px; color: var(--ink) }
 .hv :is(.hv-pill,.hv-rb,.hv-seg__b,.hv-now) { -webkit-tap-highlight-color: transparent }
 .hv :is(.hv-pill,.hv-rb,.hv-seg__b,.hv-now):active { transform: scale(.96) }
 @media (min-width: 760px) {
@@ -189,10 +261,10 @@
   }
 }
 @media (hover: hover) {
-  .hv .hv-hbar__nav a:hover, .hv .hv-hbar__lang:hover { background: #ffffff1a; color: white }
-  .hv .hv-hbar .hv-pill:hover, .hv .hv__cta .hv-pill--ink:hover > span, .hv .hv-cap__go:hover { background: #cff42f }
+  .hv .hv-hbar__nav a:hover, .hv .hv-hbar__lang:hover { background: #18181c0d; color: var(--ink) }
+  .hv .hv-hbar .hv-pill:hover, .hv .hv__cta .hv-pill--ink:hover > span:first-child, .hv .hv-cap__go:hover { background: var(--ink-2) }
   .hv .hv-cases:hover .hv-cases-arrow { transform: translateX(3px) }
-  .hv .hv-rb:hover { background: #171a180e }
+  .hv .hv-rb:hover { background-color: color-mix(in srgb, var(--lens) 42%, #0c081c); translate: 0 -1px }
   .hv .hv-seg__b[aria-pressed=false]:hover { color: var(--ink) }
 }
 @media (max-width: 999px) {
@@ -205,6 +277,8 @@
 }
 @media (max-width: 759px) {
   .hv { --edge: clamp(12px, 2.6svh, 30px) }
+  .hv .hv-bgcss, .hv.gl-on .hv-bgcss { --orb-shift: 0px }
+  .hv .hv-bgcss i { --diameter: min(62vw, 42svh); --crest: min(23vw, var(--edge) + 59px); --offset: 5vw }
   .hv .hv-stage { --stack-tools: 1; --ctlh: 72px }
   .hv .hv__fg { padding: 14px 14px 0 }
   .hv .hv-hbar { height: 54px; width: min(100%, 400px); gap: 6px; justify-content: space-between; padding: 5px 5px 5px 12px }
@@ -226,8 +300,9 @@
   .hv .hv-idx { display: none }
   .hv .hv-nav2 { gap: 4px }
   .hv .hv-cap__nm { font-size: 30px }
-  .hv .hv-cap__it { gap: 7px }
-  .hv .hv-cap__row { gap: 8px }
+  .hv .hv-cap__it { gap: 7px; grid-template-columns: minmax(0, 1fr) }
+  .hv .hv-cap__row { min-width: 0; max-width: 100%; gap: 8px; font-size: clamp(12px, 3.55vw, 14px) }
+  .hv .hv-cap__tg { white-space: normal; text-wrap: balance; line-height: 1.16 }
 }
 @media (max-width: 374px) {
   .hv .hv__cta { gap: 9px }
@@ -248,6 +323,7 @@
 }
 @media (max-height: 515px) {
   .hv { --edge: 8px }
+  .hv .hv-bgcss i { --crest: min(20svh, 20vw) }
   .hv .hv__fg { padding-top: 5px }
   .hv .hv-hbar { height: 48px; padding-block: 2px }
   .hv .hv-hbar .hv-pill { height: 42px }
@@ -261,13 +337,29 @@
 }
 @media (hover: none) {
   .hv .hv-card:hover { translate: none }
-  .hv .hv-rb { transition: none }
+  .hv .hv-rb { transition: background-color .55s }
   .hv .hv-card:hover .hv-card__in > img,
   .hv .hv-pill:hover .hv-pill__i, .hv .hv-pill:hover .hv-pill__i .i:first-child,
   .hv .hv-now:hover .hv-now__go, .hv .hv-now:hover .hv-now__go .i:first-child,
   .hv .hv-rb:hover .i { transform: none }
   .hv .hv-pill:hover .hv-pill__i .i + .i, .hv .hv-now:hover .hv-now__go .i + .i { transform: translate(-24px,24px) }
 }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .hv :is(.hv-hbar, .hv-seg) { background: #fffffff0 }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .hv :is(.hv-hbar, .hv-seg, .hv-rb) {
+    background: white;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px var(--mute);
+  }
+  .hv .hv-rb, .hv .hv-seg__th { background: #141416; color: white }
+  .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
+  .hv .hv__cta .hv-pill--ink .hv-pill__i { background: var(--ink) }
+}
 @media (prefers-reduced-motion: reduce) {
+  .hv .hv-bgcss i, .hv .hv-status, .hv .hv__cta .hv-pill--ink .hv-pill__i,
+  .hv .hv-card, .hv .hv-rb, .hv .hv-bggl { transition: none }
   .hv .hv__bg, .hv .hv-pill, .hv .hv-pill *, .hv .hv-seg *, .hv .hv-rb * { transition: none }
 }
