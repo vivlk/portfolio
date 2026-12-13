@@ -25,52 +25,23 @@
 .hv .hv__bg::after { opacity: .04 }
 .hv.gl-on .hv-bggl { opacity: .32 }
 .hv .hv-bgcss, .hv.gl-on .hv-bgcss {
-  --crest: min(23svh, 19.5vw);
-  --orb-shift: max(0px, var(--crest) - max(100px, 15svh));
-  inset: -9svh 0 0;
+  --orb-shift: -3svh;
+  inset: 0 0 -3svh;
   z-index: 1;
   opacity: 1;
 }
 .hv .hv-bgcss__d { animation: none; isolation: isolate }
 .hv .hv-bgcss i {
-  --diameter: min(36vw, 59svh);
-  --offset: 8vw;
-  --wash: 15%;
+  --wash: 13%;
   background:
-    radial-gradient(ellipse 52% 56% at 0% 12%, color-mix(in srgb, var(--p1) var(--wash), transparent), transparent 87%),
-    radial-gradient(ellipse 54% 60% at 99% 15%, color-mix(in srgb, var(--p2) var(--wash), transparent), transparent 85%),
-    radial-gradient(ellipse 32% 30% at 50% 62%, color-mix(in srgb, var(--p2) 12%, transparent), transparent 98%);
+    radial-gradient(ellipse 52% 56% at 0% 6%, color-mix(in srgb, var(--p1) var(--wash), transparent), transparent 86%),
+    radial-gradient(ellipse 54% 60% at 99% 7%, color-mix(in srgb, var(--p2) var(--wash), transparent), transparent 85%),
+    radial-gradient(ellipse 32% 28% at 38% 56%, color-mix(in srgb, var(--p1) 15%, transparent), transparent 92%),
+    radial-gradient(ellipse 33% 29% at 62% 55%, color-mix(in srgb, var(--p2) 23%, transparent), transparent 94%);
   mix-blend-mode: plus-lighter;
   transition: opacity .86s var(--ease-out);
 }
-.hv.gl-on .hv-bgcss i { --wash: 6% }
-.hv .hv-bgcss i::before, .hv .hv-bgcss i::after {
-  content: "";
-  position: absolute;
-  width: var(--diameter);
-  aspect-ratio: 1;
-  top: calc(100% - var(--crest));
-  border-radius: 50%;
-  --tint: color-mix(in srgb, var(--pigment) 83%, white);
-  --milk: color-mix(in srgb, var(--pigment) 11%, #fffaf7);
-  --depth: color-mix(in srgb, var(--pigment) 73%, #080513);
-  /* Static paper grain over broad, asymmetric pools of colour and a fine rim. */
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") 0 0/157px 157px,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='wash' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.014 .02' numOctaves='4' seed='9'/%3E%3CfeColorMatrix values='2 0 0 0 -.5 2 0 0 0 -.5 2 0 0 0 -.5 0 0 0 0 .23'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wash)'/%3E%3C/svg%3E") 0 0/100% 100%,
-    radial-gradient(circle closest-side, transparent 90%, #ffffff38 96%, transparent 98%, var(--pigment) 105%),
-    radial-gradient(ellipse 19% 5% at 34% 4%, #fff9, transparent 80%),
-    radial-gradient(ellipse 6% 18% at 91% 23%, #ffffffa6, transparent 80%),
-    radial-gradient(ellipse 33% 24% at 24% 20%, var(--milk) 5%, transparent 100%),
-    radial-gradient(ellipse 41% 30% at 83% 44%, var(--milk) 5%, transparent 96%),
-    radial-gradient(ellipse 24% 19% at 73% 10%, var(--pigment) 4%, transparent 94%),
-    radial-gradient(ellipse 31% 29% at 39% 48%, var(--depth) 7%, transparent 99%),
-    radial-gradient(ellipse 31% 12% at 43% 0%, var(--pigment), transparent),
-    linear-gradient(117deg, var(--pigment) 7%, var(--tint) 27%, var(--milk) 75%);
-  background-blend-mode: soft-light, overlay, normal, normal, normal, normal, normal, normal, normal, normal, normal;
-}
-.hv .hv-bgcss i::before { --pigment: var(--p1); left: var(--offset); transform: translateX(-50%) rotate(-11deg) }
-.hv .hv-bgcss i::after { --pigment: var(--p2); right: var(--offset); transform: translateX(50%) rotate(17deg) }
+.hv.gl-on .hv-bgcss i { --wash: 5% }
 
 /* Only the floating controls use a glass material. */
 .hv :is(.hv-hbar, .hv-seg, .hv-rb) {
@@ -170,26 +141,54 @@
 .hv .hv__cta { margin: 0; gap: 26px; flex-wrap: nowrap }
 .hv .hv__cta .hv-mk { padding: 6px; margin: -6px }
 .hv .hv__cta .hv-pill { height: 52px; font-size: 15px; letter-spacing: -.02em }
-.hv .hv__cta .hv-pill--ink { padding: 0; gap: 2px; background: none }
-.hv .hv__cta .hv-pill--ink > span {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  background: var(--ink);
-  border-radius: 999px;
-  padding: 0 23px;
-  transition: background-color .2s, transform .32s var(--e-out);
+.hv .hv__cta .hv-pill--ink { padding: 5px 5px 5px 22px; gap: 16px }
+.hv .hv__cta .hv-pill--ink .hv-pill__i { width: auto; height: 100%; aspect-ratio: 1 }
+
+/* The project palette lives inside the two action buttons. The paint and
+   the glass stay still as the arrow moves, and each tint can fade independently. */
+.hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go {
+  color: #fff;
+  background: var(--case-ink);
+  isolation: isolate;
+  box-shadow: inset 0 0 0 1px #0001;
+  transition: background-color .7s, transform .26s var(--ease-out);
 }
-.hv .hv__cta .hv-pill--ink .hv-pill__i {
-  padding: 0;
-  width: auto;
-  aspect-ratio: 1;
-  background: radial-gradient(ellipse at 30% 5%, #ffffff6b, transparent 62%), var(--case-ink);
-  box-shadow: var(--glass-edge), var(--shadow-2);
-  color: white;
-  transition: background-color .7s, transform .35s var(--ease-out);
+.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
+.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
 }
-.hv .hv__cta .hv-pill__i .i { width: 18px; height: 18px; margin: -9px 0 0 -9px }
+.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before {
+  inset: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") 0 0/106px 106px,
+    radial-gradient(circle closest-side, transparent 75%, #fffa 95%, transparent),
+    radial-gradient(ellipse 64% 38% at 24% 17%, #fffef9eb, transparent 96%),
+    radial-gradient(ellipse 42% 60% at 88% 86%, #fffbf6ed, transparent),
+    radial-gradient(ellipse 53% 54% at 29% 69%, #16112a59, transparent),
+    linear-gradient(132deg, #fff4, transparent 46%, #fff8),
+    var(--case-tint);
+  background-blend-mode: overlay, normal, normal, normal, normal, normal, normal;
+  -webkit-mask-image: linear-gradient(38deg, #0004, #000 80%);
+  mask-image: linear-gradient(38deg, #0004, #000 80%);
+  transition: background-color .7s;
+}
+.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after {
+  inset: 16%;
+  background: linear-gradient(145deg, #ffffff40, transparent 55%), #10121e63;
+  -webkit-backdrop-filter: blur(4px) saturate(160%);
+  backdrop-filter: blur(4px) saturate(160%);
+  box-shadow: inset 0 1px 1px #ffffff94, 0 1px 3px #0001;
+}
+.hv .hv__cta .hv-pill__i .i, .hv .hv-now__go .i {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  stroke-width: 2;
+  z-index: 1;
+}
 .hv .hv-cases { padding: 0 5px; background: none; gap: 9px; color: var(--ink) }
 .hv .hv-cases-arrow { width: 16px; height: 16px; transition: transform .22s var(--e-out) }
 .hv .hv__text.is-away * { pointer-events: none }
@@ -213,7 +212,7 @@
 .hv .hv-cap__nm { font-weight: 500; letter-spacing: -.05em }
 .hv .hv-dock { justify-content: space-between; gap: 8px; bottom: calc(var(--sb) + env(safe-area-inset-bottom,0px)) }
 .hv .hv-isl { height: var(--tools) }
-.hv .hv-now, .hv .hv-nav2 { box-shadow: none; background: transparent }
+.hv .hv-nav2 { box-shadow: none; background: transparent }
 .hv .hv-seg { padding: 3px; gap: 0 }
 .hv .hv-seg__th { top: 3px; height: calc(100% - 6px); --lens: var(--case-ink) }
 .hv .hv-seg__b { width: 46px; height: 44px; justify-content: center; padding: 0; color: var(--ink-2) }
@@ -223,18 +222,34 @@
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
-.hv .hv-now { width: auto; justify-content: center; gap: 4px; padding: 0 8px; flex: 0 1 auto }
+.hv .hv-now {
+  width: 144px;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 5px 5px 13px;
+  text-align: center;
+  flex: 0 1 auto;
+  border: 1px solid #14141673;
+  background: #ffffffa8;
+  box-shadow: 0 1px 2px #00000006;
+  transition: border-color .16s, background-color .16s, transform .2s var(--ease-out);
+}
 .hv .hv-now__ic, .hv .hv-now__tx small { display: none }
-.hv .hv-now__go { width: 22px; height: 22px; color: var(--ink); background: none }
+.hv .hv-now__go { width: 36px; height: 36px }
 .hv .hv-now__tx b { font-size: 14px; letter-spacing: -.02em }
 .hv .hv-nav2 { display: flex; padding: 0; gap: 0 }
-.hv .hv-rb { width: 46px; height: 46px; color: white; --ink: #fff; --lens: var(--case-tint) }
-.hv .hv-rb, .hv .hv-seg__th {
+.hv .hv-rb {
+  width: 46px;
+  height: 46px;
+  color: var(--ink);
+  transition: background-color .18s, translate .25s var(--ease-out), transform .2s var(--ease-out);
+}
+.hv .hv-seg__th {
   background-color: #22232ccc;
   background-color: color-mix(in srgb, var(--lens) 50%, #0c081ccc);
   background-image: linear-gradient(147deg, #ffffff69, transparent 55%, #ffffff14);
   box-shadow: var(--glass-edge), 0 4px 14px -6px #0003;
-  transition: background-color .55s, translate .25s var(--ease-out), transform .3s var(--ease-out);
+  transition: background-color .55s, transform .3s var(--ease-out);
 }
 .hv .hv-rb .i { width: 19px; height: 19px }
 .hv .hv-rb__ring { inset: 1px; width: 44px; height: 44px }
@@ -246,15 +261,14 @@
   /* Use the existing case link as a focus target on the preview. */
   .hv .hv-cap:not(.is-on) + .hv-stage .hv-now {
     bottom: calc(var(--case-offset) - var(--tools) / 2);
-    background: var(--ink);
-    box-shadow: 0 2px 6px #0001, 0 10px 24px #0002;
-    padding-inline: 18px 12px;
-    color: white;
+    width: auto;
+    padding-left: 17px;
+    background: #fffffff5;
+    box-shadow: 0 0 0 1px #ffffffb3, 0 3px 14px #0002;
     transition: opacity .16s ease-out;
     pointer-events: none;
     opacity: 0;
   }
-  .hv .hv-cap:not(.is-on) + .hv-stage .hv-now__go { color: white }
   .hv .hv-cap:not(.is-on) + .hv-stage .hv-now:focus-visible { opacity: 1; outline-color: white }
   @media (hover: hover) {
     .hv .hv-cap:not(.is-on) + .hv-stage:has(.hv-scrn:hover) .hv-now { opacity: 1 }
@@ -262,9 +276,11 @@
 }
 @media (hover: hover) {
   .hv .hv-hbar__nav a:hover, .hv .hv-hbar__lang:hover { background: #18181c0d; color: var(--ink) }
-  .hv .hv-hbar .hv-pill:hover, .hv .hv__cta .hv-pill--ink:hover > span:first-child, .hv .hv-cap__go:hover { background: var(--ink-2) }
+  .hv .hv-hbar .hv-pill:hover, .hv .hv__cta .hv-pill--ink:hover, .hv .hv-cap__go:hover { background: var(--ink-2) }
   .hv .hv-cases:hover .hv-cases-arrow { transform: translateX(3px) }
-  .hv .hv-rb:hover { background-color: color-mix(in srgb, var(--lens) 42%, #0c081c); translate: 0 -1px }
+  .hv .hv-now:hover { border-color: var(--ink); background-color: #fff }
+  .hv .hv__cta .hv-pill:hover .hv-pill__i, .hv .hv-now:hover .hv-now__go { transform: none }
+  .hv .hv-rb:hover { background-color: #fff; translate: 0 -1px }
   .hv .hv-seg__b[aria-pressed=false]:hover { color: var(--ink) }
 }
 @media (max-width: 999px) {
@@ -277,8 +293,6 @@
 }
 @media (max-width: 759px) {
   .hv { --edge: clamp(12px, 2.6svh, 30px) }
-  .hv .hv-bgcss, .hv.gl-on .hv-bgcss { --orb-shift: 0px }
-  .hv .hv-bgcss i { --diameter: min(62vw, 42svh); --crest: min(23vw, var(--edge) + 59px); --offset: 5vw }
   .hv .hv-stage { --stack-tools: 1; --ctlh: 72px }
   .hv .hv__fg { padding: 14px 14px 0 }
   .hv .hv-hbar { height: 54px; width: min(100%, 400px); gap: 6px; justify-content: space-between; padding: 5px 5px 5px 12px }
@@ -291,11 +305,15 @@
   .hv .hv-tail { gap: 18px }
   .hv .hv__cta { gap: 16px }
   .hv .hv__cta .hv-pill { height: 48px; font-size: 14px }
-  .hv .hv__cta .hv-pill--ink > span { padding-inline: 17px }
+  /* The case link is always visible in this layout. Keep one coloured arrow. */
+  .hv .hv__cta .hv-pill--ink { padding: 0 16px 0 20px; gap: 10px }
+  .hv .hv__cta .hv-pill--ink .hv-pill__i { width: 18px; height: 18px; background: none; box-shadow: none }
+  .hv .hv__cta .hv-pill--ink .hv-pill__i::before,
+  .hv .hv__cta .hv-pill--ink .hv-pill__i::after { display: none }
   .hv .hv-cases { gap: 6px }
   .hv .hv-dock { padding: 0 14px; gap: 4px }
   .hv .hv-seg__b { width: 44px }
-  .hv .hv-now { min-width: 0; padding: 0 }
+  .hv .hv-now { width: 134px; min-width: 0; gap: 6px; padding-inline: 11px 5px }
   .hv .hv-now__tx b { font-size: 13px }
   .hv .hv-idx { display: none }
   .hv .hv-nav2 { gap: 4px }
@@ -307,11 +325,23 @@
 @media (max-width: 374px) {
   .hv .hv__cta { gap: 9px }
   .hv .hv__cta .hv-pill { height: 44px; font-size: 13px }
-  .hv .hv__cta .hv-pill--ink > span { padding-inline: 12px }
+  .hv .hv__cta .hv-pill--ink { padding-left: 15px; gap: 10px }
   .hv .hv-hbar .hv-pill { padding-inline: 12px }
   .hv .hv-hbar__start { gap: 3px }
   .hv .hv-mark { width: 26px }
-  .hv .hv-dock { padding-inline: 9px }
+  .hv .hv-dock { padding-inline: 8px }
+  .hv .hv-now { width: 116px; height: 44px; padding-inline: 9px 4px; gap: 4px }
+  .hv .hv-now__go { width: 32px; height: 32px }
+  .hv .hv-now__tx b { font-size: 12px }
+}
+@media (max-width: 350px) {
+  .hv .hv-dock { padding-inline: 5px; gap: 2px }
+  .hv .hv-rb { width: 44px; height: 44px }
+  .hv .hv-rb__ring { inset: 0 }
+  .hv .hv-nav2 { gap: 2px }
+  .hv .hv-now { padding-inline: 7px 4px; gap: 2px }
+  .hv .hv-now__go { width: 28px; height: 28px }
+  .hv .hv-now__go .i { width: 16px; height: 16px; margin: -8px 0 0 -8px }
 }
 @media (max-height: 680px) {
   .hv { --edge: 14px }
@@ -323,7 +353,6 @@
 }
 @media (max-height: 515px) {
   .hv { --edge: 8px }
-  .hv .hv-bgcss i { --crest: min(20svh, 20vw) }
   .hv .hv__fg { padding-top: 5px }
   .hv .hv-hbar { height: 48px; padding-block: 2px }
   .hv .hv-hbar .hv-pill { height: 42px }
@@ -337,7 +366,7 @@
 }
 @media (hover: none) {
   .hv .hv-card:hover { translate: none }
-  .hv .hv-rb { transition: background-color .55s }
+  .hv .hv-rb { transition: transform .18s var(--ease-out) }
   .hv .hv-card:hover .hv-card__in > img,
   .hv .hv-pill:hover .hv-pill__i, .hv .hv-pill:hover .hv-pill__i .i:first-child,
   .hv .hv-now:hover .hv-now__go, .hv .hv-now:hover .hv-now__go .i:first-child,
@@ -345,7 +374,7 @@
   .hv .hv-pill:hover .hv-pill__i .i + .i, .hv .hv-now:hover .hv-now__go .i + .i { transform: translate(-24px,24px) }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .hv :is(.hv-hbar, .hv-seg) { background: #fffffff0 }
+  .hv :is(.hv-hbar, .hv-seg, .hv-rb) { background: #fffffff0 }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .hv :is(.hv-hbar, .hv-seg, .hv-rb) {
@@ -354,12 +383,17 @@
     backdrop-filter: none;
     box-shadow: inset 0 0 0 1px var(--mute);
   }
-  .hv .hv-rb, .hv .hv-seg__th { background: #141416; color: white }
+  .hv .hv-rb { background: #fff; color: var(--ink) }
+  .hv .hv-seg__th { background: #141416; color: white }
   .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
-  .hv .hv__cta .hv-pill--ink .hv-pill__i { background: var(--ink) }
+  .hv .hv-now { background: #fff; border-color: var(--ink) }
+  .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go { background: var(--ink) }
+  .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
+  .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   .hv .hv-bgcss i, .hv .hv-status, .hv .hv__cta .hv-pill--ink .hv-pill__i,
-  .hv .hv-card, .hv .hv-rb, .hv .hv-bggl { transition: none }
+  .hv .hv-card, .hv .hv-rb, .hv .hv-bggl, .hv .hv-now, .hv .hv-now__go,
+  .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before { transition: none }
   .hv .hv__bg, .hv .hv-pill, .hv .hv-pill *, .hv .hv-seg *, .hv .hv-rb * { transition: none }
 }
