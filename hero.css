@@ -234,79 +234,71 @@
 .hv .hv-track { top: 0; left: 0 }
 .hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto; container: cover / inline-size }
 .hv .hv-stage__mask > .hv-stage__in { will-change: auto }
-/* The photo is unbroken from edge to edge. The inset label is painted as
-   one element, without sampling a moving backdrop or masking the image. */
+/* Keep both details away from the border, with no filter on moving artwork. */
 .hv .hv-card {
-  --inset: max(6px, var(--cw)*.055);
-  --label-size: max(12px, var(--cw)*var(--label-ratio,.083));
+  --seen: calc(var(--cw) * var(--visible-fraction,1));
+  --gap-size: max(5px, var(--seen)*.06);
+  --type-size: min(max(11px, var(--cw)*var(--label-ratio,.069)), max(10px, var(--seen)*.116));
+  --inset: var(--gap-size);
+  --label-size: var(--type-size);
   -webkit-tap-highlight-color: transparent;
 }
 @supports (width: round(nearest, 1px, 1px)) {
   .hv .hv-card {
-    --inset: round(nearest, max(6px, var(--cw)*.055), 1px);
-    --label-size: round(nearest, max(12px, var(--cw)*var(--label-ratio,.083)), 1px);
+    --inset: round(nearest, var(--gap-size), 1px);
+    --label-size: round(nearest, var(--type-size), 1px);
   }
 }
-.hv .hv-card__label {
+.hv .hv-card__label, .hv .hv-card__mark {
   position: absolute;
-  bottom: var(--inset);
-  left: var(--inset);
-  display: inline-flex;
-  align-items: center;
-  gap: .3em;
-  width: max-content;
-  max-width: calc(100% - 2*var(--inset));
-  padding: .47em .59em .47em .78em;
-  border-radius: 999px;
   pointer-events: none;
+  color: #fff;
+}
+.hv .hv-card__label {
+  top: var(--inset);
+  left: calc(var(--cut-left,0%) + var(--inset));
+  width: max-content;
   white-space: nowrap;
+  padding: .425em .74em;
   font-size: var(--label-size);
   font-weight: 500;
-  letter-spacing: -.025em;
+  letter-spacing: -.015em;
   line-height: 1.15;
-  color: #fff;
-  background-color: #151519ac;
+  border-radius: 999px;
+  background-color: #111116a8;
   background-image:
-    linear-gradient(122deg,#ffffff26,transparent 50%,#ffffff0d),
-    linear-gradient(30deg,color-mix(in srgb,var(--kb) 45%,transparent),transparent 90%);
-  box-shadow: inset 0 1px 1px #ffffff45, inset 0 0 0 1px #ffffff1a, 0 1px 4px #0001;
+    linear-gradient(120deg,#ffffff20,transparent 58%,#ffffff0b),
+    linear-gradient(24deg,color-mix(in srgb,var(--kb) 32%,transparent),transparent 90%);
+  box-shadow: inset 0 1px 1px #ffffff42, inset 0 0 0 1px #ffffff12;
 }
-.hv .hv-card__arrow {
-  flex: none;
-  width: .91em;
-  height: .91em;
-  opacity: .7;
+.hv .hv-card__mark {
+  bottom: calc(var(--inset) + 2px);
+  right: calc(var(--cut-right,0%) + var(--inset) + 2px);
+  font: 500 max(9px, var(--label-size)*.8)/1 var(--fm);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+  opacity: .76;
 }
-.hv [data-before] .hv-card__label { left: auto; right: var(--inset) }
-.hv [data-peek="compact"] .hv-card__label {
-  font-size: clamp(11px, var(--cw)*.071, var(--label-size));
-  padding-inline: .55em;
-}
-.hv [data-peek="compact"] .hv-card__arrow,
-.hv [data-peek="sliver"] .hv-card__label,
-.hv .hv-pl__c .hv-card__label { display: none }
+.hv [data-sliver] :is(.hv-card__label,.hv-card__mark),
+.hv .hv-pl__c :is(.hv-card__label,.hv-card__mark) { display: none }
 @container cover (max-width: 103px) {
-  .hv .hv-card__label { display: none }
-}
-@container cover (max-width: 133px) {
-  .hv [data-peek="compact"] .hv-card__label { display: none }
+  .hv :is(.hv-card__label,.hv-card__mark) { display: none }
 }
 @media (forced-colors: active) {
   .hv .hv-card__label { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
 }
 @media (hover: hover) {
-  .hv .hv-card:hover .hv-card__label { background-color: #151519da }
-  .hv .hv-card:hover .hv-card__arrow { opacity: 1 }
+  .hv .hv-card:hover .hv-card__label { background-color: #151519ce }
+  .hv .hv-card:hover .hv-card__mark { opacity: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hv .hv-card { transition: translate .25s var(--ease-out), scale .15s var(--ease-out) }
   .hv .hv-card:active { scale: .96 }
   .hv .hv-card__label { transition: opacity .2s var(--ease-out), background-color .15s }
-  .hv.is-pl .hv-slot .hv-card__label { opacity: 0 }
+  .hv .hv-card__mark { transition: opacity .18s }
+  .hv.is-pl .hv-slot :is(.hv-card__label,.hv-card__mark) { opacity: 0 }
   @media (hover: hover) {
     .hv .hv-card:hover { translate: 0 -3px }
-    .hv .hv-card__arrow { transition: translate .2s var(--ease-out), opacity .15s }
-    .hv .hv-card:hover .hv-card__arrow { translate: 1px -1px }
   }
 }
 
