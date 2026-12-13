@@ -1,0 +1,273 @@
+/* The opening gallery. All selectors stay inside the pinned hero. */
+.hv {
+  --ink: #171a18;
+  --ink-2: #323831;
+  --mute: #565c57;
+  --lime: #ddfa56;
+  --green: #165c42;
+  --paper: #fafbf8;
+  --tools: 48px;
+  --edge: clamp(24px, 4.2svh, 52px);
+  -webkit-font-smoothing: antialiased;
+}
+.hv .hv__pin { overflow: clip }
+.hv .hv__fg { padding-top: clamp(14px, 2.45svh, 30px) }
+.hv.is-in .hv__bg { opacity: .14 }
+.hv .hv__bg::after { opacity: .04 }
+.hv .hv-hbar {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  gap: clamp(12px, 1.8vw, 32px);
+  height: 58px;
+  padding: 6px 6px 6px 15px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 2px 3px #1021140d, 0 10px 24px -8px #10211426;
+}
+.hv .hv-hbar__start { gap: 7px }
+.hv .hv-hbar__brand { gap: 6px; font-size: 16px; letter-spacing: -.035em; color: inherit }
+.hv .hv-mark { width: 31px; height: 31px; margin-left: -3px }
+.hv .hv-mark rect { fill: transparent }
+.hv .hv-mark g { transform: translate(12px,12px) scale(.92) translate(-12px,-12px) }
+.hv .hv-mark path { stroke: currentColor; stroke-width: 2.1 }
+.hv .hv-status { width: 6px; height: 6px; background: var(--lime); border-radius: 50%; align-self: center }
+.hv .hv-hbar__where { display: none }
+.hv .hv-hbar__nav { background: none; box-shadow: none; gap: 0; padding: 0 }
+.hv .hv-hbar__nav a, .hv .hv-hbar__lang {
+  color: #ededeb;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 clamp(10px, 1.05vw, 17px);
+  font-size: 14px;
+  font-weight: 400;
+  height: 44px;
+  transition: background-color .18s, color .18s;
+}
+.hv .hv-hbar__end { gap: 6px }
+.hv .hv-hbar__lang {
+  display: inline-grid;
+  padding: 0;
+  width: 44px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  position: relative;
+}
+.hv .hv-hbar__lang::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  height: 16px;
+  margin: auto;
+  inset-block: 0;
+  width: 1px;
+  background: #ffffff40;
+}
+.hv .hv-pill { box-shadow: none; transition: transform .18s var(--e-out), background-color .2s, color .2s }
+.hv .hv-pill--ink { background: var(--lime); color: var(--ink) }
+.hv .hv-hbar .hv-pill { height: 46px; padding: 0 18px; font-size: 14px; gap: 9px }
+.hv .hv-hbar .hv-pill__i { width: 16px; height: 16px; border-radius: 0; background: none }
+.hv .hv-hbar :focus-visible { outline-color: #fff; outline-offset: 1px }
+
+/* Keep the text above and below the artwork in the original exit sequence. */
+.hv .hv__text { width: 100%; gap: 0; pointer-events: none }
+.hv .hv__h {
+  font-size: clamp(44px,min(7.5vw,9.7svh),116px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  word-spacing: .023em;
+  line-height: 1.04;
+  color: var(--ink);
+  text-wrap: balance;
+  pointer-events: auto;
+}
+.hv .hv-wt { padding-right: .04em; margin-right: -.04em }
+.hv .hv-accent {
+  color: var(--green);
+  background: linear-gradient(98deg, transparent 0%, #e8f9a2 96%);
+  background-repeat: no-repeat;
+  background-position: left 64%;
+  background-size: 100% .87em;
+  padding-right: .075em;
+}
+.hv .hv-tail {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px,2.4svh,28px);
+  pointer-events: none;
+}
+.hv #hv-lead { width: min(100%, 490px); pointer-events: auto }
+.hv .hv__lead {
+  max-width: none;
+  font-size: clamp(16px, 1.17vw, 18px);
+  line-height: 1.42;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+  color: var(--mute);
+}
+.hv .hv__cta { margin: 0; gap: 26px; flex-wrap: nowrap }
+.hv .hv__cta .hv-mk { padding: 6px; margin: -6px }
+.hv .hv__cta .hv-pill { height: 52px; font-size: 15px; letter-spacing: -.02em }
+.hv .hv__cta .hv-pill--ink { padding: 0; gap: 2px; background: none }
+.hv .hv__cta .hv-pill--ink > span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--lime);
+  border-radius: 999px;
+  padding: 0 23px;
+  transition: background-color .2s, transform .32s var(--e-out);
+}
+.hv .hv__cta .hv-pill--ink .hv-pill__i { padding: 0; width: auto; aspect-ratio: 1 }
+.hv .hv__cta .hv-pill__i .i { width: 18px; height: 18px; margin: -9px 0 0 -9px }
+.hv .hv-cases { padding: 0 5px; background: none; gap: 9px; color: var(--ink) }
+.hv .hv-cases-arrow { width: 16px; height: 16px; transition: transform .22s var(--e-out) }
+.hv .hv__text.is-away * { pointer-events: none }
+
+/* Covers share a quiet edge; the caption belongs to the selected project. */
+.hv .hv-stage { --sb: var(--edge); --ctlh: 68px; --stack-tools: 0 }
+.hv .hv-card {
+  --cr: calc(var(--cw) * .039);
+  --cp: 0px;
+  background: none;
+  box-shadow: none;
+  transition: translate .4s var(--e-ui);
+}
+.hv .hv-card__in { box-shadow: none; outline: 1px solid oklch(0 0 0 / .1); outline-offset: -1px }
+.hv .hv-card__scrim, .hv .hv-chip, .hv .hv-card__tt, .hv .hv-card__go { display: none }
+.hv .hv-stage__mask, .hv .hv-pl__deck { mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent) }
+.hv .hv-pl__sh { border-radius: calc(var(--cw)*.039) }
+.hv .hv-cap__go .hv-pill__i { background: transparent }
+.hv .hv-cap__it:not(.is-on) { pointer-events: none }
+.hv .hv-cap__go { height: 44px; padding-left: 18px; gap: 5px }
+.hv .hv-cap__nm { font-weight: 500; letter-spacing: -.05em }
+.hv .hv-dock { justify-content: space-between; gap: 8px; bottom: calc(var(--sb) + env(safe-area-inset-bottom,0px)) }
+.hv .hv-isl { height: var(--tools); box-shadow: none; background: transparent }
+.hv .hv-seg { padding: 3px; gap: 0; background: #101a130d }
+.hv .hv-seg__th { top: 3px; height: calc(100% - 6px); background: var(--ink); box-shadow: none }
+.hv .hv-seg__b { width: 46px; height: 44px; justify-content: center; padding: 0; color: #545a54 }
+.hv .hv-seg__b .i { stroke-width: 1.5 }
+.hv .hv-seg__b[aria-pressed=true] { color: white }
+.hv .hv-seg__b span {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.hv .hv-now { width: auto; justify-content: center; gap: 4px; padding: 0 8px; flex: 0 1 auto }
+.hv .hv-now__ic, .hv .hv-now__tx small { display: none }
+.hv .hv-now__go { width: 22px; height: 22px; color: var(--ink); background: none }
+.hv .hv-now__tx b { font-size: 14px; letter-spacing: -.02em }
+.hv .hv-nav2 { display: flex; padding: 0; gap: 0 }
+.hv .hv-rb { width: 46px; height: 46px; background: transparent; box-shadow: none }
+.hv .hv-rb__ring { inset: 1px; width: 44px; height: 44px }
+.hv .hv-rb--next:has(.is-dim) { box-shadow: inset 0 0 0 1px #171a1824 }
+.hv .hv-rb--prev { box-shadow: inset 0 0 0 1px #171a1824; width: 44px; height: 44px }
+.hv .hv-idx { font-size: 11px; margin: 0 12px; color: var(--mute) }
+.hv :is(.hv-pill,.hv-rb,.hv-seg__b,.hv-now) { -webkit-tap-highlight-color: transparent }
+.hv :is(.hv-pill,.hv-rb,.hv-seg__b,.hv-now):active { transform: scale(.96) }
+@media (min-width: 760px) {
+  .hv .hv-now { position: absolute; left: 50%; translate: -50% 0 }
+  /* Use the existing case link as a focus target on the preview. */
+  .hv .hv-cap:not(.is-on) + .hv-stage .hv-now {
+    bottom: calc(var(--case-offset) - var(--tools) / 2);
+    background: var(--ink);
+    box-shadow: 0 2px 6px #0001, 0 10px 24px #0002;
+    padding-inline: 18px 12px;
+    color: white;
+    transition: opacity .16s ease-out;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .hv .hv-cap:not(.is-on) + .hv-stage .hv-now__go { color: white }
+  .hv .hv-cap:not(.is-on) + .hv-stage .hv-now:focus-visible { opacity: 1; outline-color: white }
+  @media (hover: hover) {
+    .hv .hv-cap:not(.is-on) + .hv-stage:has(.hv-scrn:hover) .hv-now { opacity: 1 }
+  }
+}
+@media (hover: hover) {
+  .hv .hv-hbar__nav a:hover, .hv .hv-hbar__lang:hover { background: #ffffff1a; color: white }
+  .hv .hv-hbar .hv-pill:hover, .hv .hv__cta .hv-pill--ink:hover > span, .hv .hv-cap__go:hover { background: #cff42f }
+  .hv .hv-cases:hover .hv-cases-arrow { transform: translateX(3px) }
+  .hv .hv-rb:hover { background: #171a180e }
+  .hv .hv-seg__b[aria-pressed=false]:hover { color: var(--ink) }
+}
+@media (max-width: 999px) {
+  .hv .hv-hbar { gap: 18px }
+  .hv .hv-hbar__lang::before { display: none }
+}
+@media (min-width: 760px) and (max-width: 880px) {
+  .hv .hv-idx { display: none }
+  .hv .hv-nav2 { gap: 4px }
+}
+@media (max-width: 759px) {
+  .hv { --edge: clamp(12px, 2.6svh, 30px) }
+  .hv .hv-stage { --stack-tools: 1; --ctlh: 72px }
+  .hv .hv__fg { padding: 14px 14px 0 }
+  .hv .hv-hbar { height: 54px; width: min(100%, 400px); gap: 6px; justify-content: space-between; padding: 5px 5px 5px 12px }
+  .hv .hv-hbar .hv-pill { height: 44px; font-size: 13px; padding: 0 15px; gap: 6px }
+  .hv .hv-hbar__brand { font-size: 15px; gap: 4px }
+  .hv .hv-hbar__end { gap: 2px }
+  .hv .hv__h { font-size: min(10.1vw, 8.5svh, 64px); letter-spacing: -.05em; line-height: 1.06 }
+  .hv #hv-lead { width: min(100%, 380px) }
+  .hv .hv__lead { font-size: 15px; line-height: 1.38 }
+  .hv .hv-tail { gap: 18px }
+  .hv .hv__cta { gap: 16px }
+  .hv .hv__cta .hv-pill { height: 48px; font-size: 14px }
+  .hv .hv__cta .hv-pill--ink > span { padding-inline: 17px }
+  .hv .hv-cases { gap: 6px }
+  .hv .hv-dock { padding: 0 14px; gap: 4px }
+  .hv .hv-seg__b { width: 44px }
+  .hv .hv-now { min-width: 0; padding: 0 }
+  .hv .hv-now__tx b { font-size: 13px }
+  .hv .hv-idx { display: none }
+  .hv .hv-nav2 { gap: 4px }
+  .hv .hv-cap__nm { font-size: 30px }
+  .hv .hv-cap__it { gap: 7px }
+  .hv .hv-cap__row { gap: 8px }
+}
+@media (max-width: 374px) {
+  .hv .hv__cta { gap: 9px }
+  .hv .hv__cta .hv-pill { height: 44px; font-size: 13px }
+  .hv .hv__cta .hv-pill--ink > span { padding-inline: 12px }
+  .hv .hv-hbar .hv-pill { padding-inline: 12px }
+  .hv .hv-hbar__start { gap: 3px }
+  .hv .hv-mark { width: 26px }
+  .hv .hv-dock { padding-inline: 9px }
+}
+@media (max-height: 680px) {
+  .hv { --edge: 14px }
+  .hv .hv__fg { padding-top: 10px }
+  .hv .hv-tail { gap: 12px }
+  .hv .hv__lead { font-size: 14px }
+  .hv .hv-stage { --ctlh: 58px }
+  .hv .hv__cta .hv-pill { height: 44px }
+}
+@media (max-height: 515px) {
+  .hv { --edge: 8px }
+  .hv .hv__fg { padding-top: 5px }
+  .hv .hv-hbar { height: 48px; padding-block: 2px }
+  .hv .hv-hbar .hv-pill { height: 42px }
+  .hv .hv__h { font-size: min(8.7svh, 7vw); line-height: 1 }
+  .hv #hv-lead { display: none }
+  .hv .hv-tail { gap: 0 }
+  .hv .hv-cap__nm { font-size: 23px }
+  .hv .hv-cap__it { gap: 4px }
+  .hv .hv-cap__row { font-size: 13px; gap: 4px }
+  .hv .hv-cap__go { height: 40px }
+}
+@media (hover: none) {
+  .hv .hv-card:hover { translate: none }
+  .hv .hv-rb { transition: none }
+  .hv .hv-card:hover .hv-card__in > img,
+  .hv .hv-pill:hover .hv-pill__i, .hv .hv-pill:hover .hv-pill__i .i:first-child,
+  .hv .hv-now:hover .hv-now__go, .hv .hv-now:hover .hv-now__go .i:first-child,
+  .hv .hv-rb:hover .i { transform: none }
+  .hv .hv-pill:hover .hv-pill__i .i + .i, .hv .hv-now:hover .hv-now__go .i + .i { transform: translate(-24px,24px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv .hv__bg, .hv .hv-pill, .hv .hv-pill *, .hv .hv-seg *, .hv .hv-rb * { transition: none }
+}
