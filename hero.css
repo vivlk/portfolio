@@ -262,7 +262,7 @@
   top: var(--inset);
   left: calc(var(--cut-left,0%) + var(--inset));
   display: grid;
-  grid-template-columns: var(--tile) minmax(0, 0fr);
+  grid-template-columns: auto minmax(0, 0fr);
   place-items: center;
   height: var(--tile);
   width: max-content;
@@ -278,9 +278,10 @@
 }
 .hv .hv-card__label svg {
   display: block;
-  width: 62%;
-  height: auto;
-  aspect-ratio: 1;
+  box-sizing: border-box;
+  width: var(--tile);
+  height: var(--tile);
+  padding: calc(var(--tile)*.19);
 }
 .hv .hv-card__name {
   justify-self: stretch;
@@ -288,12 +289,14 @@
   overflow: hidden;
   opacity: 0;
   font-size: clamp(10px, var(--cw)*.05, 12px);
-  font-weight: 450;
+  font-weight: 500;
   letter-spacing: -.025em;
   line-height: 1.3;
 }
 .hv .hv-card__name > span {
   display: block;
+  width: max-content;
+  max-width: calc(var(--seen) - 2*var(--inset) - 1.3*var(--tile));
   margin-right: calc(var(--tile)*.3);
   white-space: nowrap;
   overflow: hidden;
@@ -313,13 +316,13 @@
   .hv :is(.hv-card__label,.hv-card__mark) { display: none }
 }
 .hv .hv-card:focus-visible .hv-card__label {
-  grid-template-columns: var(--tile) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   background-color: #111116c4;
 }
 .hv .hv-card:focus-visible .hv-card__name { opacity: 1 }
 @media (hover: hover) and (pointer: fine) {
   .hv .hv-card:hover .hv-card__label {
-    grid-template-columns: var(--tile) minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     background-color: #111116c4;
   }
   .hv .hv-card:hover .hv-card__name,
