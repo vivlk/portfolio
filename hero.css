@@ -232,113 +232,112 @@
 /* The track starts at the stage origin. Each slot gets native CSS dimensions
    from the carousel, independent from the screen mockup's transform. */
 .hv .hv-track { top: 0; left: 0 }
-.hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto; container: cover / inline-size }
+.hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto }
 .hv .hv-stage__mask > .hv-stage__in { will-change: auto }
-/* Compact brand tiles use a tinted surface rather than a backdrop filter
-   on the moving, clipped covers. Only the name track expands. */
+/* Permanent nameplates. The row sets one type size for every visible brand.
+   The coloured lens and the name share an origin, including during a swipe. */
 .hv .hv-card {
-  --seen: calc(var(--cw) * var(--visible-fraction,1));
-  --gap-size: max(5px, var(--seen)*.06);
-  --type-size: min(max(11px, var(--cw)*var(--label-ratio,.069)), max(10px, var(--seen)*.116));
-  --tile-size: clamp(26px, 11px + var(--cw)*.125, 48px);
-  --inset: var(--gap-size);
-  --label-size: var(--type-size);
-  --tile: var(--tile-size);
+  --inset: calc(var(--cw)*.047);
+  --start: calc(var(--cut-left,0%) + var(--inset));
+  --end: calc(var(--cut-right,0%) + var(--inset));
   -webkit-tap-highlight-color: transparent;
 }
-@supports (width: round(nearest, 1px, 1px)) {
-  .hv .hv-card {
-    --inset: round(nearest, var(--gap-size), 1px);
-    --label-size: round(nearest, var(--type-size), 1px);
-    --tile: round(nearest, var(--tile-size), 2px);
-  }
-}
-.hv .hv-card__label, .hv .hv-card__mark {
+.hv .hv-card__label,
+.hv .hv-card__foot {
   position: absolute;
+  left: var(--start);
   pointer-events: none;
-  color: #fff;
 }
 .hv .hv-card__label {
   top: var(--inset);
-  left: calc(var(--cut-left,0%) + var(--inset));
-  display: grid;
-  grid-template-columns: auto minmax(0, 0fr);
-  place-items: center;
-  height: var(--tile);
-  width: max-content;
-  max-width: calc(var(--seen) - 2*var(--inset));
-  border-radius: calc(var(--tile)*.21);
-  background-color: #12121466;
-  background-color: color-mix(in srgb, var(--ka) 38%, transparent);
-  background-image: linear-gradient(140deg, #ffffff1f, #ffffff04 52%, #ffffff14);
-  box-shadow: inset 0 1px 0 #ffffff35, inset 0 0 0 1px #ffffff20;
-}
-.hv :is([data-key="charge"],[data-key="kadr"],[data-key="strata"],[data-key="northwall"]) .hv-card__label {
-  background-color: #ffffff0f;
-}
-.hv .hv-card__label svg {
-  display: block;
-  box-sizing: border-box;
-  width: var(--tile);
-  height: var(--tile);
-  padding: calc(var(--tile)*.19);
-}
-.hv .hv-card__name {
-  justify-self: stretch;
-  min-width: 0;
-  overflow: hidden;
-  opacity: 0;
-  font-size: clamp(10px, var(--cw)*.05, 12px);
-  font-weight: 500;
-  letter-spacing: -.025em;
-  line-height: 1.3;
-}
-.hv .hv-card__name > span {
-  display: block;
-  width: max-content;
-  max-width: calc(var(--seen) - 2*var(--inset) - 1.3*var(--tile));
-  margin-right: calc(var(--tile)*.3);
+  max-width: calc(100% - var(--start) - var(--end));
+  display: inline-flex;
+  align-items: center;
+  padding: .25em .9em .25em .25em;
+  gap: .52em;
+  transform-origin: left top;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: var(--badge-size, 11px);
+  font-weight: 500;
+  letter-spacing: -.026em;
+  line-height: 1.15;
+  color: #141416;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #fffffff7, #ffffffdf);
+  box-shadow: inset 0 0 0 1px #ffffff94, 0 1px 3px #1a10210d;
+}
+.hv .hv-card__emblem {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.74em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #fff;
+  background:
+    radial-gradient(80% 56% at 29% 0%, #ffffff73, transparent 90%),
+    radial-gradient(88% 79% at 82% 110%, var(--light), transparent 94%),
+    linear-gradient(145deg, var(--light), var(--deep) 63%);
+  box-shadow: inset 0 0 0 .6px #00000014, inset 0 -1px 1.5px #1b101229;
+}
+.hv .hv-card__emblem svg {
+  width: 74%;
+  height: 74%;
+}
+.hv .hv-card__name { overflow: hidden; text-overflow: ellipsis }
+.hv .hv-card__in::after {
+  content: "";
+  position: absolute;
+  inset: 62% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, #09091313 30%, #09091372);
+}
+.hv .hv-card__foot {
+  z-index: 1;
+  bottom: calc(var(--inset)*1.32);
+  left: calc(var(--start) + var(--inset)*.33);
+  right: calc(var(--end) + var(--inset)*.33);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .65em;
+  font-size: calc(var(--cw) * var(--label-ratio, .073));
+  line-height: 1.09;
+  letter-spacing: -.028em;
+}
+.hv .hv-card__tag { max-width: 9.25em; text-wrap: balance }
+.hv [data-cropped] .hv-card__foot {
+  font-size: min(calc(var(--cw) * var(--label-ratio, .073)), calc(var(--cw) * var(--visible-fraction,1) * .092));
+}
+.hv [data-cropped] .hv-card__mark { display: none }
+@media (max-width: 385px) {
+  .hv .hv-card { --inset: calc(var(--cw)*.027) }
+  .hv .hv-card__label { padding: .22em .54em .22em .22em; gap: .29em }
+  .hv .hv-card__emblem { width: 1.55em }
 }
 .hv .hv-card__mark {
-  bottom: calc(var(--inset) + 2px);
-  right: calc(var(--cut-right,0%) + var(--inset) + 2px);
-  font: 500 max(9px, var(--label-size)*.8)/1 var(--fm);
+  flex: none;
+  font: 500 .65em/1.26 var(--fm);
   font-variant-numeric: tabular-nums;
   letter-spacing: -.025em;
-  opacity: .76;
+  opacity: .8;
 }
-.hv [data-sliver] :is(.hv-card__label,.hv-card__mark),
-.hv .hv-pl__c :is(.hv-card__label,.hv-card__mark) { display: none }
-@container cover (max-width: 103px) {
-  .hv :is(.hv-card__label,.hv-card__mark) { display: none }
-}
-.hv .hv-card:focus-visible .hv-card__label {
-  grid-template-columns: auto minmax(0, 1fr);
-  background-color: #111116c4;
-}
-.hv .hv-card:focus-visible .hv-card__name { opacity: 1 }
+.hv [data-sliver] :is(.hv-card__label, .hv-card__foot),
+.hv [data-narrow] .hv-card__foot,
+.hv.is-pl .hv-slot :is(.hv-card__label, .hv-card__foot) { opacity: 0 }
+.hv .hv-pl__c :is(.hv-card__label, .hv-card__foot),
+.hv .hv-pl__c .hv-card__in::after { display: none }
 @media (hover: hover) and (pointer: fine) {
-  .hv .hv-card:hover .hv-card__label {
-    grid-template-columns: auto minmax(0, 1fr);
-    background-color: #111116c4;
-  }
-  .hv .hv-card:hover .hv-card__name,
+  .hv .hv-card:hover .hv-card__label { background-color: white }
   .hv .hv-card:hover .hv-card__mark { opacity: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hv .hv-card { transition: translate .25s var(--ease-out), scale .15s var(--ease-out) }
-  .hv .hv-card:active { scale: .96 }
-  .hv .hv-card__label {
-    transition: grid-template-columns .24s var(--ease-out), opacity .2s, background-color .18s;
-  }
-  .hv .hv-card__name { transition: opacity .16s }
+  .hv .hv-card__label, .hv .hv-card__foot { transition: opacity .16s, background-color .16s }
   .hv .hv-card__mark { transition: opacity .18s }
-  .hv.is-pl .hv-slot :is(.hv-card__label,.hv-card__mark) { opacity: 0 }
+  .hv .hv-card__in > img { transition: transform .42s var(--ease-out) }
   @media (hover: hover) and (pointer: fine) {
-    .hv .hv-card:hover { translate: 0 -3px }
+    .hv .hv-card:hover .hv-card__in > img { transform: scale(1.026) }
   }
 }
 .hv .hv-cap__go .hv-pill__i { color: inherit; background: transparent }
@@ -499,7 +498,6 @@
   .hv .hv-cap__go { height: 40px }
 }
 @media (hover: none) {
-  .hv .hv-card:hover { translate: none }
   .hv .hv-rb { transition: transform .18s var(--ease-out) }
   .hv .hv-card:hover .hv-card__in > img,
   .hv .hv-pill:hover .hv-pill__i, .hv .hv-pill:hover .hv-pill__i .i:first-child,
@@ -520,7 +518,8 @@
   .hv .hv-rb { background: #fff; color: var(--ink) }
   .hv .hv-seg__th { background: #141416; color: white }
   .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
-  .hv .hv-slot .hv-card .hv-card__label { background: white; color: var(--ink); box-shadow: none }
+  .hv .hv-slot .hv-card__label { background: white; color: var(--ink); box-shadow: none }
+  .hv .hv-card__foot { background: #101015; padding: .3em; border-radius: .3em }
   .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go { background: var(--ink) }
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after { display: none }
@@ -532,5 +531,6 @@
   .hv .hv__bg, .hv .hv-pill, .hv .hv-pill *, .hv .hv-seg *, .hv .hv-rb * { transition: none }
 }
 @media (forced-colors: active) {
-  .hv .hv-slot .hv-card .hv-card__label { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
+  .hv .hv-slot :is(.hv-card__label,.hv-card__foot) { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
+  .hv .hv-card__emblem { color: CanvasText }
 }
