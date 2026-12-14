@@ -292,8 +292,10 @@
   opacity: .8;
 }
 .hv [data-sliver] :is(.hv-card__label, .hv-card__foot),
-.hv [data-narrow] .hv-card__foot,
-.hv.is-pl .hv-slot :is(.hv-card__label, .hv-card__foot) { opacity: 0 }
+.hv [data-narrow] .hv-card__foot { opacity: 0 }
+/* Swap the cloned labels for their live counterparts in the same frame.
+   Opacity is reserved for covers moving beyond the edge of the viewport. */
+.hv.is-pl .hv-slot :is(.hv-card__label, .hv-card__foot) { visibility: hidden }
 /* The loader inherits the cover artwork but sets its own card dimensions. */
 .hv .hv-pl__c {
   --badge-size: clamp(10px, calc(var(--plw)*.061), 15px);
