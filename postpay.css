@@ -139,19 +139,25 @@
   flex-direction: column;
   gap: 26px;
   border-radius: 24px;
-  background: var(--paper-2);
+  background: #f7f6f4;
+  transition: background-color .32s, box-shadow .32s;
+}
+#postpay [data-st="cur"] .pp__panel {
+  background: #f3f3fa;
+  box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .13), 0 8px 26px -16px rgba(var(--acc-rgb), .22);
 }
 #postpay .pp__top { gap: 9px; min-height: 30px }
 #postpay .pp__n {
   font-size: 23px;
   font-weight: 400;
   line-height: 1;
-  color: #73737d;
+  color: #6f6f7a;
+  transition: color .28s;
 }
 #postpay [data-st="cur"] .pp__n { color: var(--acc) }
 #postpay .pp__tag {
   box-shadow: none;
-  color: var(--ink);
+  color: #62616a;
   background: none;
   padding: 0;
   margin: 0 auto 0 0;
@@ -159,6 +165,7 @@
   font-weight: 500;
   letter-spacing: -.03em;
 }
+#postpay [data-st="cur"] .pp__tag { color: var(--ink) }
 #postpay .pp__st {
   flex: none;
   background: #ffffffc9;
@@ -173,28 +180,34 @@
 #postpay .pp__st i { width: 5px; height: 5px }
 #postpay [data-st="cur"] .pp__st { background: var(--acc); color: white }
 #postpay [data-st="cur"] .pp__st i { background: white }
-#postpay [data-st="done"] .pp__st,
-#postpay .is-end [data-st="cur"] .pp__st { color: var(--acc-h); background: white }
-#postpay [data-st="done"] .pp__st i,
-#postpay .is-end [data-st="cur"] .pp__st i { background: var(--acc) }
+#postpay [data-st="done"] .pp__st { background: white; color: var(--mute) }
+#postpay [data-st="done"] .pp__st i { background: var(--acc) }
 #postpay .pp__txt { margin-top: 0 }
 #postpay .pp__txt h3,
 #postpay .pp__txt p { padding-inline: 5px 12px }
 #postpay .pp__txt h3 {
   margin: 0;
-  color: var(--ink);
-  font-size: clamp(21px, 1.79vw, 26px);
+  color: #56555f;
+  font-size: clamp(22px, 1.86vw, 27px);
   font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -.04em;
+  line-height: 1.09;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+  transition: color .28s;
 }
+#postpay .pp__txt h3 span { transition: color .28s }
 #postpay .pp__txt p {
-  margin-top: 11px;
-  color: #5a5a64;
-  font-size: clamp(15px, 1.16vw, 16px);
-  line-height: 1.46;
-  letter-spacing: -.014em;
+  margin-top: 12px;
+  color: #6d6c75;
+  font-size: clamp(15.5px, 1.22vw, 17px);
+  line-height: 1.42;
+  letter-spacing: -.017em;
+  text-wrap: pretty;
+  transition: color .28s;
 }
+#postpay [data-st="cur"] .pp__txt h3 { color: var(--ink) }
+#postpay [data-st="cur"] .pp__txt h3 span { color: var(--acc) }
+#postpay [data-st="cur"] .pp__txt p { color: #33323c }
 
 /* The illustrated interfaces stay live DOM at native text resolution. */
 #postpay .pp__art {
@@ -206,7 +219,12 @@
   display: grid;
   place-items: center;
   isolation: isolate;
+  opacity: .56;
+  filter: saturate(.34);
+  transition: filter .36s ease, opacity .36s ease;
 }
+#postpay [data-st="done"] .pp__art { opacity: .63 }
+#postpay [data-st="cur"] .pp__art { opacity: 1; filter: none }
 /* A pale shell, filled from below by one more quarter at each step. */
 #postpay .pp__col { --level: 25%; --strength: .77 }
 #postpay .pp__col:nth-of-type(2) { --level: 50%; --strength: .85 }
@@ -220,18 +238,41 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--pearl);
-  opacity: .14;
+  opacity: .27;
   transform: scale(.97);
   transition: opacity .46s ease, transform .65s var(--e-out);
 }
 #postpay .pp__art::after {
   background: linear-gradient(160deg, #3935f100 10%, #3326ec38), var(--pearl);
-  opacity: calc(.72 * var(--strength));
-  clip-path: ellipse(115% 100% at 50% calc(200% - var(--level) - 3%));
+  opacity: calc(.82 * var(--strength));
+  clip-path: ellipse(215% 100% at 50% calc(200% - var(--level) - 3%));
 }
-#postpay [data-st="cur"] .pp__art::before { opacity: .21; transform: none }
+#postpay [data-st="cur"] .pp__art::before { transform: none }
 #postpay [data-st="cur"] .pp__art::after { opacity: var(--strength); transform: none }
 #postpay [data-st="done"] .pp__art::after { opacity: calc(.88 * var(--strength)) }
+/* One pass across the mask goes from rolling crests to a still meniscus.
+   The mask is twice the sphere height, so 1% of Y travel lifts the fill by 1%. */
+#postpay .pp__art[data-fill="empty"]::after { opacity: 0 }
+#postpay .pp__art[data-fill="rising"]::after {
+  clip-path: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q18 25 40 10T85 10T128 10C153 -8 167 20 200 10Q250 4 300 10V200H0Z'/%3E%3C/svg%3E") no-repeat 100% calc(var(--level) - 90%) / 300% 200%;
+  animation: ppRise 1.05s both;
+}
+@keyframes ppRise {
+  0% {
+    mask-position: 0% -100%;
+    animation-timing-function: cubic-bezier(.27,.33,.32,1);
+  }
+  64% {
+    mask-position: 62% calc(var(--level) - 88%);
+    animation-timing-function: ease-in-out;
+  }
+  83% {
+    mask-position: 86% calc(var(--level) - 91%);
+    animation-timing-function: ease-out;
+  }
+  100% { mask-position: 100% calc(var(--level) - 90%) }
+}
 #postpay .pp__vis {
   grid-area: auto;
   z-index: 1;
@@ -348,7 +389,7 @@
   width: auto;
   aspect-ratio: auto;
   opacity: 1;
-  background: var(--paper-2);
+  background: var(--paper-2) url("img/postpay-tide.svg") center / 100% 100% no-repeat;
   transform: none;
   border-radius: 28px;
   will-change: auto;
@@ -507,7 +548,7 @@
     #postpay .pp__txt h3 {
       max-width: 9.2em;
       margin-top: 22px;
-      font-size: clamp(22px, 1.94vw, 28px);
+      font-size: clamp(22px, 2.01vw, 30px);
       letter-spacing: -.042em;
     }
   }
@@ -565,7 +606,7 @@
     padding-block: 104px 196px;
     scroll-margin-top: max(0px, (100svh - var(--size) * .88 - 340px) / 2);
   }
-  #postpay .pp__out::before { bottom: 56px }
+  #postpay .pp__out::before { bottom: 56px; background-size: 112% 84%; background-position: center bottom }
   #postpay .pp__end { font-size: clamp(14px, 3.8vw, 17px) }
   #postpay .pp__end > span:first-child { left: -9%; right: auto; bottom: 91% }
   #postpay .pp__reply { top: 96%; left: auto; right: -10%; width: min(100%, 14.8em) }
@@ -579,7 +620,12 @@
   #postpay .pp__txt p { margin-top: 9px }
 }
 @media (prefers-reduced-motion: reduce) {
-  #postpay .pp__out { --q: 1 }
+  #postpay .pp__art,
+  #postpay .pp__panel,
+  #postpay .pp__txt h3,
+  #postpay .pp__txt h3 span,
+  #postpay .pp__txt p { transition: none }
+  #postpay .pp__art[data-fill]::after { animation: none; mask: none }
   #postpay .pp__art::before,
   #postpay .pp__art::after,
   #postpay .pp__vis { transition: none; transform: none }

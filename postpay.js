@@ -1,3 +1,54 @@
+/* Fill each sphere once. The existing payment controller chooses the current step. */
+(() => {
+  const board = document.querySelector('#pp-cols');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!board || reduced.matches || !('IntersectionObserver' in window) ||
+      !CSS.supports('mask-image', 'linear-gradient(black, black)')) return;
+
+  const pending = new Set(board.querySelectorAll('.pp__art'));
+  const visible = new Set();
+  const view = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .82) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    update();
+  }, { rootMargin: '0px 0px -74px', threshold: .82 });
+  const steps = new MutationObserver(update);
+
+  function update() {
+    for (const art of pending) {
+      const state = art.closest('.pp__col').dataset.st;
+      // Skipping forward shouldn't start a row of animations off screen.
+      if (state !== 'done' && (state !== 'cur' || !visible.has(art))) continue;
+      if (state === 'cur') art.dataset.fill = 'rising';
+      else delete art.dataset.fill;
+      pending.delete(art);
+      visible.delete(art);
+      view.unobserve(art);
+    }
+    if (!pending.size) {
+      view.disconnect();
+      steps.disconnect();
+    }
+  }
+
+  for (const art of pending) {
+    art.dataset.fill = 'empty';
+    view.observe(art);
+  }
+  steps.observe(board, { subtree: true, attributeFilter: ['data-st'] });
+  update();
+  board.addEventListener('animationend', e => {
+    if (e.animationName === 'ppRise') delete e.target.dataset.fill;
+  });
+  reduced.addEventListener('change', () => {
+    steps.disconnect();
+    view.disconnect();
+    board.querySelectorAll('[data-fill]').forEach(art => delete art.dataset.fill);
+  }, { once: true });
+})();
+
 /* Payment handoff. The static markup is also the reduced-motion end frame. */
 (() => {
   const scene = document.querySelector('#postpay .pp__out');

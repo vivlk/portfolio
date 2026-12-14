@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="depth" x2="0.13" y2="1">
+      <stop stop-color="#a4a7fd"/>
+      <stop offset=".31" stop-color="#b2cbff"/>
+      <stop offset=".68" stop-color="#797df7"/>
+      <stop offset="1" stop-color="#e0eaff"/>
+    </linearGradient>
+    <linearGradient id="mist" x1=".03" x2="0" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".38" stop-color="#eff8ff"/>
+      <stop offset="1" stop-color="#c1ccfa"/>
+    </linearGradient>
+    <linearGradient id="sides">
+      <stop stop-color="white"/>
+      <stop offset=".16" stop-color="white" stop-opacity=".58"/>
+      <stop offset=".39" stop-color="white" stop-opacity="0"/>
+      <stop offset=".61" stop-color="white" stop-opacity="0"/>
+      <stop offset=".84" stop-color="white" stop-opacity=".58"/>
+      <stop offset="1" stop-color="white"/>
+    </linearGradient>
+    <mask id="fade">
+      <path fill="url(#sides)" d="M0 0H1200V520H0z"/>
+    </mask>
+    <filter id="silk" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="520">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <clipPath id="water">
+      <path d="M0 146C182 169 184 418 470 365H720C1025 362 942 40 1200 66V520H0Z"/>
+    </clipPath>
+  </defs>
+  <g mask="url(#fade)" clip-path="url(#water)">
+    <path d="M0 0H1200V520H0Z" fill="url(#depth)" opacity=".34"/>
+    <g filter="url(#soft)" fill="none" stroke-width="85">
+      <path d="M-50 214Q188 178 324 456M987 196Q1056 76 1230 111" stroke="#fff" opacity=".78"/>
+      <path d="M-40 345Q117 157 335 386M890 401C1113 405 1122 172 1253 177" stroke="#6260ec" opacity=".42"/>
+      <path d="M-50 391Q211 220 294 437M1000 391C1064 243 1165 301 1248 212" stroke="#e0f6ff"/>
+    </g>
+    <path d="M0 309C130 150 280 410 500 368L705 420C1085 500 965 143 1200 148V520H0Z" fill="url(#depth)" opacity=".36" stroke="white" stroke-opacity=".56"/>
+    <path d="M0 360C154 232 245 490 465 425L721 435C950 438 1048 164 1200 303V520H0Z" fill="url(#mist)" opacity=".7"/>
+    <path d="M0 0H1200V520H0Z" filter="url(#silk)" opacity=".14" style="mix-blend-mode:hard-light"/>
+  </g>
+</svg>
