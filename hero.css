@@ -234,8 +234,7 @@
 .hv .hv-track { top: 0; left: 0 }
 .hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto }
 .hv .hv-stage__mask > .hv-stage__in { will-change: auto }
-/* Permanent nameplates. The row sets one type size for every visible brand.
-   The coloured lens and the name share an origin, including during a swipe. */
+/* Line symbols and names share one scale and origin during a swipe. */
 .hv .hv-card {
   --inset: calc(var(--cw)*.047);
   --start: calc(var(--cut-left,0%) + var(--inset));
@@ -253,8 +252,8 @@
   max-width: calc(100% - var(--start) - var(--end));
   display: inline-flex;
   align-items: center;
-  padding: .25em .9em .25em .25em;
-  gap: .52em;
+  padding: .42em .84em .42em .64em;
+  gap: .48em;
   transform-origin: left top;
   white-space: nowrap;
   font-size: var(--badge-size, 11px);
@@ -267,22 +266,10 @@
   box-shadow: inset 0 0 0 1px #ffffff94, 0 1px 3px #1a10210d;
 }
 .hv .hv-card__emblem {
-  display: grid;
-  place-items: center;
+  display: block;
   flex: none;
-  width: 1.74em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  color: #fff;
-  background:
-    radial-gradient(80% 56% at 29% 0%, #ffffff73, transparent 90%),
-    radial-gradient(88% 79% at 82% 110%, var(--light), transparent 94%),
-    linear-gradient(145deg, var(--light), var(--deep) 63%);
-  box-shadow: inset 0 0 0 .6px #00000014, inset 0 -1px 1.5px #1b101229;
-}
-.hv .hv-card__emblem svg {
-  width: 74%;
-  height: 74%;
+  width: 1.42em;
+  height: 1.42em;
 }
 .hv .hv-card__name { overflow: hidden; text-overflow: ellipsis }
 .hv .hv-card__in::after {
@@ -313,8 +300,8 @@
 .hv [data-cropped] .hv-card__mark { display: none }
 @media (max-width: 385px) {
   .hv .hv-card { --inset: calc(var(--cw)*.027) }
-  .hv .hv-card__label { padding: .22em .54em .22em .22em; gap: .29em }
-  .hv .hv-card__emblem { width: 1.55em }
+  .hv .hv-card__label { padding: .38em .56em .38em .44em; gap: .33em }
+  .hv .hv-card__emblem { width: 1.28em; height: 1.28em }
 }
 .hv .hv-card__mark {
   flex: none;
@@ -532,5 +519,4 @@
 }
 @media (forced-colors: active) {
   .hv .hv-slot :is(.hv-card__label,.hv-card__foot) { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
-  .hv .hv-card__emblem { color: CanvasText }
 }
