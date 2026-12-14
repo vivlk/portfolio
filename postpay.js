@@ -118,7 +118,7 @@
     el.style.opacity = p;
     el.style.transform = 'translateY(' + 12 * (1 - p) + 'px)';
   }
-  const duration = 1780;
+  const duration = 2000;
   let previousTime;
   function paint(time) {
     if (time === previousTime) return;
@@ -126,20 +126,20 @@
     const open = eOutQuart(phase(time, 0, 420));
     folder.style.opacity = clamp(open * 1.5);
     folder.style.transform = 'translateY(' + (1 - open) * 22 + 'px) scale(' + (.93 + .07 * open) + ')';
-    arrive(file, time, 90, 570, 32, -69, 17);
-    arrive(code, time, 240, 570, -43, -78, -18);
-    arrive(orb, time, 390, 650, -5, -49, -30);
-    const close = sstep(phase(time, 870, 340));
+    arrive(file, time, 90, 660, 32, -69, 17);
+    arrive(code, time, 210, 660, -43, -78, -18);
+    arrive(orb, time, 330, 760, -5, -49, -30);
+    const close = sstep(phase(time, 960, 370));
     cover.style.transform = 'perspective(860px) rotateX(' + (-24 + 14 * close) + 'deg)';
-    const turn = sstep(phase(time, 1130, 320));
-    const lock = sstep(phase(time, 1270, 440));
+    const turn = sstep(phase(time, 1270, 350));
+    const lock = sstep(phase(time, 1450, 490));
     icon.style.transform = 'rotate(' + (1 - turn) * 45 + 'deg)';
     seal.style.transform = 'scale(' + (1 - .08 * Math.sin(Math.PI * lock)) + ')';
     bow(lock);
     body(lock);
-    showText(note, time, 690);
-    showText(detail, time, 980);
-    showText(promise, time, 1350);
+    showText(note, time, 760);
+    showText(detail, time, 1110);
+    showText(promise, time, 1570);
   }
 
   // Start only when the folder is visible. Finish even if scrolling stops.

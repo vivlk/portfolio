@@ -255,20 +255,20 @@
 #postpay .pp__art[data-fill="empty"]::after { opacity: 0 }
 #postpay .pp__art[data-fill="rising"]::after {
   clip-path: none;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q18 25 40 10T85 10T128 10C153 -8 167 20 200 10Q250 4 300 10V200H0Z'/%3E%3C/svg%3E") no-repeat 100% calc(var(--level) - 90%) / 300% 200%;
-  animation: ppRise 1.05s both;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q26 15.2 52 10T104 10C132 15.6 151 7 169 9Q188 11.077 200 9.742A215 100 0 0 1 300 9.742V200H0Z'/%3E%3C/svg%3E") no-repeat 100% calc(var(--level) - 90%) / 300% 200%;
+  animation: ppRise 1.2s both;
 }
 @keyframes ppRise {
   0% {
-    mask-position: 0% -100%;
+    mask-position: 0% -96%;
     animation-timing-function: cubic-bezier(.27,.33,.32,1);
   }
   64% {
-    mask-position: 62% calc(var(--level) - 88%);
+    mask-position: 68% calc(var(--level) - 91.6%);
     animation-timing-function: ease-in-out;
   }
   83% {
-    mask-position: 86% calc(var(--level) - 91%);
+    mask-position: 90% calc(var(--level) - 90.5%);
     animation-timing-function: ease-out;
   }
   100% { mask-position: 100% calc(var(--level) - 90%) }
