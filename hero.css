@@ -174,50 +174,27 @@
 .hv .hv__cta .hv-pill--ink { padding: 5px 5px 5px 22px; gap: 16px }
 .hv .hv__cta .hv-pill--ink .hv-pill__i { width: auto; height: 100%; aspect-ratio: 1 }
 
-/* The project palette lives inside the two action buttons. The paint and
-   the glass stay still as the arrow moves, and each tint can fade independently. */
+/* One uninterrupted disc. Only the paired SVG arrows move on hover. */
 .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go {
   color: #fff;
-  background: var(--case-ink);
-  isolation: isolate;
-  box-shadow: inset 0 0 0 1px #0001;
-  transition: background-color .7s, transform .26s var(--ease-out);
-}
-.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
-.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before {
-  inset: 0;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='grain' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") 0 0/106px 106px,
-    radial-gradient(circle closest-side, transparent 75%, #fffa 95%, transparent),
-    radial-gradient(ellipse 64% 38% at 24% 17%, #fffef9eb, transparent 96%),
-    radial-gradient(ellipse 42% 60% at 88% 86%, #fffbf6ed, transparent),
-    radial-gradient(ellipse 53% 54% at 29% 69%, #16112a59, transparent),
-    linear-gradient(132deg, #fff4, transparent 46%, #fff8),
-    var(--case-tint);
-  background-blend-mode: overlay, normal, normal, normal, normal, normal, normal;
-  -webkit-mask-image: linear-gradient(38deg, #0004, #000 80%);
-  mask-image: linear-gradient(38deg, #0004, #000 80%);
+  background-color: var(--case-ink);
+  background-image:
+    radial-gradient(ellipse 85% 70% at 20% 5%, #ffffff45, transparent),
+    radial-gradient(ellipse 90% 80% at 88% 110%, color-mix(in srgb, var(--case-tint) 78%, transparent), transparent);
+  box-shadow: none;
   transition: background-color .7s;
 }
-.hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after {
-  inset: 16%;
-  background: linear-gradient(145deg, #ffffff40, transparent 55%), #10121e63;
-  -webkit-backdrop-filter: blur(4px) saturate(160%);
-  backdrop-filter: blur(4px) saturate(160%);
-  box-shadow: inset 0 1px 1px #ffffff94, 0 1px 3px #0001;
+.hv .hv-pill__i .i {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  stroke-width: 1.25;
 }
 .hv .hv__cta .hv-pill__i .i, .hv .hv-now__go .i {
   width: 18px;
   height: 18px;
   margin: -9px 0 0 -9px;
-  stroke-width: 2;
-  z-index: 1;
+  stroke-width: 1.15;
 }
 .hv .hv-cases { padding: 0 5px; background: none; gap: 9px; color: var(--ink) }
 .hv .hv-cases-arrow { width: 16px; height: 16px; transition: transform .22s var(--e-out) }
@@ -234,7 +211,7 @@
 .hv .hv-track { top: 0; left: 0 }
 .hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto }
 .hv .hv-stage__mask > .hv-stage__in { will-change: auto }
-/* Line symbols and names share one scale and origin during a swipe. */
+/* The mark and name live on one pane, including copies in the loading deck. */
 .hv .hv-card {
   --inset: calc(var(--cw)*.047);
   --start: calc(var(--cut-left,0%) + var(--inset));
@@ -252,24 +229,27 @@
   max-width: calc(100% - var(--start) - var(--end));
   display: inline-flex;
   align-items: center;
-  padding: .42em .84em .42em .64em;
-  gap: .48em;
+  gap: .52em;
+  padding: .5em .84em .5em .65em;
   transform-origin: left top;
   white-space: nowrap;
   font-size: var(--badge-size, 11px);
   font-weight: 500;
-  letter-spacing: -.026em;
+  letter-spacing: -.024em;
   line-height: 1.15;
-  color: #141416;
-  border-radius: 999px;
-  background: linear-gradient(120deg, #fffffff7, #ffffffdf);
-  box-shadow: inset 0 0 0 1px #ffffff94, 0 1px 3px #1a10210d;
+  color: #fff;
+  border-radius: .82em;
+  background: linear-gradient(132deg, #ffffff2d, #ffffff0b 60%, #ffffff22), #10121a78;
+  box-shadow: inset 0 1px 0 #ffffff59, inset 0 0 0 1px #ffffff2e, 0 2px 6px #0e0a1d0d;
+  text-shadow: 0 1px 2px #14141c38;
+  -webkit-backdrop-filter: blur(9px) saturate(135%);
+  backdrop-filter: blur(9px) saturate(135%);
 }
 .hv .hv-card__emblem {
   display: block;
   flex: none;
-  width: 1.42em;
-  height: 1.42em;
+  width: 1.48em;
+  height: 1.48em;
 }
 .hv .hv-card__name { overflow: hidden; text-overflow: ellipsis }
 .hv .hv-card__in::after {
@@ -299,6 +279,7 @@
 }
 .hv [data-cropped] .hv-card__mark { display: none }
 @media (max-width: 385px) {
+  .hv .hv-now__action span { display: none }
   .hv .hv-card { --inset: calc(var(--cw)*.027) }
   .hv .hv-card__label { padding: .38em .56em .38em .44em; gap: .33em }
   .hv .hv-card__emblem { width: 1.28em; height: 1.28em }
@@ -313,10 +294,15 @@
 .hv [data-sliver] :is(.hv-card__label, .hv-card__foot),
 .hv [data-narrow] .hv-card__foot,
 .hv.is-pl .hv-slot :is(.hv-card__label, .hv-card__foot) { opacity: 0 }
-.hv .hv-pl__c :is(.hv-card__label, .hv-card__foot),
-.hv .hv-pl__c .hv-card__in::after { display: none }
+/* The loader inherits the cover artwork but sets its own card dimensions. */
+.hv .hv-pl__c {
+  --badge-size: clamp(10px, calc(var(--plw)*.061), 15px);
+  --label-ratio: .073;
+}
+/* The deck has its own running count, distinct from project numbers. */
+.hv .hv-pl:not(.is-short) .hv-card__mark { display: none }
 @media (hover: hover) and (pointer: fine) {
-  .hv .hv-card:hover .hv-card__label { background-color: white }
+  .hv .hv-card:hover .hv-card__label { background-color: #11121a80 }
   .hv .hv-card:hover .hv-card__mark { opacity: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -344,19 +330,23 @@
   clip-path: inset(50%); white-space: nowrap;
 }
 .hv .hv-now {
-  width: 144px;
+  width: 178px;
   justify-content: center;
-  gap: 8px;
-  padding: 5px 5px 5px 13px;
-  text-align: center;
+  gap: 9px;
+  padding: 5px;
+  text-align: left;
   flex: 0 1 auto;
   border: none;
-  background-color: var(--material-thin-tint);
-  transition: background-color .16s, transform .2s var(--ease-out);
+  background: linear-gradient(140deg, #ffffff80, #ffffff20 65%), #ffffffad;
+  box-shadow: inset 0 1px 1px #fff, inset 0 0 0 1px #ffffff94, 0 3px 14px -3px #20193424;
+  transition: background-color .18s, transform .2s var(--ease-out);
 }
-.hv .hv-now__ic, .hv .hv-now__tx small { display: none }
-.hv .hv-now__go { width: 36px; height: 36px }
-.hv .hv-now__tx b { font-size: 14px; letter-spacing: -.02em }
+.hv .hv-now__ic, .hv .hv-now__go { width: 38px; height: 38px; box-shadow: none }
+.hv .hv-now__im { background-size: cover; background-position: center }
+.hv .hv-now__tx { grid-template-columns: minmax(0, 1fr); gap: 2px }
+.hv .hv-now__tx small { display: none }
+.hv .hv-now__tx b { font-size: 13.5px; letter-spacing: -.027em }
+.hv .hv-now__action { font-size: 10.5px; color: var(--mute); letter-spacing: -.015em; white-space: nowrap }
 .hv .hv-nav2 { display: flex; padding: 0; gap: 0 }
 .hv .hv-rb {
   width: 46px;
@@ -381,14 +371,15 @@
   /* Use the existing case link as a focus target on the preview. */
   .hv .hv-cap:not(.is-on) + .hv-stage .hv-now {
     bottom: calc(var(--case-offset) - var(--tools) / 2);
-    width: auto;
+    width: max-content;
     padding-left: 17px;
-    background: #fffffff5;
-    box-shadow: 0 0 0 1px #ffffffb3, 0 3px 14px #0002;
+    gap: 14px;
+    background-color: #ffffffda;
     transition: opacity .16s ease-out;
     pointer-events: none;
     opacity: 0;
   }
+  .hv .hv-cap:not(.is-on) + .hv-stage .hv-now__ic { display: none }
   .hv .hv-cap:not(.is-on) + .hv-stage .hv-now:focus-visible { opacity: 1; outline-color: white }
   @media (hover: hover) {
     .hv .hv-cap:not(.is-on) + .hv-stage:has(.hv-scrn:hover) .hv-now { opacity: 1 }
@@ -428,12 +419,11 @@
   /* The case link is always visible in this layout. Keep one coloured arrow. */
   .hv .hv__cta .hv-pill--ink { padding: 0 16px 0 20px; gap: 10px }
   .hv .hv__cta .hv-pill--ink .hv-pill__i { width: 18px; height: 18px; background: none; box-shadow: none }
-  .hv .hv__cta .hv-pill--ink .hv-pill__i::before,
-  .hv .hv__cta .hv-pill--ink .hv-pill__i::after { display: none }
   .hv .hv-cases { gap: 6px }
   .hv .hv-dock { padding: 0 14px; gap: 4px }
   .hv .hv-seg__b { width: 44px }
-  .hv .hv-now { width: 134px; min-width: 0; gap: 6px; padding-inline: 11px 5px }
+  .hv .hv-now { width: 136px; min-width: 0; gap: 6px; padding-inline: 14px 5px }
+  .hv .hv-now__ic { display: none }
   .hv .hv-now__tx b { font-size: 13px }
   .hv .hv-idx { display: none }
   .hv .hv-nav2 { gap: 4px }
@@ -450,7 +440,7 @@
   .hv .hv-hbar__start { gap: 3px }
   .hv .hv-mark { width: 26px }
   .hv .hv-dock { padding-inline: 8px }
-  .hv .hv-now { width: 116px; height: 44px; padding-inline: 9px 4px; gap: 4px }
+  .hv .hv-now { width: 124px; height: 44px; padding-inline: 12px 5px; gap: 4px }
   .hv .hv-now__go { width: 32px; height: 32px }
   .hv .hv-now__tx b { font-size: 12px }
 }
@@ -459,8 +449,9 @@
   .hv .hv-rb { width: 44px; height: 44px }
   .hv .hv-rb__ring { inset: 0 }
   .hv .hv-nav2 { gap: 2px }
-  .hv .hv-now { padding-inline: 7px 4px; gap: 2px }
-  .hv .hv-now__go { width: 28px; height: 28px }
+  .hv .hv-now { padding-inline: 10px 5px; gap: 3px }
+  .hv .hv-now__action { font-size: 10px }
+  .hv .hv-now__go { width: 30px; height: 30px }
   .hv .hv-now__go .i { width: 16px; height: 16px; margin: -8px 0 0 -8px }
 }
 @media (max-height: 680px) {
@@ -505,18 +496,15 @@
   .hv .hv-rb { background: #fff; color: var(--ink) }
   .hv .hv-seg__th { background: #141416; color: white }
   .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
-  .hv .hv-slot .hv-card__label { background: white; color: var(--ink); box-shadow: none }
+  .hv .hv-card__label { background: white; color: var(--ink); box-shadow: none; text-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none }
   .hv .hv-card__foot { background: #101015; padding: .3em; border-radius: .3em }
   .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go { background: var(--ink) }
-  .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
-  .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after { display: none }
 }
 @media (prefers-reduced-motion: reduce) {
   .hv .hv-bgcss i, .hv .hv-status, .hv .hv__cta .hv-pill--ink .hv-pill__i,
-  .hv .hv-card, .hv .hv-rb, .hv .hv-bggl, .hv .hv-now, .hv .hv-now__go,
-  .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before { transition: none }
+  .hv .hv-card, .hv .hv-rb, .hv .hv-bggl, .hv .hv-now, .hv .hv-now__go, .hv .hv-now * { transition: none }
   .hv .hv__bg, .hv .hv-pill, .hv .hv-pill *, .hv .hv-seg *, .hv .hv-rb * { transition: none }
 }
 @media (forced-colors: active) {
-  .hv .hv-slot :is(.hv-card__label,.hv-card__foot) { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
+  .hv :is(.hv-card__label,.hv-card__foot) { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
 }
