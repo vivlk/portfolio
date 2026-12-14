@@ -137,6 +137,86 @@
 .hv .hv-hbar .hv-pill__i { color: inherit; width: 16px; height: 16px; border-radius: 0; background: none }
 .hv :is(button,a):focus-visible { outline: 2px solid #0062ce; outline-offset: 3px }
 
+/* pre-lock covers the first paint. The hero switches to is-in on the
+   same beat that releases the deck, on both first and repeat visits. */
+@media (prefers-reduced-motion: no-preference) {
+  html.fx.pre-lock .hv {
+    --deal-ease: cubic-bezier(.46,.04,.2,1);
+    --deal-time: 960ms;
+  }
+  html.fx.pre-lock.pre-short .hv { --deal-time: 840ms }
+
+  /* Keep the language control at its normal width as its label shortens. */
+  html.fx.pre-lock .hv-hbar__lang span:first-child::after {
+    display: inline-block;
+    width: .75em;
+    overflow: clip;
+    vertical-align: bottom;
+  }
+  html.fx.pre-lock .hv-hbar__lang[lang=en] span:first-child::after { content: "g" }
+  html.fx.pre-lock .hv-hbar__lang[lang=ru] span:first-child::after { content: "s" }
+  html.fx.pre-lock .hv.is-in .hv-hbar__lang span:first-child::after {
+    animation: hvLangSettle .42s var(--deal-ease) both;
+  }
+  @keyframes hvLangSettle {
+    to { width: 0; opacity: 0 }
+  }
+
+  @media (min-width: 1000px) {
+    /* The middle track grows to the intrinsic width of the translated links.
+       Neither end group scales and the header stays centred at every width. */
+    html.fx.pre-lock .hv .hv-hbar {
+      display: grid;
+      justify-content: space-between;
+      grid-template-columns: max-content minmax(0, 1fr) max-content;
+    }
+    html.fx.pre-lock .hv:not(.is-in) .hv-hbar {
+      grid-template-columns: max-content minmax(0, 0fr) max-content;
+      column-gap: 12px;
+    }
+    html.fx.pre-lock .hv.is-in .hv-hbar.hv-fade {
+      transition: grid-template-columns var(--deal-time) var(--deal-ease),
+                  column-gap var(--deal-time) var(--deal-ease);
+    }
+    html.fx.pre-lock .hv-hbar__nav {
+      min-width: 0;
+      justify-self: stretch;
+      justify-content: center;
+      overflow: clip;
+      overflow-clip-margin: 14px;
+      border-radius: 0;
+    }
+    html.fx.pre-lock .hv-hbar__nav a {
+      flex: none;
+      white-space: nowrap;
+    }
+    html.fx.pre-lock .hv:not(.is-in) .hv-hbar__nav { visibility: hidden }
+    html.fx.pre-lock .hv.is-in .hv-hbar__nav a {
+      animation: hvRevealLink .36s var(--ease-out) calc(var(--deal-time) * .41) both;
+    }
+    html.fx.pre-lock .hv-hbar__nav a:nth-child(2) { --from-x: 9px }
+    html.fx.pre-lock .hv-hbar__nav a:nth-child(3) { --from-x: -9px }
+    html.fx.pre-lock .hv.is-in .hv-hbar__nav :is(a:first-child, a:last-child) {
+      --from-x: 19px;
+      animation-delay: calc(var(--deal-time) * .60);
+    }
+    html.fx.pre-lock .hv.is-in .hv-hbar__nav a:last-child { --from-x: -19px }
+    @keyframes hvRevealLink {
+      from { visibility: hidden; opacity: 0; transform: translateX(var(--from-x)) }
+      to { visibility: visible; opacity: 1; transform: none }
+    }
+  }
+
+  /* The small-screen layout already omits the middle links. */
+  @media (max-width: 759px) {
+    html.fx.pre-lock .hv:not(.is-in) .hv-hbar { max-width: min(100%, 306px) }
+    html.fx.pre-lock .hv.is-in .hv-hbar.hv-fade {
+      max-width: min(100%, 400px);
+      transition: max-width var(--deal-time) var(--deal-ease);
+    }
+  }
+}
+
 /* Keep the text above and below the artwork in the original exit sequence. */
 .hv .hv__text { width: 100%; gap: 0; pointer-events: none }
 .hv .hv__h {
