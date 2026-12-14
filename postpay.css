@@ -4,16 +4,14 @@
   --ink-2: #2b292a;
   --mute: #686567;
   --mute-2: #737073;
-  --acc: #ad235c;
-  --acc-rgb: 173, 35, 92;
   --paper-2: #f5f4f1;
-  --paper-3: #e6e3e1;
+  --paper-3: #e6e6ec;
   --pearl: url("img/postpay-pearl.svg") center / contain no-repeat;
   --glass: inset 0 1px 1px #fff, inset 0 0 0 1px #ffffffac,
-    0 2px 3px #44213109, 0 10px 24px -8px #47233424;
-  --art: radial-gradient(ellipse at 75% 90%, #ffdbd9, transparent 53%),
-    radial-gradient(ellipse at 18% 82%, #801a45, transparent 56%),
-    linear-gradient(127deg, #f8dada 15%, #d54c8e 73%);
+    0 2px 3px #11154609, 0 10px 24px -8px #181b5326;
+  --art: radial-gradient(ellipse at 75% 90%, #d5ecff, transparent 53%),
+    radial-gradient(ellipse at 18% 82%, #231788, transparent 56%),
+    linear-gradient(127deg, #e0eaff 15%, #5b55ff 73%);
 }
 #postpay .shead { gap: clamp(18px, 2vw, 32px); margin-bottom: clamp(28px, 3.2vw, 52px) }
 #postpay .eyebrow {
@@ -49,56 +47,109 @@
 }
 #postpay .shead__note strong { color: var(--ink); font-weight: 500 }
 
-/* Weight and a small check distinguish milestones from buttons. */
-#postpay .pp__track::before,
-#postpay .pp__fill { height: 1px; margin-top: -.5px }
-#postpay .pp__fill { background: var(--ink) }
+/* Label the boundaries between cards. Leave the progress line unbroken. */
 #postpay .pp__cap,
 #postpay .pp__gate {
-  padding: 0 12px;
+  padding: 0;
   border-radius: 0;
-  color: var(--mute);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: #696972;
+  background: none;
   box-shadow: none;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: -.015em;
 }
-#postpay .pp__cap:first-child { padding-left: 0; color: var(--ink) }
-#postpay .pp__cap--end { padding-right: 0 }
 #postpay .pp__gate i {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #d5d2d3;
+  color: transparent;
+  background: #e4e4eb;
+  box-shadow: 0 0 0 4px white, inset 0 0 0 4px white;
   transition: background-color .32s, box-shadow .32s, color .32s, transform .45s var(--e-spring);
 }
 #postpay .pp__gate.is-paid,
+#postpay .pp__cap:first-child,
 #postpay .is-end .pp__cap--end { color: var(--ink) }
-#postpay .pp__gate.is-paid i { box-shadow: none; background: var(--ink); color: #fff }
-#postpay .pp__cap--end .i { color: var(--acc) }
+#postpay .pp__gate.is-paid i {
+  color: white;
+  box-shadow: 0 0 0 4px white;
+  background: var(--acc);
+  transform: none;
+}
+@media (min-width: 1100px) and (min-height: 621px) {
+  #postpay .pp__track {
+    align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  #postpay .pp__track::before,
+  #postpay .pp__fill { top: 38px; height: 2px }
+  #postpay .pp__fill { background: linear-gradient(90deg, var(--acc), var(--acc-2)) }
+  #postpay .pp__cap {
+    position: relative;
+    height: 20px;
+    line-height: 20px;
+  }
+  #postpay .pp__cap::before {
+    content: "";
+    position: absolute;
+    top: 33px;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--acc);
+  }
+  #postpay .pp__cap--end::before {
+    left: auto;
+    right: 0;
+    background: #d7d8e1;
+  }
+  #postpay .pp__cap--end .i {
+    position: absolute;
+    top: 29px;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    padding: 3px;
+    background: var(--acc);
+    border-radius: 50%;
+    color: #fff;
+    box-shadow: 0 0 0 4px white;
+  }
+  #postpay .pp__gate { top: -30px; height: 18px }
+  #postpay .pp__gate span {
+    position: absolute;
+    left: 50%;
+    bottom: 27px;
+    transform: translateX(-50%);
+    line-height: 20px;
+  }
+}
 
-/* Keep the copy on the same baseline as the current step moves. */
+/* Each step has its own illustration panel and an open caption below. */
 #postpay .pp__col {
-  padding: clamp(18px, 1.6vw, 24px) clamp(18px, 1.6vw, 24px) 28px;
+  padding: 0;
+  gap: 20px;
   color: var(--ink);
-  gap: 18px;
+  --inset: clamp(17px, 1.6vw, 24px);
 }
 #postpay .pp__col::before,
-#postpay .pp__col::after { border-radius: 24px }
-#postpay .pp__col::after {
-  background: linear-gradient(167deg, #fff8f8, #f8e6ec 38%, #fff8f7 73%);
-  box-shadow: inset 0 0 0 1px #9f174e1c, 0 12px 30px -20px #75123e2e;
-  transform: none;
-  transition: opacity .55s var(--e-out);
-  filter: none;
+#postpay .pp__col::after { content: none }
+#postpay .pp__panel {
+  padding: var(--inset) var(--inset) calc(var(--inset) + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-radius: 24px;
+  background: var(--paper-2);
 }
 #postpay .pp__top { gap: 9px; min-height: 30px }
 #postpay .pp__n {
-  font-size: 25px;
+  font-size: 23px;
   font-weight: 400;
   line-height: 1;
-  color: var(--mute-2);
+  color: #73737d;
 }
 #postpay [data-st="cur"] .pp__n { color: var(--acc) }
 #postpay .pp__tag {
@@ -115,31 +166,36 @@
   flex: none;
   background: #ffffffc9;
   color: var(--mute);
-  border-radius: 14px 5px 14px 14px;
-  padding: 0 10px;
+  border-radius: 20px;
+  padding: 0 11px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: -.012em;
   transition: color .25s, background-color .25s;
 }
 #postpay .pp__st i { width: 5px; height: 5px }
-#postpay [data-st="cur"] .pp__st { background: var(--ink); color: white }
-#postpay [data-st="cur"] .pp__st i { background: #ffaecf }
+#postpay [data-st="cur"] .pp__st { background: var(--acc); color: white }
+#postpay [data-st="cur"] .pp__st i { background: white }
 #postpay [data-st="done"] .pp__st,
-#postpay .is-end [data-st="cur"] .pp__st { color: #215641; background: #f9fffc }
+#postpay .is-end [data-st="cur"] .pp__st { color: var(--acc-h); background: white }
 #postpay [data-st="done"] .pp__st i,
-#postpay .is-end [data-st="cur"] .pp__st i { background: #388260 }
+#postpay .is-end [data-st="cur"] .pp__st i { background: var(--acc) }
+#postpay .pp__txt { margin-top: 0 }
+#postpay .pp__txt h3,
+#postpay .pp__txt p { padding-inline: 5px 12px }
 #postpay .pp__txt h3 {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(21px, 1.72vw, 25px);
-  line-height: 1.1;
+  font-size: clamp(21px, 1.79vw, 26px);
+  font-weight: 500;
+  line-height: 1.12;
   letter-spacing: -.04em;
 }
 #postpay .pp__txt p {
-  margin-top: 12px;
-  color: #5e5a5c;
-  line-height: 1.44;
+  margin-top: 11px;
+  color: #5a5a64;
+  font-size: clamp(15px, 1.16vw, 16px);
+  line-height: 1.46;
   letter-spacing: -.014em;
 }
 
@@ -185,8 +241,8 @@
 #postpay .pv__snav i:first-child { border-radius: 12px; background: var(--ink) }
 #postpay .pv__hero u { border-radius: 12px; border-color: var(--ink) }
 #postpay .pv__hero u::before { border-radius: inherit; background: var(--ink) }
-#postpay .pv__hero i { background: #767076 }
-#postpay .pv__hero i + i { background: #c9c4c6 }
+#postpay .pv__hero i { background: #70707b }
+#postpay .pv__hero i + i { background: #c7c7cf }
 #postpay .pv__hero,
 #postpay .pv__tiles i { border: 1px dashed #aaa7ac }
 #postpay .pv__hero::after,
@@ -199,14 +255,14 @@
 }
 #postpay .pv__note::before { width: 10px }
 #postpay .pv__ptr .i { filter: drop-shadow(0 1px 1px #fff) }
-#postpay .pv--figma { background: #fffcfc99; --selection: #4084c7 }
+#postpay .pv--figma { background: #fcfdff99; --selection: #537aec }
 #postpay .pv__tb { background: #ffffffde }
 #postpay .pv__tb i,
-#postpay .pv__bar > i { background: #d3ccce; width: 5px; height: 5px }
+#postpay .pv__bar > i { background: #cecfd8; width: 5px; height: 5px }
 #postpay .pv__tb b { background: var(--selection) }
 #postpay .pv__side { background: #fffc; padding-top: 11% }
 #postpay .pv__side i,
-#postpay .pv__side i:nth-child(2)::after { background: #d9d4d7 }
+#postpay .pv__side i:nth-child(2)::after { background: #d6d6db }
 #postpay .pv__side i:nth-child(2),
 #postpay .pv__side i:nth-child(4)::after { background: var(--selection) }
 #postpay .pv__frame { outline-color: var(--selection) }
@@ -214,7 +270,7 @@
 #postpay .pv__frame s,
 #postpay .pv__art { background: var(--art) }
 #postpay .pv__pin,
-#postpay .pv__cur b { background: var(--acc); box-shadow: 0 2px 6px #55052622 }
+#postpay .pv__cur b { background: var(--acc); box-shadow: 0 2px 6px #10085822 }
 #postpay .pv__cur { color: var(--acc) }
 #postpay .pv__cur .i { filter: drop-shadow(0 1px 1px #fff) }
 #postpay .pv--site { background: #ffffff61 }
@@ -236,7 +292,7 @@
   height: 25%;
   padding: 0 8px;
   background: #ffffffed;
-  color: #565053;
+  color: #525262;
   font-size: clamp(11px, .94vw, 13px);
   border-radius: 9px;
   letter-spacing: -.02em;
@@ -246,118 +302,202 @@
   width: 17px;
   height: 17px;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #39313436;
+  box-shadow: inset 0 0 0 1px #32323e36;
 }
 #postpay [data-st="cur"] .pv--hand span {
   color: var(--ink);
   animation-name: ppRow;
 }
 #postpay [data-st="cur"] .pv--hand span i {
-  background: var(--ink);
+  background: var(--acc);
   color: #fff;
   animation-name: ppCheck;
 }
 @keyframes ppRow {
-  from { background: #ffffffb3; color: #565053 }
+  from { background: #ffffffb3; color: #525262 }
 }
 @keyframes ppCheck {
   from { background: transparent; color: transparent; transform: scale(.85) }
   60% { transform: scale(1.08) }
 }
 
-/* The handoff. The key turns independently of the two text reveals. */
+/* The same pearl from the steps settles into the project folder. */
 #postpay .pp__out {
-  --diameter: clamp(320px, 36vw, 540px);
-  max-width: none;
-  margin-top: clamp(32px, 4vw, 64px);
-  padding-block: clamp(56px, 6vw, 96px) clamp(96px, 9vw, 140px);
-  background: var(--paper-2);
-  border-bottom-left-radius: inherit;
-  border-bottom-right-radius: inherit;
-}
-#postpay .pp__out::before { content: none }
-#postpay .pp__end {
+  max-width: var(--max);
   display: grid;
-  place-items: center;
-  width: var(--diameter);
-  max-width: none;
-  aspect-ratio: 1;
-  text-align: left;
-  text-wrap: pretty;
-  font-weight: 400;
-  font-size: clamp(18px, 1.65vw, 25px);
-  letter-spacing: -.033em;
-  line-height: 1.23;
-  isolation: isolate;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 5%;
+  margin-top: clamp(12px, 2vw, 32px);
+  padding-block: clamp(48px, 5.75vw, 94px) clamp(92px, 10vw, 160px);
 }
-#postpay .pp__end::before {
+#postpay .pp__out::before {
+  top: 0;
+  left: var(--pad);
+  right: var(--pad);
+  width: auto;
+  height: 1px;
+  aspect-ratio: auto;
+  opacity: 1;
+  background: var(--paper-3);
+  transform: none;
+  border-radius: 0;
+  will-change: auto;
+}
+#postpay .pp__end {
+  text-align: left;
+  text-wrap: balance;
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(34px, 3.65vw, 56px);
+  font-weight: 400;
+  line-height: 1.075;
+  letter-spacing: -.05em;
+  color: var(--mute);
+}
+#postpay .pp__end > span { display: block }
+#postpay .pp__end > span:first-child { color: var(--ink) }
+#postpay .pp__end:lang(ru) > span:first-child { text-wrap: pretty }
+#postpay .pp__end > b {
+  display: block;
+  margin-top: 1.7em;
+  font-size: clamp(17px, 1.48vw, 22px);
+  font-weight: 450;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+#postpay .pp__end.is-split .w:not(.on) { opacity: .31 }
+#postpay .pp__folder {
+  width: min(94%, 444px);
+  aspect-ratio: 1.14;
+  justify-self: center;
+  isolation: isolate;
+  pointer-events: none;
+}
+#postpay .pp__folder::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 91% 6% -7%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #3c34b655, transparent);
+  filter: blur(9px);
+  transform: scaleX(calc(.88 + var(--q) * .12));
+}
+#postpay .pp__back {
+  position: absolute;
+  bottom: 1%;
+  left: 3%;
+  width: 94%;
+  height: auto;
+}
+#postpay .pp__file {
+  position: absolute;
+  width: 72%;
+  height: 64%;
+  left: 20%;
+  bottom: 8%;
+  transform: translateY(calc((var(--q) - 1) * 14%)) rotate(-7deg);
+  border-radius: 7% / 10%;
+  background: linear-gradient(160deg, #fff 20%, #edf0ff 47%, #b2b9ff);
+  box-shadow: inset 0 1px 3px #fff, 0 0 0 1px #1c238110, 0 4px 12px #08085218;
+}
+#postpay .pp__file::before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  top: 11%;
+  width: 23%;
+  height: 2%;
+  border-radius: 20px;
+  background: #d7ddfe;
+  box-shadow: 0 clamp(7px, 1vw, 12px) 0 #d7ddfe;
+}
+#postpay .pp__orb {
+  position: absolute;
+  width: 63%;
+  aspect-ratio: 1;
+  left: 13%;
+  top: 3%;
   background: var(--pearl);
-  transform: scale(calc(.87 + .13 * var(--q)));
-  z-index: -1;
+  transform: translateY(calc((var(--q) - 1) * 23%)) rotate(calc((var(--q) - 1) * 26deg));
+}
+#postpay .pp__front {
+  position: absolute;
+  inset: 47% 0 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8% / 17%;
+  background: linear-gradient(148deg, #ffffff5e, #cbcaff21 38%, #584eff3b 80%),
+    linear-gradient(#edf4ff24, #4537f9bc);
+  box-shadow: inset 0 2px 2px #fff9, inset 0 0 0 1px #ffffffbf,
+    inset 0 -3px 6px #2825c62b, 0 12px 26px -16px #2c23bb46;
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  backdrop-filter: blur(10px) saturate(135%);
+  transform-origin: bottom;
+  transform: perspective(860px) rotateX(calc(-21deg + var(--q) * 8deg));
 }
 #postpay .pp__key {
   margin: 0;
   border-radius: 50%;
-  width: 26%;
+  width: 18%;
   height: auto;
   aspect-ratio: 1;
   color: white;
-  background: linear-gradient(140deg, #ffffff5e, #fff1 60%, #ffe1ec4a);
-  box-shadow: inset 0 1px 1px #fff9, inset 0 0 1px 1px #fff3, 0 10px 30px -14px #4e0a2e24;
-  -webkit-backdrop-filter: blur(18px) saturate(115%);
-  backdrop-filter: blur(18px) saturate(115%);
+  background: transparent;
+  box-shadow: none;
 }
-#postpay .pp__key .i { width: 47%; height: 47%; filter: drop-shadow(0 2px 5px #58133020) }
+#postpay .pp__key .i {
+  width: 80%;
+  height: 80%;
+  filter: drop-shadow(0 2px 5px #1e17a533);
+}
 #postpay .pp__key.is-open::after { --acc-rgb: 255, 255, 255 }
-#postpay .pp__end > span:not(.pp__key),
-#postpay .pp__end > b {
-  position: absolute;
-  padding: .85em 1em;
-  border-radius: .32em 1.18em 1.18em 1.18em;
-  width: 69%;
-  background: #111;
-  color: #fff;
-  left: -31%;
-  bottom: 64%;
-}
-#postpay .pp__end > b {
-  left: auto;
-  bottom: auto;
-  right: -28%;
-  top: 67%;
-  width: max-content;
-  max-width: 75%;
-  color: #141315;
-  background: #fff;
-  border-radius: 1.18em 1.18em .32em 1.18em;
-  font-weight: 400;
-}
-#postpay .pp__end.is-split b .w.on { color: inherit }
-#postpay .pp__end.is-split .w:not(.on) { opacity: .46 }
 
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 1100px) and (min-height: 621px) {
-    #postpay .pp__cols { grid-template-rows: repeat(4, auto) }
-    #postpay .pp__col { grid-row: span 4; gap: 0 }
-    #postpay .pp__art { margin-block: 18px 24px }
+    #postpay .pp__cols { grid-template-rows: repeat(3, auto) }
+    #postpay .pp__col { grid-row: span 3; gap: 0 }
+    #postpay .pp__txt h3 {
+      max-width: 9.2em;
+      margin-top: 22px;
+      font-size: clamp(22px, 1.94vw, 28px);
+      letter-spacing: -.042em;
+    }
   }
 }
 @media (min-width: 640px) and (max-width: 1099px),
        (min-width: 640px) and (max-height: 620px) {
   #postpay .pp__col {
-    padding: 24px;
     display: grid;
     grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    grid-template-areas: "top top" "vis txt";
-    gap: 18px 30px;
+    grid-template-areas: "panel txt";
+    gap: clamp(24px, 5vw, 72px);
     align-items: center;
   }
-  #postpay .pp__top { grid-area: top }
-  #postpay .pp__art { grid-area: vis; max-width: 296px }
+  #postpay .pp__panel { grid-area: panel; padding-inline: clamp(16px, 3vw, 32px) }
+  #postpay .pp__art { max-width: 256px }
   #postpay .pp__txt { grid-area: txt; max-width: 38ch }
+  #postpay .pp__txt h3 { font-size: clamp(23px, 3vw, 31px) }
+  #postpay .pp__txt p { font-size: 16px }
+}
+@media (max-width: 1099px), (max-height: 620px) {
+  #postpay .pp__gate {
+    padding: 0 12px;
+    margin-block: 24px;
+    background: white;
+    height: 24px;
+    align-self: stretch;
+    justify-content: center;
+  }
+  #postpay .pp__gate::before, #postpay .pp__gate::after {
+    width: auto;
+    height: 1px;
+    background: var(--paper-3);
+    position: static;
+    flex: 1;
+  }
+  #postpay .pp__gate::before { margin-right: 8px }
+  #postpay .pp__gate::after { margin-left: 8px }
 }
 @media (max-width: 1199px) {
   #postpay .pp__tag { font-size: 15px }
@@ -371,16 +511,24 @@
   #postpay .shead__note { justify-self: start; max-width: 39ch }
   #pp-h { font-size: clamp(31px, 8.6vw, 60px) }
 }
+@media (max-width: 759px) {
+  #postpay .pp__out {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    margin-top: 40px;
+    padding-block: 56px 100px;
+  }
+  #postpay .pp__end { font-size: clamp(28px, 7.2vw, 39px); margin-inline: auto; text-align: center }
+  #postpay .pp__end > b { margin-top: 1em }
+  #postpay .pp__folder { width: min(76%, 310px); grid-row: 1 }
+  #postpay .pp__front { -webkit-backdrop-filter: blur(9px) saturate(135%); backdrop-filter: blur(9px) saturate(135%) }
+}
 @media (max-width: 639px) {
   #pp-h:lang(en) { font-size: min(8.4vw, 54px) }
-  #postpay .pp__col { gap: 20px; padding: 20px 20px 25px }
-  #postpay .pp__art { max-width: 290px }
+  #postpay .pp__panel { --inset: 20px; gap: 21px }
+  #postpay .pp__art { max-width: 276px }
   #postpay .pp__txt h3 { font-size: 23px }
   #postpay .pp__txt p { margin-top: 9px }
-  #postpay .pp__out { --diameter: min(73vw, 332px); padding-block: 96px 132px }
-  #postpay .pp__end { font-size: clamp(15px, 4.1vw, 18px) }
-  #postpay .pp__end > span:not(.pp__key) { left: -11%; bottom: 74%; width: 81% }
-  #postpay .pp__end > b { right: -11%; top: 76%; max-width: 85% }
 }
 @media (prefers-reduced-motion: reduce) {
   #postpay .pp__out { --q: 1 }

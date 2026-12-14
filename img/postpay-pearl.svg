@@ -2,16 +2,16 @@
   <defs>
     <clipPath id="edge"><circle cx="300" cy="300" r="299"/></clipPath>
     <radialGradient id="pearl" cx="30%" cy="20%" r="86%">
-      <stop stop-color="#f8e9df"/>
-      <stop offset=".32" stop-color="#f5d6e0"/>
-      <stop offset=".7" stop-color="#e473a6"/>
-      <stop offset="1" stop-color="#a32364"/>
+      <stop stop-color="#eaf6ff"/>
+      <stop offset=".32" stop-color="#d2e3ff"/>
+      <stop offset=".7" stop-color="#6876fa"/>
+      <stop offset="1" stop-color="#2d23bd"/>
     </radialGradient>
     <radialGradient id="rim">
       <stop offset=".82" stop-color="white" stop-opacity="0"/>
-      <stop offset=".94" stop-color="#ffefe9" stop-opacity=".14"/>
-      <stop offset=".983" stop-color="#c93176" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#7d154c" stop-opacity=".23"/>
+      <stop offset=".94" stop-color="#ecf8ff" stop-opacity=".14"/>
+      <stop offset=".983" stop-color="#3833dc" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#261599" stop-opacity=".23"/>
     </radialGradient>
     <filter id="silk" color-interpolation-filters="sRGB" x="-15%" y="-15%" width="130%" height="130%">
       <feGaussianBlur stdDeviation="30" result="soft"/>
@@ -31,20 +31,20 @@
   <g clip-path="url(#edge)">
     <circle cx="300" cy="300" r="300" fill="url(#pearl)"/>
     <g filter="url(#silk)">
-      <path fill="#cd377d" d="M296-20C450 26 291 162 391 234S536 219 645 318L614-22Z"/>
-      <path fill="#ee9dc0" d="M232-14C452 2 476 123 387 159S349 42 232-14Z"/>
-      <path fill="#aa205e" d="M606 31C516 84 544 168 421 218C577 221 612 265 614 454Z"/>
-      <path fill="#8b164d" d="M-39 167C75 260 155 223 266 244S229 313 190 400Q109 534 238 600L-41 503Z"/>
-      <path fill="#510b31" d="M58 226Q107 289 262 245C325 297 204 344 139 465Q56 372 58 226Z"/>
-      <path fill="#fcb7cf" d="M8 152C12 309 54 392 172 524C44 473 0 435-23 322Z"/>
-      <path fill="#db6099" d="M80 545Q263 359 356 313L324 620Z"/>
-      <path fill="#fae8e1" d="M275 307C390 310 482 248 634 257L632 640H272C350 464 238 445 275 307Z"/>
-      <ellipse cx="516" cy="386" rx="136" ry="157" fill="#f6c7d7"/>
+      <path fill="#3b2ef0" d="M296-20C450 26 291 162 391 234S536 219 645 318L614-22Z"/>
+      <path fill="#91afff" d="M232-14C452 2 476 123 387 159S349 42 232-14Z"/>
+      <path fill="#2821b7" d="M606 31C516 84 544 168 421 218C577 221 612 265 614 454Z"/>
+      <path fill="#24199e" d="M-39 167C75 260 155 223 266 244S229 313 190 400Q109 534 238 600L-41 503Z"/>
+      <path fill="#120860" d="M58 226Q107 289 262 245C325 297 204 344 139 465Q56 372 58 226Z"/>
+      <path fill="#98b9ff" d="M8 152C12 309 54 392 172 524C44 473 0 435-23 322Z"/>
+      <path fill="#5169f7" d="M80 545Q263 359 356 313L324 620Z"/>
+      <path fill="#e5f4ff" d="M275 307C390 310 482 248 634 257L632 640H272C350 464 238 445 275 307Z"/>
+      <ellipse cx="516" cy="386" rx="136" ry="157" fill="#b3d4ff"/>
     </g>
     <g filter="url(#light)" fill="none" stroke-linecap="round">
-      <path stroke="#ffeddc" stroke-width="16" d="M11 305Q29 328 43 401M89 137Q109 69 200 25M539 137Q566 173 569 217M265 578L333 573"/>
-      <path stroke="#ffcee0" stroke-width="13" d="M21 229Q8 290 37 318M104 468Q138 516 218 553M582 219Q594 252 578 280"/>
-      <path stroke="#8e144b" stroke-width="16" d="M14 368Q22 409 67 448M192 559Q231 579 261 576M252 5L295 2M450 46L496 98"/>
+      <path stroke="#f2faff" stroke-width="16" d="M11 305Q29 328 43 401M89 137Q109 69 200 25M539 137Q566 173 569 217M265 578L333 573"/>
+      <path stroke="#c4ddff" stroke-width="13" d="M21 229Q8 290 37 318M104 468Q138 516 218 553M582 219Q594 252 578 280"/>
+      <path stroke="#241b9b" stroke-width="16" d="M14 368Q22 409 67 448M192 559Q231 579 261 576M252 5L295 2M450 46L496 98"/>
     </g>
     <circle cx="300" cy="300" r="300" fill="url(#rim)"/>
     <path d="M0 0h600v600H0z" filter="url(#grain)" opacity=".145" style="mix-blend-mode:hard-light"/>
