@@ -234,19 +234,23 @@
 .hv .hv-track { top: 0; left: 0 }
 .hv .hv-slot { left: 0; transform-origin: 0 0; will-change: auto; container: cover / inline-size }
 .hv .hv-stage__mask > .hv-stage__in { will-change: auto }
-/* Keep both details away from the border, with no filter on moving artwork. */
+/* Compact brand tiles use a tinted surface rather than a backdrop filter
+   on the moving, clipped covers. Only the name track expands. */
 .hv .hv-card {
   --seen: calc(var(--cw) * var(--visible-fraction,1));
   --gap-size: max(5px, var(--seen)*.06);
   --type-size: min(max(11px, var(--cw)*var(--label-ratio,.069)), max(10px, var(--seen)*.116));
+  --tile-size: clamp(26px, 11px + var(--cw)*.125, 48px);
   --inset: var(--gap-size);
   --label-size: var(--type-size);
+  --tile: var(--tile-size);
   -webkit-tap-highlight-color: transparent;
 }
 @supports (width: round(nearest, 1px, 1px)) {
   .hv .hv-card {
     --inset: round(nearest, var(--gap-size), 1px);
     --label-size: round(nearest, var(--type-size), 1px);
+    --tile: round(nearest, var(--tile-size), 2px);
   }
 }
 .hv .hv-card__label, .hv .hv-card__mark {
@@ -257,19 +261,43 @@
 .hv .hv-card__label {
   top: var(--inset);
   left: calc(var(--cut-left,0%) + var(--inset));
+  display: grid;
+  grid-template-columns: var(--tile) minmax(0, 0fr);
+  place-items: center;
+  height: var(--tile);
   width: max-content;
+  max-width: calc(var(--seen) - 2*var(--inset));
+  border-radius: calc(var(--tile)*.21);
+  background-color: #12121466;
+  background-color: color-mix(in srgb, var(--ka) 38%, transparent);
+  background-image: linear-gradient(140deg, #ffffff1f, #ffffff04 52%, #ffffff14);
+  box-shadow: inset 0 1px 0 #ffffff35, inset 0 0 0 1px #ffffff20;
+}
+.hv :is([data-key="charge"],[data-key="kadr"],[data-key="strata"],[data-key="northwall"]) .hv-card__label {
+  background-color: #ffffff0f;
+}
+.hv .hv-card__label svg {
+  display: block;
+  width: 62%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.hv .hv-card__name {
+  justify-self: stretch;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: clamp(10px, var(--cw)*.05, 12px);
+  font-weight: 450;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+}
+.hv .hv-card__name > span {
+  display: block;
+  margin-right: calc(var(--tile)*.3);
   white-space: nowrap;
-  padding: .425em .74em;
-  font-size: var(--label-size);
-  font-weight: 500;
-  letter-spacing: -.015em;
-  line-height: 1.15;
-  border-radius: 999px;
-  background-color: #111116a8;
-  background-image:
-    linear-gradient(120deg,#ffffff20,transparent 58%,#ffffff0b),
-    linear-gradient(24deg,color-mix(in srgb,var(--kb) 32%,transparent),transparent 90%);
-  box-shadow: inset 0 1px 1px #ffffff42, inset 0 0 0 1px #ffffff12;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .hv .hv-card__mark {
   bottom: calc(var(--inset) + 2px);
@@ -284,24 +312,32 @@
 @container cover (max-width: 103px) {
   .hv :is(.hv-card__label,.hv-card__mark) { display: none }
 }
-@media (forced-colors: active) {
-  .hv .hv-card__label { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
+.hv .hv-card:focus-visible .hv-card__label {
+  grid-template-columns: var(--tile) minmax(0, 1fr);
+  background-color: #111116c4;
 }
-@media (hover: hover) {
-  .hv .hv-card:hover .hv-card__label { background-color: #151519ce }
+.hv .hv-card:focus-visible .hv-card__name { opacity: 1 }
+@media (hover: hover) and (pointer: fine) {
+  .hv .hv-card:hover .hv-card__label {
+    grid-template-columns: var(--tile) minmax(0, 1fr);
+    background-color: #111116c4;
+  }
+  .hv .hv-card:hover .hv-card__name,
   .hv .hv-card:hover .hv-card__mark { opacity: 1 }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hv .hv-card { transition: translate .25s var(--ease-out), scale .15s var(--ease-out) }
   .hv .hv-card:active { scale: .96 }
-  .hv .hv-card__label { transition: opacity .2s var(--ease-out), background-color .15s }
+  .hv .hv-card__label {
+    transition: grid-template-columns .24s var(--ease-out), opacity .2s, background-color .18s;
+  }
+  .hv .hv-card__name { transition: opacity .16s }
   .hv .hv-card__mark { transition: opacity .18s }
   .hv.is-pl .hv-slot :is(.hv-card__label,.hv-card__mark) { opacity: 0 }
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .hv .hv-card:hover { translate: 0 -3px }
   }
 }
-
 .hv .hv-cap__go .hv-pill__i { color: inherit; background: transparent }
 .hv .hv-cap__it:not(.is-on) { pointer-events: none }
 .hv .hv-cap__go { height: 44px; padding-left: 18px; gap: 5px }
@@ -481,7 +517,7 @@
   .hv .hv-rb { background: #fff; color: var(--ink) }
   .hv .hv-seg__th { background: #141416; color: white }
   .hv .hv-brm ~ .hv-w .hv-wt, .hv .hv__lead { color: var(--ink-2) }
-  .hv .hv-card__label { background: white; color: var(--ink); box-shadow: none }
+  .hv .hv-slot .hv-card .hv-card__label { background: white; color: var(--ink); box-shadow: none }
   .hv .hv__cta .hv-pill--ink .hv-pill__i, .hv .hv-now__go { background: var(--ink) }
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before,
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::after { display: none }
@@ -491,4 +527,7 @@
   .hv .hv-card, .hv .hv-rb, .hv .hv-bggl, .hv .hv-now, .hv .hv-now__go,
   .hv :is(.hv__cta .hv-pill--ink .hv-pill__i, .hv-now__go)::before { transition: none }
   .hv .hv__bg, .hv .hv-pill, .hv .hv-pill *, .hv .hv-seg *, .hv .hv-rb * { transition: none }
+}
+@media (forced-colors: active) {
+  .hv .hv-slot .hv-card .hv-card__label { border: 1px solid CanvasText; background: Canvas; color: CanvasText }
 }
