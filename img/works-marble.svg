@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" preserveAspectRatio="none">
+  <defs>
+    <!-- Two broad folds of the same blue glass as the payment milestones. -->
+    <linearGradient id="milk" x2=".28" y2="1">
+      <stop stop-color="#f6f7fc"/><stop offset=".48" stop-color="#f2f6ff"/><stop offset="1" stop-color="#f9f8f6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1=".64" x2=".94" y2=".22">
+      <stop stop-color="#ddebff"/><stop offset=".24" stop-color="#a6c4ff"/>
+      <stop offset=".51" stop-color="#584fe9"/><stop offset=".72" stop-color="#bacffd"/>
+      <stop offset=".89" stop-color="#8493ff"/><stop offset="1" stop-color="#dfeeff"/>
+    </linearGradient>
+    <radialGradient id="ice" cx="30%" cy="28%" r="80%">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#e4f2ff"/><stop offset="1" stop-color="#bccafa"/>
+    </radialGradient>
+    <filter id="silk" color-interpolation-filters="sRGB" x="-14%" y="-20%" width="128%" height="140%">
+      <feGaussianBlur stdDeviation="43" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .005" numOctaves="3" seed="3" result="field"/>
+      <feDisplacementMap in="soft" in2="field" scale="127" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rim" color-interpolation-filters="sRGB" x="-12%" y="-16%" width="124%" height="132%">
+      <feGaussianBlur stdDeviation="11" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".01" numOctaves="2" seed="6" result="field"/>
+      <feDisplacementMap in="soft" in2="field" scale="39" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="2" seed="11"/>
+      <feColorMatrix values="1.2 1.2 0 0 -.7  1.2 1.2 0 0 -.7  1.2 1.2 0 0 -.7  0 0 0 0 1"/>
+    </filter>
+  </defs>
+  <path fill="url(#milk)" d="M0 0h1440v900H0z"/>
+  <g filter="url(#silk)">
+    <path fill="url(#fold)" d="M-190 673C30 869 311 706 473 478S706 157 960 157Q1362 158 1557-175L1630 370Q1237 332 1042 459C684 769 240 1116-122 967Z"/>
+    <path fill="#d2e6ff" d="M-92 222C336 6 583 297 686 169S860-50 1133-87C720-190 291-164-92 222Z"/>
+    <path fill="#5147ec" d="M1618 7C1288 27 1345 207 1045 166S784 463 610 468C1077 496 1270 163 1593 424Z"/>
+    <path fill="#24199e" d="M900 322C1094 294 1042 151 1337 188C1140 218 1158 442 900 322Z"/>
+    <path fill="#bddcff" d="M1540-76C1375 195 1518 296 1092 340C1277 445 1421 371 1575 380Z"/>
+    <path fill="#edf8ff" d="M1383 57C1202 202 1081 66 848 377C1220 135 1201 361 1383 57Z"/>
+    <path fill="url(#ice)" d="M-22 626Q317 825 489 371T834 66Q704 515 442 670T-22 626Z"/>
+    <path fill="#4945da" d="M58 1049C203 810 539 814 429 541Q498 636 752 478C667 823 318 934 58 1049Z"/>
+    <path fill="#3124b7" d="M306 912Q337 742 590 668L417 901Z"/>
+    <path fill="#91abff" d="M127 975C145 798 367 749 426 732S456 668 466 594Q534 725 318 846L182 958Z"/>
+    <path fill="url(#ice)" d="M359 1029Q567 667 929 502Q741 626 735 731T554 1074Z"/>
+    <path fill="#cfdeff" d="M1470 588Q1308 389 896 651Q729 773 724 966L833 951Q823 673 1470 588Z"/>
+    <path fill="#fff" d="M833 1024Q840 535 1282 474C1052 643 1239 840 833 1024Z"/>
+  </g>
+  <g filter="url(#rim)" fill="none" stroke-linecap="round">
+    <path stroke="#f8fcff" stroke-width="24" opacity=".82" d="M-30 718Q64 759 176 726M359 622Q419 555 460 439M795 161Q861 129 1015 147M1213 138Q1382 118 1452-9"/>
+    <path stroke="#e0eeff" stroke-width="20" d="M253 905Q291 816 391 787M654 711Q717 605 831 579M1132 407Q1291 334 1487 409"/>
+    <path stroke="#5249e6" stroke-width="17" opacity=".5" d="M393 911Q438 810 518 768M888 191Q958 174 1042 195M1453 319L1396 366"/>
+  </g>
+  <path d="M0 0h1440v900H0z" filter="url(#grain)" opacity=".125" style="mix-blend-mode:hard-light"/>
+</svg>
