@@ -158,11 +158,11 @@ html.js-on .lzb:not(.is-near) :is(.pp__art,.wkl__spill,.fc__art,.nc__art,.step__
   }
   .stage-nav::after{
     right:auto;width:calc(100% / var(--count) - 6px);background:var(--acc);
-    transform:translateX(calc(var(--at) * (100% + 6px)))
+    transform:translateX(calc(var(--at) * (100% + 6px) + var(--pull,0px)))
   }
   .stage-nav button[aria-current=step]{color:var(--acc)}
   .stage-nav button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-  .story-live .stage-nav::after{transition:transform .49s cubic-bezier(.22,.80,.2,1)}
+  .story-live .stage-nav::after{transition:transform .56s cubic-bezier(.22,.80,.2,1)}.story-live .stage-nav.is-dragging::after{transition:transform .07s ease-out}
   :is(#postpay,#process).has-story :is(#pp-cols,.steps){
     display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
     position:relative;align-items:start;gap:0;isolation:isolate
@@ -240,10 +240,10 @@ html.js-on .lzb:not(.is-near) :is(.pp__art,.wkl__spill,.fc__art,.nc__art,.step__
     transition:opacity .14s ease-in,transform .28s cubic-bezier(.37,0,.28,1)
   }
   :is(#postpay,#process).story-live [data-phase=here] :is(.pp__txt,.pp__top,.pp__vis,.step__h,.step__p,.step__out,.pr-model){
-    transition:opacity .28s ease-out .102s,transform .5s cubic-bezier(.2,.8,.2,1) .06s
+    transition:opacity .35s ease-out .12s,transform .58s cubic-bezier(.2,.8,.2,1) .075s
   }
   :is(#postpay,#process).story-live [data-phase=here] :is(.pp__vis,.pr-model){
-    transition:opacity .32s ease-out .045s,transform .55s cubic-bezier(.2,.8,.21,1)
+    transition:opacity .4s ease-out .065s,transform .64s cubic-bezier(.2,.8,.21,1)
   }
   #process.story-live [data-phase=here] .step__p{transition-delay:.13s,.09s}
   #process.story-live [data-phase=here] .step__out{transition-delay:.16s,.11s}
@@ -292,4 +292,29 @@ html.js-on .lzb:not(.is-near) :is(.pp__art,.wkl__spill,.fc__art,.nc__art,.step__
   #process.has-story .step__p,#process.has-story .step__out,#process.has-story .step__art{margin:0}
   #process.has-story .step__art{height:min(40svh,28vw);max-height:40svh}
   #process.has-story .step__p,#process.has-story .step__out,#process.has-story .step__h{grid-column:2}
+}
+
+@media (max-width:760px){#featured .fgrid .fc{scroll-snap-stop:always}#featured .fgrid.fc-touch{touch-action:pan-y pinch-zoom}#featured .fgrid.fc-touch.is-panning{scroll-snap-type:none}}
+
+/* Reuse the original waterline, rasterised once rather than painting
+   mask-position on every scroll frame. The pale base remains visible. */
+#postpay .pp-water{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  #postpay.has-story.with-water .pp__art::after{content:none}
+  #postpay.has-story.with-water .pp-water{
+    display:block;position:absolute;visibility:visible;pointer-events:none;
+    height:117%;aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;
+    transition:opacity .42s ease
+  }
+  #postpay .pp-water>span,#postpay .pp-water>span>span{
+    position:absolute;display:block;left:0;top:0;pointer-events:none
+  }
+  #postpay .pp-water>span{
+    width:300%;height:120%;--water-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' preserveAspectRatio='none'%3E%3Cpath d='M0 10Q26 15.2 52 10T104 10C132 15.6 151 7 169 9Q188 11.077 200 9.742A215 100 0 0 1 300 9.742V200H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 166.666667%;
+    -webkit-mask:var(--water-mask);mask:var(--water-mask)
+  }
+  #postpay .pp-water>span>span{
+    width:33.333333%;height:83.333333%;border-radius:50%;
+    background:linear-gradient(160deg,#3935f100 10%,#3326ec38),var(--pearl)
+  }
 }
