@@ -1,0 +1,36 @@
+# AngeloV — Vladimir Angelov
+
+> Vladimir Angelov designs and develops websites remotely from Saint Petersburg. This is his personal portfolio. The case studies document his design and development work and distinguish client projects from concepts.
+
+## Services and terms
+
+- [Portfolio](https://vivlk.github.io/portfolio/en/) — UI/UX design, landing pages, online stores, corporate websites and redesigns.
+- [Process](https://vivlk.github.io/portfolio/en/#process) — brief, prototype, design in Figma, development and launch.
+- [Platforms](https://vivlk.github.io/portfolio/en/#results) — Tilda and Zero Block, HTML, CSS and JavaScript, React or Next.js, depending on the project.
+- [Payment](https://vivlk.github.io/portfolio/en/#postpay) — no advance payment. Each stage is paid for after approval. After final payment the client receives the Figma files, code and access.
+- [Contact Vladimir](https://vivlk.github.io/portfolio/en/#contact) — the first 30 minutes are free. Discuss the scope, schedule and quote directly with Vladimir.
+- [Telegram](https://t.me/aaaccidenttt1) and [email](mailto:angeloffvlad@yandex.ru).
+
+## Selected work
+
+- [All 14 case studies](https://vivlk.github.io/portfolio/en/projects.html) — project summaries and demos.
+- [arca — landing page for a building recognition app](https://vivlk.github.io/portfolio/en/case-arca.html) (Concept project). How can visitors try an architecture app before installing it? This landing page concept lets them scan facades from three cities and explore walking routes.
+- [zaria — sunrise lamp shop redesign](https://vivlk.github.io/portfolio/en/case-zaria.html) (Concept project). A concept redesign for a one-product shop. Scroll from evening to sunrise to see how a Three.js lamp changes its light and explore the design in detail.
+- [vitok — space lecture website with 3D animation](https://vivlk.github.io/portfolio/en/case-vitok.html) (Concept project). A website concept for a space lecture series. See how I built a scroll-driven orbit around Sputnik 1 in Three.js, a five-talk programme and ticket options.
+- [Leaf&Field — herb and tea farm website](https://vivlk.github.io/portfolio/en/case-leaf-field.html) (Client project). I designed and built a website for a farm near St Petersburg. A harvest calendar shows what is in season and a tea builder lets visitors mix their own blend.
+- [strata — interactive natural stone catalogue](https://vivlk.github.io/portfolio/en/case-strata.html) (Concept project). A natural stone catalogue concept for architects. Explore eight stones, zoom into the grain, compare four bookmatching layouts and preview a slab on a wall.
+- [SkyLingua — landing page for an online English school](https://vivlk.github.io/portfolio/en/case-skylingua.html) (Concept project). A landing page concept for an online English school. Explore an interactive CEFR scale, sample lessons and app screens that show the path to B2.
+- [apnea — freediving school website with a 3D dive](https://vivlk.github.io/portfolio/en/case-apnea.html) (Concept project). A website concept for a freediving school in Kaş. Follow a 62-metre dive on scroll and see how I built the Three.js scene, depth gauge and AIDA course selector.
+- [BodyBrush — massage and spa website built on Tilda](https://vivlk.github.io/portfolio/en/case-bodybrush.html) (Client project). I designed and built the BodyBrush website for a massage studio in St Petersburg. Explore 13 service pages, a treatment quiz and a package calculator on Tilda.
+- [charge — landing page for an EV charging network](https://vivlk.github.io/portfolio/en/case-charge.html) (Concept project). A concept for an EV charging network. Explore the Three.js charging station, an OpenStreetMap route from Prague to the Adriatic and a trip cost calculator.
+- [Northwall — construction company website](https://vivlk.github.io/portfolio/en/case-northwall.html) (Concept project). A construction website concept for Northwall. Explore three areas of work, the project team and five stages of construction from concept to handover.
+- [Uniform — custom merch website and cost calculator](https://vivlk.github.io/portfolio/en/case-uniform.html) (Concept project). A website concept for a custom merch workshop. Explore the catalogue, product page and quote calculator with garment, print method, size and quantity controls.
+- [Keld Studio — architecture studio website](https://vivlk.github.io/portfolio/en/case-keld.html) (Concept project). An architecture website concept for a studio designing waterfront homes. See how I built a 210-frame fly-through on Canvas and adapted it for phones.
+- [Sylva — microgreens subscription website](https://vivlk.github.io/portfolio/en/case-sylva.html) (Concept project). A microgreens subscription website concept. See how a harvest calendar builds a box, taste filters narrow the selection and QR codes trace each tray.
+- [kadr. — streetwear website and product page](https://vivlk.github.io/portfolio/en/case-kadr.html) (Concept project). A streetwear website concept inspired by cinema. See how I turned product categories into scenes and built colour and image controls for the product page.
+
+## Other resources
+
+- [Русская версия](https://vivlk.github.io/portfolio/llms.txt)
+- [Sitemap](https://vivlk.github.io/portfolio/sitemap.xml)
+- [Privacy policy](https://vivlk.github.io/portfolio/en/privacy.html)
