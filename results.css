@@ -199,36 +199,70 @@
 .is-ready .metrics em::after { transform:scaleX(var(--ratio,0)); transition:transform var(--rs-duration) var(--e-out) }
 .bc__note { font:400 .795rem/1.35 var(--f); letter-spacing:-.006em; color:#40435c; text-wrap:pretty }
 
-/* A single icon and a short description for each deliverable. */
+/* Keep the icon beside its caption until the card can fit two columns. */
+.bc--platform { container-type:inline-size }
 .spec {
+  --tile:clamp(42px,12cqi,54px);
+  display:grid;
   flex:1;
-  margin-top:clamp(22px,2vw,30px);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:16px;
-  --tile:44px;
-  padding-block:4px;
+  row-gap:28px;
+  margin-top:clamp(24px,6.6cqi,32px);
 }
-.spec div { position:relative; padding-left:calc(var(--tile) + 15px); min-height:var(--tile); align-content:center }
-.spec dt { font:500 1.04rem/1.22 var(--f); letter-spacing:-.022em }
+.spec div { position:relative; align-content:center; padding-left:calc(var(--tile) + 13px) }
+.spec dt { font:500 clamp(1rem,4.1cqi,1.125rem)/1.2 var(--f); letter-spacing:-.028em }
 .spec dt i {
+  position:absolute;
+  left:-3px;
+  top:50%;
+  transform:translateY(-50%);
   width:var(--tile);
   height:var(--tile);
-  position:absolute;
-  inset:50% auto auto 0;
-  transform:translateY(-50%);
-  display:grid;
-  place-items:center;
   pointer-events:none;
 }
 .spec svg {
+  display:block;
   width:100%;
   height:100%;
   overflow:visible;
   filter:drop-shadow(0 3px 3px #3533d21f);
 }
-.spec dd { margin-top:4px; font-size:.875rem; line-height:1.36; letter-spacing:-.012em; color:var(--rs-quiet); text-wrap:balance }
+.spec div:nth-child(3) svg { scale:.88 }
+.spec dd {
+  margin-top:5px;
+  font-size:.875rem;
+  line-height:1.35;
+  letter-spacing:-.012em;
+  color:var(--rs-quiet);
+  text-wrap:balance;
+}
+@container (width < 24.5rem) {
+  .spec div + div::before {
+    content:"";
+    position:absolute;
+    inset:-14px 0 auto calc(var(--tile) + 13px);
+    height:1px;
+    background:#28244515;
+  }
+}
+@container (width >= 24.5rem) {
+  .spec {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto 1fr auto;
+    gap:18px 7%;
+    align-items:start;
+  }
+  .spec::after {
+    content:"";
+    grid-area:2/1/3/-1;
+    align-self:center;
+    height:1px;
+    background:linear-gradient(90deg,#2824451c,#28244510 44%,transparent 50%,#28244510 56%,#2824451c);
+  }
+}
+@container (24.5rem <= width < 36rem) {
+  .spec div { padding-left:0 }
+  .spec dt i { display:block; position:static; transform:none; margin:0 0 10px -3px }
+}
 
 /* Actual desktop and mobile layouts from the same portfolio project. */
 .bc--screens {
@@ -429,9 +463,6 @@
 }
 @media (max-width:1180px) {
   #results { --rs-pad:24px }
-  .spec { --tile:39px }
-  .spec div { padding-left:calc(var(--tile) + 12px) }
-  .spec dt { font-size:1rem }
   .bc__head { gap:14px }
   .bc--speed .seg button { padding-inline:9px }
   .speed { gap:24px }
@@ -444,7 +475,6 @@
   .bc--speed,.bc--platform { grid-column:span 12 }
   .bc--speed .bc__p { max-width:52ch; text-wrap:pretty }
   .bc--screens,.bc--analytics { grid-column:span 6 }
-  .spec { display:grid; grid-template-columns:1fr 1fr; gap:24px 32px }
   .speed { gap:7%; padding-block:24px; padding-inline:3% }
   .metrics { gap:19px }
   .plot { height:172px }
@@ -460,8 +490,6 @@
   .bc__p { max-width:51ch; font-size:.9375rem }
   .bc--speed .seg button { padding-inline:10px }
   .speed { padding-inline:0; gap:5% }
-  .spec { grid-template-columns:1fr; gap:20px }
-  .spec dd { text-wrap:pretty }
   .plot { height:clamp(156px,29vw,190px) }
   .plot__tip { padding:9px 13px; border-radius:15px }
   .devs__pair { max-width:395px }
