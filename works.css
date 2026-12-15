@@ -303,14 +303,83 @@
   pointer-events:none;
 }
 #wk:not(.is-mini) .wcard::after { content:none }
+/* Match the integer offsetHeight used by the reel, including during entry. */
+@supports (height:round(nearest,1px,1px)) {
+  #wk .wk__list li { height:round(nearest,clamp(48px,6.45vh,58px),1px) }
+}
+/* A single stationary glass selection for the scrolling list. */
+#wk:not(.is-mini) {
+  --lens-tint:rgb(255 255 255 / .42);
+  --lens-light:inset 0 1px 1px #fff, inset 0 0 0 1px #ffffffa6,
+    inset 0 -2px 3px #8c9acd20, 0 0 0 .5px #6882bd27;
+  --lens-depth:0 2px 3px #20235209, 0 9px 22px -7px #26316930;
+  --lens-filter:blur(15px) saturate(170%);
+}
+@media (min-width:1100px) and (min-height:531px) {
+  #wk:not(.is-mini) .wk__nav {
+    --step:clamp(48px,6.45vh,58px);
+    --lens-width:clamp(146px,11vw,168px);
+    --radius: min(50%,calc(2.85 * var(--step)));
+    --mask:linear-gradient(transparent calc(50% - var(--radius)),#000 calc(50% - var(--step) * 1.15),
+      #000 calc(50% + var(--step) * 1.15),transparent calc(50% + var(--radius)));
+    clip-path:inset(max(0px,calc(50% - 2.5 * var(--step))) 0);
+    left:calc(var(--pad) - 22px);
+    width:calc(var(--lens-width) + 44px);
+  }
+  #wk:not(.is-mini) .wk__nav::before {
+    content:"";
+    position:absolute;
+    pointer-events:none;
+    left:22px;
+    width:var(--lens-width);
+    top:50%;
+    transform:translateY(-50%);
+    height:44px;
+    border-radius:999px;
+    background:linear-gradient(124deg,#ffffffaa,#f7faff2e 43%,#c9d3ff40 80%,#ffffffa6),var(--lens-tint);
+    box-shadow:var(--lens-light),var(--lens-depth);
+    -webkit-backdrop-filter:var(--lens-filter);
+    backdrop-filter:var(--lens-filter);
+  }
+  #wk:not(.is-mini) .wk__list { left:22px; width:var(--lens-width) }
+  #wk:not(.is-mini) .wk__list button {
+    justify-content:center;
+    width:100%;
+    padding:0;
+    font-size:clamp(15px,1.08vw,17px);
+    line-height:1.2;
+    letter-spacing:-.02em;
+    font-weight:400;
+    color:#596071;
+    border-radius:999px;
+    background:transparent;
+    box-shadow:none;
+    transition:transform .18s var(--e-out),color .16s;
+  }
+  #wk:not(.is-mini) .wk__list :is(i,img), #wk:not(.is-mini) .wk__list button::after { display:none }
+  #wk:not(.is-mini) .wk__list .is-on button { color:var(--acc-h); font-weight:500 }
+  #wk:not(.is-mini) .wk__list button:focus-visible { outline:2px solid var(--acc); outline-offset:-2px }
+  @media (hover:hover) {
+    #wk:not(.is-mini) .wk__list li:not(.is-on) button:hover { color:var(--ink); background:transparent }
+  }
+}
+
+/* The original miniature keeps its reflection. Only the expanded reel has captions. */
+#wk .wcard__label { display:none }
 #wk:not(.is-mini) .wcard__ph {
+  --rim:clamp(3px, calc(var(--peek-h) * .052), 6px);
+  --outer:clamp(12px,calc(var(--peek-h) * .22),25px);
+  --badge-size:clamp(11px,calc(var(--peek-h) * .132),12px);
+  --badge-inset:calc(var(--rim) + clamp(4px,calc(var(--peek-h) * .081),10px));
+  container-type:inline-size;
   position:absolute;
   inset:50% 0 auto;
   height:var(--peek-h);
   transform:translateY(-50%);
-  border-radius:clamp(12px,calc(var(--peek-h) * .2),24px);
-  background:linear-gradient(150deg,#ffffffed,#ffffff5e 60%,#ffffffe3);
-  box-shadow:inset 0 0 0 1px #ffffffc2, 0 2px 6px #21203d0a, 0 10px 23px -7px #1e21523b;
+  border-radius:var(--outer);
+  background:linear-gradient(124deg,#ffffffdc,#ffffff36 29%,#ffffff82 53%,#fffffe26 74%,#ffffffe3),
+    linear-gradient(#ffffff59,#e7efff38),var(--cover) center / 103% auto no-repeat;
+  box-shadow:var(--lens-light),var(--lens-depth);
   pointer-events:none;
   transition:scale .22s var(--e-out);
 }
@@ -319,16 +388,64 @@
 #wk:not(.is-mini) .wcard__ph::before {
   content:"";
   position:absolute;
-  --rim:clamp(2px, calc(var(--peek-h) * .034), 4px);
   inset:var(--rim);
-  border-radius:clamp(10px,calc(var(--peek-h) * .166),20px);
-  background:var(--cover) 50% 50% / cover no-repeat;
-  box-shadow:inset 0 0 0 1px #17204412;
+  border-radius:calc(var(--outer) - var(--rim));
+  background:var(--cover) center / cover no-repeat;
+  box-shadow:inset 0 1px 1px #09132824,0 1px 1px #ffffffb8,0 -1px 2px #20204118;
+}
+#wk:not(.is-mini) .wcard__ph::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  padding:var(--rim);
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(152deg,#ffffffa3,transparent 35%,#f4fcff3d 57%,transparent 73%,#ffffffbf);
+  -webkit-backdrop-filter:blur(6px) saturate(155%);
+  backdrop-filter:blur(6px) saturate(155%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;
+}
+#wk:not(.is-mini) .wcard__label {
+  position:absolute;
+  z-index:1;
+  top:var(--badge-inset);
+  left:var(--badge-inset);
+  display:inline-flex;
+  align-items:center;
+  gap:.35em;
+  padding:.37em .68em .37em .49em;
+  pointer-events:none;
+  border-radius:.84em;
+  background:linear-gradient(125deg,#ffffff23,#ffffff06 56%,#ffffff17),#0b0c18a8;
+  color:#fff;
+  font:500 var(--badge-size)/1.16 var(--f);
+  letter-spacing:-.016em;
+  white-space:nowrap;
+  box-shadow:inset 0 1px 0 #ffffff66,inset 0 0 0 .75px #ffffff45,0 1px 4px #0e0a1d1c;
+  -webkit-backdrop-filter:blur(9px) saturate(155%);
+  backdrop-filter:blur(9px) saturate(155%);
+}
+#wk .wcard__label svg { width:1.18em; height:1.18em; flex:none }
+@container (max-width:215px) {
+  #wk:not(.is-mini) .wcard__label { padding:.34em .59em }
+  #wk .wcard__label svg { display:none }
+}
+@container (max-width:165px) {
+  #wk:not(.is-mini) .wcard__label {
+    left:0;
+    translate:-48% 0;
+    font-size:10.5px;
+    background-color:#101525d1;
+  }
+  #wk:not(.is-mini) .wcard.is-neighbour .wcard__label { pointer-events:auto }
 }
 @media (hover:hover) {
-  #wk:not(.is-mini) .wcard__ph:hover { scale:1.04 }
+  #wk:not(.is-mini) .wcard__ph:hover { scale:1.026 }
 }
-#wk:not(.is-mini) .wcard__ph:active { scale:.98 }
+#wk:not(.is-mini) .wcard__ph:active { scale:.97 }
 
 /* Graphite chassis. Each face shares the same thickness and hinge axis. */
 #wk:not(.is-mini) .wk__lt {
@@ -443,3 +560,26 @@
   #wk:not(.is-mini) .wkl__lid { transition:transform .42s var(--e-out) }
 }
 @keyframes wk-neighbours { from { opacity:0 } }
+
+@supports not ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  #wk:not(.is-mini) .wcard__ph::after { content:none }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  #wk:not(.is-mini) .wk__nav::before { background:#ffffffec }
+  #wk:not(.is-mini) .wcard__label { background:#161924e6 }
+}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more), (forced-colors:active) {
+  #wk:not(.is-mini) .wk__nav::before, #wk:not(.is-mini) .wcard__ph, #wk:not(.is-mini) .wcard__label {
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    background:var(--wk-paper);
+    color:var(--ink);
+    box-shadow:inset 0 0 0 1px var(--wk-text);
+  }
+  #wk:not(.is-mini) .wcard__ph::after { content:none }
+  #wk:not(.is-mini) .wk__list button { color:var(--ink) }
+  #wk:not(.is-mini) .wk__list .is-on button { color:var(--acc-h); outline:1px solid currentColor }
+}
+@media (prefers-reduced-motion:reduce) {
+  #wk:not(.is-mini) .wcard__ph, #wk:not(.is-mini) .wk__list button { transition:none; scale:1 }
+}
