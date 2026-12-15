@@ -31,7 +31,7 @@
 .fgrid {
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:clamp(36px,3.6vw,58px) var(--gutter);
+  gap:var(--gutter);
 }
 .fc {
   position:relative;
@@ -41,12 +41,13 @@
   color:var(--ink);
   scroll-margin-block:14px 92px;
   container-type:inline-size;
-  border-radius:var(--corner) var(--corner) 10px 10px;
+  border-radius:var(--corner);
+  isolation:isolate;
 }
 .fc--w { grid-column:span 7 }
 .fc__media {
   position:relative;
-  height:clamp(max(365px,var(--fh)*.9),calc(70svh - 92px),var(--fh));
+  height:var(--fh);
   isolation:isolate;
   overflow:hidden;
   border-radius:var(--corner);
@@ -96,38 +97,68 @@
 .fc__name svg { width:1.2em; height:1.2em; flex:none }
 .fc__go { right:var(--inset); width:40px; border-radius:50% }
 .fc__go .i { width:19px; height:19px }
+/* One caption on the artwork. The fade follows wrapped text and stays
+   anchored while the photograph moves behind it. */
 .fc__ttl {
+  --feather:clamp(58px,13cqi,84px);
+  position:absolute;
+  inset:auto 0 0;
+  isolation:isolate;
+  border-radius:0 0 var(--corner) var(--corner);
   display:grid;
-  align-items:baseline;
   grid-template-columns:minmax(0,1fr) auto;
-  gap:7px 12px;
-  margin:16px 3px 0;
+  align-items:baseline;
+  gap:10px 12px;
+  padding:0 calc(var(--inset) + 5px) calc(var(--inset) + 4px);
+  color:white;
+  pointer-events:none;
+}
+.fc__ttl::before {
+  content:"";
+  position:absolute;
+  inset:calc(-1 * var(--feather)) 0 0;
+  z-index:-1;
+  border-radius:inherit;
+  background:linear-gradient(#080a13b0,#080a13a6 60%,#080a13b8);
+  -webkit-backdrop-filter:blur(7px) saturate(120%);
+  backdrop-filter:blur(7px) saturate(120%);
+  --shade:linear-gradient(transparent, #0002 calc(var(--feather)*.35),
+    #0009 calc(var(--feather)*.76), #000 calc(var(--feather) + 10px));
+  -webkit-mask-image:var(--shade);
+  mask-image:var(--shade);
 }
 .fc__sub {
-  font-size:clamp(20px,1.63vw,25px);
+  font-size:clamp(19px,1.52vw,23px);
   line-height:1.15;
   font-weight:500;
-  letter-spacing:-.035em;
+  letter-spacing:-.03em;
   text-wrap:balance;
+  text-shadow:0 1px 5px #0003;
 }
-.fc__year, .fc__tags {
-  color:var(--f-secondary);
-  font-size:clamp(14px,1.06vw,16px);
-  line-height:1.34;
-  letter-spacing:-.016em;
+.fc__year {
+  font-size:clamp(13px,1vw,15px);
+  line-height:1.25;
+  letter-spacing:-.015em;
+  font-variant-numeric:tabular-nums;
+  color:#ffffffe6;
 }
-.fc__year { font-variant-numeric:tabular-nums }
-.fc__tags { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:3px 1.36em; overflow:hidden }
-.fc__tags span { position:relative; white-space:nowrap }
-.fc__tags span::before {
-  position:absolute;
-  top:calc(50% - 1.5px);
-  left:calc(-.68em - 1.5px);
-  content:"";
-  width:3px;
-  height:3px;
-  background:#a09faa;
-  border-radius:50%;
+.fc__tags {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-wrap:wrap;
+  font-size:clamp(12px,.9vw,14px);
+  font-weight:400;
+  line-height:1.25;
+  letter-spacing:-.01em;
+}
+.fc__tags span {
+  padding:.42em .82em;
+  border-radius:999px;
+  background:linear-gradient(115deg,#ffffff22,#ffffff13);
+  box-shadow:inset 0 1px 0 #ffffff27, inset 0 0 0 1px #ffffff20;
+  white-space:nowrap;
 }
 .fc:focus-visible { outline:2px solid var(--acc); outline-offset:4px }
 .fc:focus-visible .fc__go { background:var(--acc) }
@@ -162,20 +193,54 @@
   .fgrid::-webkit-scrollbar { display:none }
   .fc { flex:0 0 min(86vw,390px); scroll-snap-align:start }
   .fc.is-peek:not(:focus-visible) :is(.fc__name,.fc__go,.fc__ttl) { opacity:0 }
+  .fc__media { aspect-ratio:8/9 }
   .fc__art { inset:0; transform:none!important }
   .fc__name, .fc__go { height:35px }
   .fc__name { font-size:14px; border-radius:13px }
   .fc__go { width:35px }
   .fc__go .i { width:17px; height:17px }
-  .fc__ttl { margin:13px 1px 0; gap:6px 10px }
-  .fc__sub { font-size:clamp(17px,4.55vw,20px) }
-  .fc__tags,.fc__year { font-size:13px }
-  .fc__tags { column-gap:.96em }
-  .fc__tags span::before { left:calc(-.48em - 1.5px) }
 }
-@container (max-width:297px) {
-  .fc__ttl { gap:5px 8px }
-  .fc__tags { font-size:12px }
+@container (max-width:415px) {
+  .fc__ttl { padding:0 15px 15px; gap:9px 10px }
+  .fc__sub { font-size:18px }
+  .fc__tags { font-size:12px; gap:4px }
+  .fc__tags span { padding:.42em .49em }
+}
+@container (max-width:350px) {
+  .fc__ttl { --feather:48px; padding:0 13px 14px; gap:6px }
+  .fc__sub { font-size:16px }
+  .fc__year { font-size:12px }
+  /* Balance longer tag lists across lines without a lone final chip. */
+  .fc__tags {
+    --sep:clamp(10px,calc(8cqi - 13px),13px);
+    display:block;
+    text-wrap:balance;
+    word-spacing:calc(var(--sep) - .25em);
+    overflow:hidden;
+    color:#fffffff2;
+    font-size:clamp(11.5px,3.6cqi,12px);
+    line-height:1.38;
+    letter-spacing:-.02em;
+  }
+  .fc__tags span {
+    display:inline-block;
+    position:relative;
+    word-spacing:normal;
+    padding:0;
+    background:none;
+    box-shadow:none;
+  }
+  .fc__tags span::before {
+    content:"";
+    position:absolute;
+    left:calc(-.5 * var(--sep) - 1px);
+    top:calc(50% - 1px);
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    background:currentColor;
+    opacity:.7;
+  }
 }
 @media (prefers-reduced-motion:no-preference) {
   .fgrid--rv .fc:not(.is-in):not(:focus-visible) { opacity:.15 }
@@ -203,9 +268,13 @@
 @media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
   .fc__name,.fc__go { background:#181821; -webkit-backdrop-filter:none; backdrop-filter:none }
   .fc:hover .fc__go { background:white; color:var(--ink) }
-  .fc__tags,.fc__year { color:var(--ink) }
+  .fc__ttl { background:#181821; padding-top:14px }
+  .fc__ttl::before { content:none }
+  .fc__year { color:white }
 }
 @media (forced-colors:active) {
+  .fc__ttl::before { content:none }
+  .fc__ttl { background:Canvas; color:CanvasText; padding-top:12px }
   .fc__name,.fc__go { background:Canvas; color:CanvasText; border:1px solid CanvasText }
 }
 
@@ -254,7 +323,6 @@
   #featured .shead { margin-bottom:12px }
   #featured .shead__row { gap:8px }
   #featured .shead__note { font-size:15px; line-height:1.28 }
-  .fc__media { width:100%; aspect-ratio:1.1; max-height:max(68vw,calc(100svh - 358px)) }
-  .fc__ttl { margin-top:10px }
+  .fc__media { width:100%; max-height:max(91vw,calc(100svh - 288px)) }
   .fc-nav:not([hidden]) { margin-top:2px }
 }
