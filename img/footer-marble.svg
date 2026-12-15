@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640" fill="none">
+  <defs>
+    <!-- Curved edge of the same blue material as the milestones, seen up close. -->
+    <path id="arc" d="M66 691C183 304 536 31 1022 42L1032 691Z"/>
+    <clipPath id="body"><use href="#arc"/></clipPath>
+    <linearGradient id="depth" x1="290" y1="196" x2="653" y2="572" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#adcaff"/><stop offset=".18" stop-color="#5455f8"/>
+      <stop offset=".5" stop-color="#2519ab"/><stop offset="1" stop-color="#08091b"/>
+    </linearGradient>
+    <linearGradient id="light" x1="95" y1="570" x2="925" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2e21ed"/><stop offset=".29" stop-color="#9fbbff"/>
+      <stop offset=".46" stop-color="#f8ffff"/><stop offset=".68" stop-color="#848cff"/>
+      <stop offset=".87" stop-color="#d5eaff"/><stop offset="1" stop-color="#3534da"/>
+    </linearGradient>
+    <filter id="silk" x="-14%" y="-25%" width="128%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="30" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".004 .006" numOctaves="3" seed="3" result="field"/>
+      <feDisplacementMap in="soft" in2="field" scale="96" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rim" x="-10%" y="-14%" width="120%" height="128%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="2" seed="6" result="field"/>
+      <feDisplacementMap in="soft" in2="field" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="2" seed="11"/>
+      <feColorMatrix values="1.2 1.2 0 0 -.7  1.2 1.2 0 0 -.7  1.2 1.2 0 0 -.7  0 0 0 0 1"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#body)">
+    <path fill="url(#depth)" d="M0 0h980v640H0z"/>
+    <g filter="url(#silk)">
+      <path fill="#626cff" d="M-25 437C133 496 253 447 355 303S618 78 754 126C500 169 449 245 371 424S68 686-25 661Z"/>
+      <path fill="#170c80" d="M68 481Q376 473 521 161C544 444 316 408 352 613L80 726Z"/>
+      <path fill="#5249fc" d="M254 610C350 161 638 348 712 37L1103-43V313C963 226 788 152 644 240S279 467 254 610Z"/>
+      <path fill="#c2dbff" d="M482 107C724-40 841 92 783 179C707 287 808 323 960 382C763 184 998 111 1089 43L1055-97Z"/>
+      <path fill="#484cff" d="M1035 115C741 138 965 387 646 383C780 427 864 451 1028 289Z"/>
+      <path fill="#899fff" d="M1072 290C1016 379 894 337 835 478Q748 617 559 463C813 821 1006 410 1089 415Z"/>
+      <path fill="#140c72" d="M899 85C694 135 483 33 279 385C561 147 579 246 899 85Z"/>
+      <path fill="#3c31e5" d="M653 257C565 423 409 242 295 466C371 412 520 509 653 257Z"/>
+      <path fill="#090a21" d="M80 698Q321 318 612 465Q857 564 1027 371V722Z"/>
+      <use href="#arc" stroke="url(#light)" stroke-width="84"/>
+    </g>
+    <g filter="url(#rim)" stroke-linecap="round">
+      <use href="#arc" stroke="url(#light)" stroke-width="33"/>
+      <path stroke="#effaff" stroke-width="12" d="M251 387Q367 253 490 196M630 107Q820 34 973 68"/>
+      <path stroke="#797bff" stroke-width="18" d="M120 603Q294 399 317 332M768 116Q878 106 934 74"/>
+    </g>
+    <use href="#arc" stroke="url(#light)" stroke-width="4"/>
+    <path d="M0 0h980v640H0z" filter="url(#grain)" opacity=".16" style="mix-blend-mode:soft-light"/>
+  </g>
+</svg>
