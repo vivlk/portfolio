@@ -122,3 +122,174 @@ html.js-on .lzb:not(.is-near) :is(.pp__art,.wkl__spill,.fc__art,.nc__art,.step__
 @media (prefers-reduced-motion:reduce){
   .rv-words .w{opacity:var(--a,1);transform:none;transition:none}
 }
+
+/* Keep the unenhanced and reduced-motion scene at its natural end frame. */
+#postpay .pp__out[data-folder="ready"] :is(.pp__folder,.pp__code,.pp__file,.pp__orb,.pp__end>span:first-child,.pp__reply>*){
+  opacity:0
+}
+#postpay .pp__out[data-folder="ready"] .pp__front{transform:perspective(860px) rotateX(-24deg)}
+#postpay .pp__out[data-folder="ready"] .pp__seal svg{transform:rotate(45deg)}
+#postpay .pp__out[data-folder="playing"] .pp__seal svg{will-change:transform}
+
+/* Compact stages. Static content and wide-screen layouts stay in the document. */
+.stage-nav,.stage-gate{display:none}
+.proc-flow{display:contents}
+@media screen{
+  #process.has-story .proc-flow{display:block;position:relative}
+  .has-story :is(#pp-pin,.proc-flow)::after{content:"";display:block;height:var(--story-run,0px);pointer-events:none}
+  .has-story :is(#pp-stage,.proc__body){position:sticky;top:var(--story-top,16px);padding:0;isolation:isolate}
+  #process.has-story>.wrap{padding-bottom:max(64px,calc(var(--edge-room) + 52px))}
+  #postpay.has-story .pp__out{margin-top:max(42px,calc(var(--edge-room) + 28px))}
+  .has-story .stage-nav{
+    scroll-margin-top:100svh;scroll-margin-bottom:calc(98px + env(safe-area-inset-bottom,0px));--at:0;
+    display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));position:relative;
+    isolation:isolate;width:100%;margin:0 auto 19px;
+  }
+  .stage-nav button{
+    display:flex;align-items:center;justify-content:center;min-height:44px;
+    padding:0 0 7px;border-radius:7px;position:relative;
+    color:#686874;font:500 clamp(13px,3.55vw,16px)/1.16 var(--f);
+    letter-spacing:-.025em;white-space:nowrap;touch-action:manipulation;
+    transition:color .22s ease;
+  }
+  .stage-nav button::after,.stage-nav::after{
+    content:"";position:absolute;inset:auto 3px 0;height:3px;border-radius:4px;
+    background:#ececf2;pointer-events:none
+  }
+  .stage-nav::after{
+    right:auto;width:calc(100% / var(--count) - 6px);background:var(--acc);
+    transform:translateX(calc(var(--at) * (100% + 6px)))
+  }
+  .stage-nav button[aria-current=step]{color:var(--acc)}
+  .stage-nav button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+  .story-live .stage-nav::after{transition:transform .49s cubic-bezier(.22,.80,.2,1)}
+  :is(#postpay,#process).has-story :is(#pp-cols,.steps){
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;
+    position:relative;align-items:start;gap:0;isolation:isolate
+  }
+  #postpay.has-story .pp__gate,#postpay.has-story .pp__tag,#postpay.has-story .pp__st{display:none}
+  #postpay.has-story .pp__track{display:none}
+  #postpay.has-story .pp__top{display:flex;justify-content:space-between;align-items:center;min-height:25px;padding-inline:1px}
+  #postpay.has-story .pp__n{font-weight:500;letter-spacing:-.043em;font-size:21px;color:var(--acc);display:inline-flex;align-items:baseline;gap:4px}
+  #postpay.has-story .pp__n::after{content:"/ 04";font-size:14px;letter-spacing:-.03em;color:#717184;font-weight:400}
+  #postpay.has-story .stage-gate{
+    display:inline-flex;align-items:center;gap:6px;color:#403adb;
+    font:500 clamp(12px,3.1vw,14px)/1.2 var(--f);letter-spacing:-.015em;
+    border-radius:20px;padding:6px 10px;background:rgba(255,255,255,.92);
+    box-shadow:inset 0 0 0 1px #6363b00e,0 1px 3px #11114b09
+  }
+  #postpay.has-story .stage-gate::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  #postpay.has-story .pp__panel{
+    --inset:clamp(15px,4.35vw,22px);gap:clamp(13px,2.4svh,22px);
+    padding:var(--inset) var(--inset) calc(var(--inset) + 10px);
+    background:transparent;box-shadow:none
+  }
+  #postpay.has-story .pp__panel::before{content:none}
+  #postpay.has-story .pp__col:first-of-type .pp__panel::before{
+    content:"";visibility:visible;opacity:1;transition:none;background:#f3f3fa;
+    box-shadow:inset 0 0 0 1px #4334ee14,0 8px 26px -16px #3932d922
+  }
+  #postpay.has-story .pp__col:first-of-type .pp__art::before{visibility:visible}
+  #postpay.has-story .pp__col:not(:first-of-type) .pp__art::before{content:none}
+  #postpay.has-story .pp__col:not([data-phase=here]) .pp__art::after{opacity:0}
+  #postpay.has-story .pp__art::after{transition:opacity .28s ease}
+  #process.has-story .step__art{background:transparent}
+  #process.has-story .step:first-of-type .step__art::before{visibility:visible;background-color:#eef2fb}
+  #process.has-story .step:not(:first-of-type) .step__art::before{content:none}
+  #process.has-story .shead,#postpay.has-story .shead{margin-bottom:clamp(14px,2.4svh,26px)}
+  #postpay.has-story .shead__row{gap:14px}
+  #postpay.has-story .shead{gap:14px}
+  #postpay.has-story .shead__note,#process.has-story .shead__note{max-width:39ch}
+  #process.has-story.story-head .shead{margin-bottom:clamp(18px,3.8svh,40px)}
+  #postpay.has-story.story-head{padding-top:max(var(--edge-room),clamp(32px,5svh,60px))}
+  #process.has-story.story-head>.wrap{padding-top:max(var(--edge-room),clamp(32px,5svh,60px))}
+  #postpay.has-story .pp__art{max-width:min(73vw,32svh,286px);opacity:1;filter:none;transition:none}
+  #postpay.has-story .pp__art::before{transform:none;transition:none}
+  #postpay.has-story .pp__art::after{opacity:var(--strength);transform:none;animation:none;mask:none;clip-path:ellipse(215% 100% at 50% calc(200% - var(--level) - 3%))}
+  #postpay.has-story .pp__txt h3{color:var(--ink)}
+  #postpay.has-story .pp__txt h3 span{color:var(--acc)}
+  #postpay.has-story .pp__txt p{color:#383842}
+  #postpay.has-story .pp__txt :is(h3,p){padding-inline:3px}
+  #process.has-story .step__art{aspect-ratio:1.55;max-height:34svh;container-type:size}
+  #process.has-story .pr-model{font-size:min(.88cqw,1.37cqh)}
+  #process.has-story .step__p{text-wrap:pretty}
+  #process.has-story .step__out{margin-top:11px}
+  #process.has-story .step__out i{background:var(--acc);color:white}
+  #postpay.has-story:not(.story-head) .shead,#process.has-story:not(.story-head) .shead{margin-bottom:40px}
+  #process.has-story.story-small .shead,#postpay.has-story.story-small .shead{gap:11px;margin-bottom:14px}
+  #postpay.has-story.story-small .shead__row,#process.has-story.story-small .shead__row{gap:10px}
+  #process.has-story.story-small .shead__note,#postpay.has-story.story-small .shead__note{font-size:15px}
+  #process.has-story .step__h{letter-spacing:-.042em}
+  #process.has-story .step__mark{background:var(--pr-pearl);flex-basis:19px;height:19px}
+  :is(#postpay,#process).has-story [data-phase]{
+    grid-area:1/1;min-width:0;margin:0;align-self:start;visibility:hidden;
+    pointer-events:none;z-index:0;opacity:1;transform:none;transition:none;
+    --dy:1;--fade:0
+  }
+  :is(#postpay,#process).has-story [data-phase=past]{--dy:-1}
+  :is(#postpay,#process).has-story [data-phase=here]{--dy:0;--fade:1;visibility:visible;pointer-events:auto;z-index:1}
+  :is(#postpay,#process).story-live [data-phase]:not([data-phase=here]){transition:visibility 0s linear .28s}
+  .has-story [data-phase] :is(.pp__txt,.pp__top,.step__h,.step__p,.step__out){
+    opacity:var(--fade);transform:translateY(calc(var(--dy) * 16px))
+  }
+  #postpay.has-story [data-phase] .pp__vis,#process.has-story [data-phase] .pr-model{
+    opacity:var(--fade);transform:translateY(calc(var(--dy) * 22px)) scale(.95)
+  }
+  #postpay.has-story [data-phase=here] .pp__vis,#process.has-story [data-phase=here] .pr-model{transform:none}
+  :is(#postpay,#process).story-live [data-phase] :is(.pp__txt,.pp__top,.pp__vis,.step__h,.step__p,.step__out,.pr-model){
+    transition:opacity .14s ease-in,transform .28s cubic-bezier(.37,0,.28,1)
+  }
+  :is(#postpay,#process).story-live [data-phase=here] :is(.pp__txt,.pp__top,.pp__vis,.step__h,.step__p,.step__out,.pr-model){
+    transition:opacity .28s ease-out .102s,transform .5s cubic-bezier(.2,.8,.2,1) .06s
+  }
+  :is(#postpay,#process).story-live [data-phase=here] :is(.pp__vis,.pr-model){
+    transition:opacity .32s ease-out .045s,transform .55s cubic-bezier(.2,.8,.21,1)
+  }
+  #process.story-live [data-phase=here] .step__p{transition-delay:.13s,.09s}
+  #process.story-live [data-phase=here] .step__out{transition-delay:.16s,.11s}
+  .has-story.story-small .stage-nav{margin-bottom:11px}
+  #postpay.has-story.story-small .pp__panel{--inset:13px;gap:10px;padding-bottom:19px}
+  #postpay.has-story.story-small .pp__art{max-width:min(56vw,26svh,220px)}
+  #postpay.has-story.story-small .pp__col{gap:14px}
+  #postpay.has-story.story-small .pp__txt p{line-height:1.34;font-size:15px;margin-top:8px}
+  #process.has-story.story-small .step__art{max-height:26svh;margin-bottom:13px}
+  #process.has-story.story-small .step__p{line-height:1.34;margin-top:7px}
+}
+@media screen and (min-width:640px){
+  #postpay.has-story .pp__art{max-width:min(31vw,30svh,314px)}
+  #postpay.has-story .stage-nav,#process.has-story .stage-nav{margin-bottom:28px}
+  #postpay.has-story .pp__col{align-items:center}
+}
+@media screen and (min-width:720px){
+  #process.has-story .step{align-items:center}
+}
+@media screen and (max-width:719px){
+  #process.has-story .step__art{aspect-ratio:auto;height:min(57.5vw,34svh,350px)}
+}
+@media screen and (max-width:356px){
+  #postpay .stage-nav button{font-size:12px}
+  #postpay:lang(en) .stage-nav button{font-size:11.5px}
+}
+@media print{
+  .stage-nav,.stage-gate{display:none!important}
+  :is(#postpay,#process) [data-phase]{opacity:1!important;transform:none!important;visibility:visible!important}
+}
+
+@media screen and (min-width:560px) and (max-height:499px){
+  .has-story .stage-nav{scroll-margin-bottom:calc(87px + env(safe-area-inset-bottom,0px))}
+  #postpay.has-story .stage-nav,#process.has-story .stage-nav{margin-bottom:10px}
+  #postpay.has-story .pp__col,#process.has-story .step{
+    display:grid;grid-template-columns:42% minmax(0,1fr);align-content:center;
+    align-items:center;column-gap:20px;row-gap:7px
+  }
+  #postpay.has-story .pp__panel{--inset:10px;gap:8px;padding-bottom:14px}
+  #postpay.has-story .pp__art{max-width:min(36svh,32vw)}
+  #postpay.has-story .stage-gate{font-size:11px;padding:5px 7px}
+  #postpay.has-story .pp__n{font-size:17px}
+  #postpay.has-story .pp__txt h3,#process.has-story .step__h{font-size:20px}
+  #postpay.has-story .pp__txt p,#process.has-story .step__p{font-size:14px;line-height:1.32}
+  #postpay.has-story .pp__txt p{margin-top:7px}
+  #process.has-story .step__p,#process.has-story .step__out,#process.has-story .step__art{margin:0}
+  #process.has-story .step__art{height:min(40svh,28vw);max-height:40svh}
+  #process.has-story .step__p,#process.has-story .step__out,#process.has-story .step__h{grid-column:2}
+}

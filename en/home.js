@@ -14,6 +14,8 @@ window.AV_CASES={arca:{n:"arca",t:"Architecture app",c:["#070A0E","#8E3B26","#CF
     if(width!==layoutW||!touch)measure();else resizeTimer=setTimeout(measure,180);
   };
   window.addEventListener("resize",onResize,{passive:true});
+  // The wide grid can still affect the first innerWidth reported during rotation.
+  matchMedia("(max-width:1099px)").addEventListener("change",()=>requestAnimationFrame(()=>requestAnimationFrame(onResize)));
   window.addEventListener("pageshow",ev=>{if(ev.persisted){window.__sy=window.scrollY;window.__lenis?.reset();onResize();w()}});
   if(document.fonts)document.fonts.ready.then(w);
   // Watch the stable CSS viewport for actual window resizing. The visual
@@ -719,7 +721,7 @@ const Ze="ResizeObserver"in window?new ResizeObserver(()=>{
         line._on=i<count;
         for(const word of line)word.classList.toggle("on",line._on);
       });
-    });})(),(()=>{const{$:t,$$:e,clamp:n,SY:o,tick:a,reduce:r,docTop:s,scrollToY:i}=AV,c=t("#postpay");if(!c)return;const l=t("#pp-pin"),d=t("#pp-board"),u=t("#pp-fill"),f=e(".pp__col",c),m=e(".pp__gate",c),p=f.length,h={wait:"next",cur:"now",done:"paid"};let v="";const g=(t,e)=>{const n=t+"|"+e;n!==v&&(v=n,f.forEach((n,o)=>{const a=o<t?"done":o===t?"cur":"wait";n.dataset.st!==a&&(n.dataset.st=a);const r=n.querySelector(".pp__st span"),s=o===t&&e?"it's yours":"done"===a&&0===o?"free":h[a];r.textContent!==s&&(r.textContent=s)}),m.forEach((e,n)=>e.classList.toggle("is-paid",n<t)),d.classList.toggle("is-end",e),u.style.transform="scaleX("+(e?1:(t+.5)/p).toFixed(4)+")")};const desktop=matchMedia("(min-width:1100px) and (min-height:621px)");
+    });})(),(()=>{const{$:t,$$:e,clamp:n,SY:o,tick:a,reduce:r,docTop:s,scrollToY:i}=AV,c=t("#postpay");if(!c)return;const l=t("#pp-pin"),d=t("#pp-board"),u=t("#pp-fill"),f=e(".pp__col",c),m=e(".pp__gate",c),p=f.length,h={wait:"next",cur:"now",done:"paid"};let v="";const g=(t,e)=>{const n=t+"|"+e;n!==v&&(v=n,f.forEach((n,o)=>{const a=o<t?"done":o===t?"cur":"wait";n.dataset.st!==a&&(n.dataset.st=a);const r=n.querySelector(".pp__st span"),s=o===t&&e?"it's yours":"done"===a&&0===o?"free":h[a];r.textContent!==s&&(r.textContent=s)}),m.forEach((e,n)=>e.classList.toggle("is-paid",n<t)),d.classList.toggle("is-end",e),u.style.transform="scaleX("+(e?1:(t+.5)/p).toFixed(4)+")")};AV.paymentStep=g;const desktop=matchMedia("(min-width:1100px) and (min-height:621px)");
     let pinned=false,base=0,travel=1,tops=[],bottom=0,step=0,hold=0;
     let layout="",lastY=NaN,lastVH=0,lastStep=-1,snapTimer=0;
     const cancelSnap=()=>{clearTimeout(snapTimer);snapTimer=0};
@@ -753,6 +755,7 @@ const Ze="ResizeObserver"in window?new ResizeObserver(()=>{
     });
     if(r)u.style.transition="none";
     a(ms=>{
+      if(c.classList.contains("has-story"))return;
       const y=o(),vh=AV.vh;
       if(!pinned){
         if(y===lastY&&vh===lastVH)return;
@@ -1374,7 +1377,7 @@ document.addEventListener("visibilitychange",resume);
   const wrap = section.querySelector('.wrap');
   const stage = section.querySelector('.proc__stage');
   const list = section.querySelector('.steps');
-  const wide = matchMedia('(min-width:960px) and (min-height:580px) and (prefers-reduced-motion:no-preference)');
+  const wide = matchMedia('(min-width:1100px) and (min-height:580px) and (prefers-reduced-motion:no-preference)');
   const steps = Array.from(list.children, row => {
     const title = row.querySelector('h3');
     const button = document.createElement('button');
@@ -1478,6 +1481,7 @@ document.addEventListener("visibilitychange",resume);
     if (paired){measurePin();sync()}
     if (previous !== paired && typeof AV !== 'undefined') AV.geoReq();
   }
+  AV.relayoutProcess=layout;
   layout();
   window.addEventListener('resize', layout);
   wide.addEventListener('change', layout);
@@ -1542,6 +1546,190 @@ document.addEventListener("visibilitychange",resume);
 })();
 
 ;
+/* Compact, scroll-driven views of the original articles. The browser owns
+   the scroll position. Only a deliberate tap seeks to a particular stage. */
+(() => {
+  if (!CSS.supports("position:sticky") || !CSS.supports("height:100svh")) return;
+  const reduced=matchMedia("(prefers-reduced-motion:reduce)");
+  const en=document.documentElement.lang==="en";
+  const flows=[];
+  function prepare(pay){
+    const section=document.getElementById(pay?"postpay":"process");
+    if(!section)return;
+    const frame=section.querySelector(pay?"#pp-stage":".proc__body");
+    const deck=section.querySelector(pay?"#pp-cols":".steps");
+    const items=[...deck.querySelectorAll(pay?".pp__col":".step")];
+    const n=items.length;
+    const limit=matchMedia("(max-width:1099px)");
+    const names=pay?items.map(item=>item.querySelector(".pp__tag").textContent.trim()):
+      (en?["Brief","Design","Launch"]:["Бриф","Дизайн","Запуск"]);
+    const heading=section.querySelector("h2");
+    const nav=document.createElement("div");
+    nav.className="stage-nav";
+    nav.setAttribute("role","group");
+    nav.setAttribute("aria-labelledby",heading.id);
+    nav.style.setProperty("--count",n);
+    const buttons=items.map((item,k)=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.textContent=names[k].replace(/^./,ch=>ch.toUpperCase());
+      if(pay&&en&&k===2)btn.textContent="Build";
+      if(!item.id)item.id=section.id+"-stage-"+(k+1);
+      btn.setAttribute("aria-controls",item.id);
+      const full=pay?btn.textContent:item.querySelector('h3').textContent.trim();
+      btn.setAttribute("aria-label",(en?"Stage ":"Этап ")+(k+1)+(en?" of ":" из ")+n+", "+full);
+      btn.addEventListener("click",()=>seek(k));
+      nav.appendChild(btn);
+      return btn
+    });
+    let shell=frame.parentElement;
+    if(!pay){
+      shell=document.createElement("div");
+      shell.className="proc-flow";
+      frame.before(shell);shell.append(frame);
+    }
+    const gates=pay?[section.querySelector(".pp__cap"),...deck.querySelectorAll(".pp__gate")].map(el=>el.textContent.trim()):[];
+    if(pay) {
+      items.forEach((item,k)=>{
+        const gate=document.createElement("span");
+        gate.className="stage-gate";
+        gate.textContent=gates[k];
+        item.querySelector(".pp__top").append(gate);
+      });
+    }
+    deck.before(nav);
+    const head=section.querySelector(".shead");
+    const place=document.createComment("section heading");
+    head.before(place);
+    const first=pay?frame.querySelector(".wrap"):frame;
+    function anchorHeader(inside){
+      if(inside===section.classList.contains("story-head"))return;
+      section.classList.toggle("story-head",inside);
+      if(inside)first.prepend(head);
+      else place.after(head);
+    }
+    let enabled=false, index=-1, start=0, step=1, key="", lastY=NaN, lastH=0;
+    function select(i,force=false){
+      if(!force&&index===i)return;
+      index=i;
+      nav.style.setProperty("--at",String(i));
+      if(pay)AV.paymentStep(i,i===n-1);
+      items.forEach((item,k)=>{
+        const state=k===i?"here":k<i?"past":"next";
+        if(item.dataset.phase===state&&!force)return;
+        item.dataset.phase=state;
+        item.setAttribute("aria-hidden",String(i!==k));
+        if(i===k)buttons[k].setAttribute("aria-current","step");
+        else buttons[k].removeAttribute("aria-current")
+      });
+    }
+    function sync(y,force=false){
+      if(!enabled||(!force&&lastY===y))return;
+      lastY=y;
+      const t=(y-start)/step;
+      if(!force&&Math.abs(t-index)<.545)return;
+      select(Math.max(0,Math.min(n-1,Math.round(t))),force)
+    }
+    function seek(i){
+      if(!enabled)return;
+      const y=start+step*(i===0 ? .08 : i===n-1 ? n-1-.08 : i);
+      select(i);
+      if(AV.lenis)AV.lenis.scrollTo(y,{immediate:true});
+      else window.scrollTo({top:y,behavior:"instant"});
+      lastY=AV.SY()
+    }
+    nav.addEventListener("keydown",ev=>{
+      if(!enabled||ev.metaKey||ev.altKey||ev.ctrlKey)return;
+      let target=buttons.indexOf(ev.target);
+      if(target<0)return;
+      if(ev.key==="ArrowLeft")target--;
+      else if(ev.key==="ArrowRight")target++;
+      else if(ev.key==="Home")target=0;
+      else if(ev.key==="End")target=n-1;
+      else return;
+      ev.preventDefault();target=Math.max(0,Math.min(n-1,target));
+      buttons[target].focus({preventScroll:true});seek(target)
+    });
+    function off(){
+      anchorHeader(false);section.style.removeProperty("--edge-room");
+      section.classList.remove("has-story","story-small","story-live");
+      shell.style.removeProperty("--story-top");
+      shell.style.removeProperty("--story-run");
+      for(const row of items){delete row.dataset.phase;row.removeAttribute("aria-hidden")}
+      index=-1;enabled=false;lastY=NaN;lastH=0;
+    }
+    function measure(){
+      const candidate=limit.matches&&!reduced.matches&&(AV.vh>=500||AV.vw>=560&&AV.vh>=340);
+      const next=[AV.vw,AV.vh,candidate].join(":");
+      const changed=key!==next;key=next;
+      if(!candidate){if(enabled){off();AV.geoReq()}return}
+      if(changed){
+        anchorHeader(false);section.classList.remove("story-small","story-live");
+        section.classList.add("has-story");
+        if(!enabled)select(0,true);
+        enabled=true;
+      }
+      if(!enabled)return;
+      if(!changed&&frame.offsetHeight===lastH){
+        start=AV.docTop(shell)-parseFloat(shell.style.getPropertyValue("--story-top")||0);
+        lastY=NaN;sync(AV.SY());
+        return
+      }
+      anchorHeader(false);
+      const navBox=getComputedStyle(nav);
+      const vh=parseFloat(navBox.scrollMarginTop)||AV.vh;
+      const available=vh-(parseFloat(navBox.scrollMarginBottom)||103);
+      let h=frame.offsetHeight;
+      if(h>available&&!section.classList.contains("story-small")){
+        section.classList.add("story-small");h=frame.offsetHeight
+      }
+      if(h>available+1||!h){off();AV.geoReq();return}
+      let headHeight=head.offsetHeight+parseFloat(getComputedStyle(head).marginBottom);
+      if(vh>=645&&h+headHeight>available&&h+headHeight<available+94&&!section.classList.contains("story-small")){
+        section.classList.add("story-small");
+        const slim=head.offsetHeight+parseFloat(getComputedStyle(head).marginBottom);
+        if(frame.offsetHeight+slim<=available){headHeight=slim;h=frame.offsetHeight}
+        else section.classList.remove("story-small");
+      }
+      if(h+headHeight<=available+.5){
+        anchorHeader(true);
+        if(frame.offsetHeight>available+1)anchorHeader(false);
+        else h=frame.offsetHeight;
+      }
+      const top=section.classList.contains("story-head")?
+         Math.max(12,Math.round((available+22-h)*.5)):Math.max(12,Math.min(32,Math.round((available+18-h)*.5)));
+      step=Math.round(Math.max(214,Math.min(430,vh*(pay ? .40 : .44))));
+      if(h!==lastH||changed||shell.style.getPropertyValue('--story-top')!==top+'px'){
+        lastH=h;
+        section.style.setProperty("--edge-room",top+"px");
+        shell.style.setProperty("--story-top",top+"px");
+        shell.style.setProperty("--story-run",step*(n-1)+"px");
+        AV.geoReq()
+      }
+      start=AV.docTop(shell)-top;
+      sync(AV.SY(),changed||index<0);
+      if(!section.classList.contains('story-live'))requestAnimationFrame(()=>{
+        if(enabled)section.classList.add('story-live')
+      })
+    }
+    if(window.ResizeObserver){
+      new ResizeObserver(()=>{if(enabled&&frame.offsetHeight!==lastH)AV.geoReq()}).observe(frame);
+    }
+    limit.addEventListener("change",()=>{
+      if(!limit.matches&&enabled){
+        off();key="";
+        if(!pay)requestAnimationFrame(()=>AV.relayoutProcess?.());
+      }
+      AV.geoReq()
+    });
+    flows.push({measure,sync});
+  }
+  prepare(true);prepare(false);
+  AV.geo(()=>flows.forEach(f=>f.measure()));
+  reduced.addEventListener("change",AV.geoReq);
+  AV.tick(()=>{const y=AV.SY();for(const f of flows)f.sync(y)});
+})();
+
 /* postpay.js */
 /* Fill each sphere once. The existing payment controller chooses the current step. */
 (() => {
@@ -1563,6 +1751,9 @@ document.addEventListener("visibilitychange",resume);
 
   function update() {
     for (const art of pending) {
+      if (board.closest('.has-story')) {
+        delete art.dataset.fill;pending.delete(art);visible.delete(art);view.unobserve(art);continue;
+      }
       const state = art.closest('.pp__col').dataset.st;
       // Skipping forward shouldn't start a row of animations off screen.
       if (state !== 'done' && (state !== 'cur' || !visible.has(art))) continue;
@@ -1601,8 +1792,13 @@ document.addEventListener("visibilitychange",resume);
 
   // A fragment jump can precede the layout of the sticky payment stages.
   if (location.hash === '#handoff' && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    let moved=false;
+    const touched=()=>{moved=true};
+    const gestures=['pointerdown','touchstart','wheel','keydown'];
+    for(const ev of gestures)addEventListener(ev,touched,{passive:true});
     addEventListener('load', () => {
-      if (location.hash !== '#handoff') return;
+      for(const ev of gestures)removeEventListener(ev,touched);
+      if (moved||location.hash !== '#handoff') return;
       const margin = parseFloat(getComputedStyle(scene).scrollMarginTop) || 0;
       const target = AV.docTop(scene) - margin;
       if (AV.lenis) AV.lenis.scrollTo(target, { immediate: true, force: true });
@@ -1623,23 +1819,18 @@ document.addEventListener("visibilitychange",resume);
   const orb = find('.pp__orb');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const { clamp, lerp, sstep, eOutQuart } = AV;
-
-  // Match the Bézier points of the key to those of the final lock.
-  // The key ring opens into the shackle. The teeth flatten into the body.
+  if (!folder || !folder.animate) return;
+  const paths = [];
   function pathTween(path, key) {
     const lock = path.getAttribute('d');
     const number = /-?\d+(?:\.\d+)?/g;
     const start = key.match(number).map(Number);
     const end = lock.match(number).map(Number);
     const parts = lock.split(number);
-    let previous;
+    paths.push({path, key, lock});
     return t => {
-      if (t === previous) return;
-      previous = t;
       let d = parts[0];
-      for (let i = 0; i < end.length; i++) {
-        d += lerp(start[i], end[i], t).toFixed(2) + parts[i + 1];
-      }
+      for (let i=0; i<end.length; i++) d += lerp(start[i],end[i],t).toFixed(2) + parts[i+1];
       path.setAttribute('d', d);
     };
   }
@@ -1649,97 +1840,128 @@ document.addEventListener("visibilitychange",resume);
   const body = pathTween(find('.pp__body'),
     'M21 22 H26 Q27 22 27 23 V28 H32 V33 H27 V36 H32 V41 H27 V44 Q27 46 25 46 H22 Q20 46 20 44 V23 Q20 22 21 22 Z ' +
     'M24 32 C24 32 24 32 24 32 L24 32 Q24 32 24 32 Q24 32 24 32 L24 32 C24 32 24 32 24 32 Z');
-
-  const phase = (time, start, duration) => clamp((time - start) / duration);
-  function arrive(el, time, start, duration, dx, dy, angle) {
-    const u = phase(time, start, duration);
-    const left = 1 - sstep(u);
-    el.style.opacity = clamp(u * 3);
-    el.style.transform = 'translate(' + dx * left + '%, ' + dy * left + '%) ' +
-      'rotate(' + angle * left + 'deg) scale(' + (1 - .16 * left) + ')';
-  }
-  function showText(el, time, start) {
-    const p = eOutQuart(phase(time, start, 420));
-    el.style.opacity = p;
-    el.style.transform = 'translateY(' + 12 * (1 - p) + 'px)';
-  }
-  const duration = 2000;
-  let previousTime;
-  function paint(time) {
-    if (time === previousTime) return;
-    const previous = previousTime;
-    previousTime = time;
-    const due = (start, end) => previous == null || time < previous ||
-      (time >= start && previous < end);
-    if (due(0,420)) {
-      const open = eOutQuart(phase(time, 0, 420));
-      folder.style.opacity = clamp(open * 1.5);
-      folder.style.transform = 'translateY(' + (1 - open) * 22 + 'px) scale(' + (.93 + .07 * open) + ')';
-    }
-    if (due(90,750)) arrive(file, time, 90, 660, 32, -69, 17);
-    if (due(210,870)) arrive(code, time, 210, 660, -43, -78, -18);
-    if (due(330,1090)) arrive(orb, time, 330, 760, -5, -49, -30);
-    if (due(960,1330)) {
-      const close = sstep(phase(time, 960, 370));
-      cover.style.transform = 'perspective(860px) rotateX(' + (-24 + 14 * close) + 'deg)';
-    }
-    if (due(1270,1620)) {
-      const turn = sstep(phase(time, 1270, 350));
-      icon.style.transform = 'rotate(' + (1 - turn) * 45 + 'deg)';
-    }
-    if (due(1450,1940)) {
-      const lock = sstep(phase(time, 1450, 490));
-      seal.style.transform = 'scale(' + (1 - .08 * Math.sin(Math.PI * lock)) + ')';
-      bow(lock);
-      body(lock);
-    }
-    if (due(760,1180)) showText(note, time, 760);
-    if (due(1110,1530)) showText(detail, time, 1110);
-    if (due(1570,1990)) showText(promise, time, 1570);
-  }
-
-  // Start only when the folder is visible. Finish even if scrolling stops.
-  // Rearm outside the viewport so a slight reversal won't repeat the entry.
-  let top, height, elapsed = 0, playing = false;
+  const nativePath = window.CSS && CSS.supports('d','path("M0 0 L1 1")');
+  const smooth = 'cubic-bezier(.333333,0,.666667,1)';
+  const interval = 120 + 400;
+  const first = 90, second = first + interval, third = second + interval;
+  const offset = third - 330;
+  const lockAt = 1450 + offset;
+  const duration = 2000 + offset;
+  let top, bottom, sceneTop, height, state = '', preview = 0;
+  let animations = [], started = 0;
   AV.geo(() => {
-    top = AV.docTop(scene) + folder.offsetTop;
+    sceneTop = AV.docTop(scene);
+    top = sceneTop + folder.offsetTop;
     height = folder.offsetHeight;
+    bottom = sceneTop + scene.offsetHeight;
   });
-  const reset = () => {
-    elapsed = 0;
-    playing = false;
-    paint(reduced.matches ? duration : 0);
+  const cleanPreview = () => {
+    folder.style.removeProperty('opacity');
+    folder.style.removeProperty('transform');
   };
-  if (reduced.addEventListener) reduced.addEventListener('change', reset);
-  reset();
-  AV.tick((ms, dt) => {
-    if (reduced.matches) return;
-    const y = top - AV.SY();
-    const vh = AV.vh;
-    if (y > vh + 16) {
-      if (playing || previousTime) reset();
-      return;
+  function settle(next) {
+    if (state === next) return;
+    state = next;
+    for (const animation of animations) animation.cancel();
+    animations.length = 0;
+    preview = 0;
+    cleanPreview();
+    if (next === 'ready') scene.dataset.folder = 'ready';
+    else delete scene.dataset.folder;
+    for (const {path, key, lock} of paths) {
+      path.setAttribute('d', next === 'ready' ? key : lock);
     }
-    if (y + height < 0) {
-      playing = true;
-      elapsed = duration;
-      paint(elapsed);
-      return;
-    }
-    if (!playing) {
-      // Reveal the folder on entry. Start the sequence above the bottom dock.
-      if (y + height * .81 > vh - 78) {
-        paint(90 * clamp((vh - y) / (height * .7)));
-        return;
-      }
-      playing = true;
-      elapsed = previousTime || 0;
-    }
-    if (elapsed >= duration) return;
-    const speed = 1 + 3 * clamp((height * .2 - y) / height);
-    elapsed = Math.min(duration, elapsed + dt * 1000 * speed);
-    paint(elapsed);
+  }
+  // Sample the original quartic easing once. Only transform and opacity
+  // are animated on the large layers. Native keyframes share one clock.
+  const sample = (n, frame) => Array.from({length:n+1}, (_,i) => frame(i/n));
+  const openFrame = p => ({
+    transform:'translate3d(0,'+(1-p)*22+'px,0) scale('+(.93+.07*p)+')',
+    opacity:clamp(p*1.5)
   });
+  const textFrames = sample(16, t => {
+    const p = eOutQuart(t);
+    return {transform:'translate3d(0,'+12*(1-p)+'px,0)',opacity:p};
+  });
+  function animate(el, frames, delay, length, easing = 'linear') {
+    const a = el.animate(frames,{duration:length, delay, easing, fill:'both'});
+    animations.push(a);
+    return a;
+  }
+  function arrive(el, delay, length, dx, dy, angle) {
+    animate(el, [
+      {transform:'translate3d('+dx+'%,'+dy+'%,0) rotate('+angle+'deg) scale(.84)'},
+      {transform:'translate3d(0%,0%,0) rotate(0deg) scale(1)'}
+    ], delay, length, smooth);
+    animate(el, [{opacity:0},{opacity:1}], delay, length / 3);
+  }
+  function begin(ms) {
+    state = 'playing';
+    started = ms;
+    scene.dataset.folder = 'playing';
+    const initial = preview / 420;
+    cleanPreview();
+    animate(folder,sample(16,t=>openFrame(eOutQuart(initial+(1-initial)*t))),0,420-preview);
+    arrive(file,first,660,32,-69,17);
+    arrive(code,second,660,-43,-78,-18);
+    arrive(orb,third,760,-5,-49,-30);
+    animate(cover,[
+      {transform:'perspective(860px) rotateX(-24deg)'},
+      {transform:'perspective(860px) rotateX(-10deg)'}
+    ],960+offset,370,smooth);
+    animate(icon,[{transform:'rotate(45deg)'},{transform:'rotate(0deg)'}],1270+offset,350,smooth);
+    animate(seal,sample(16,t=>({transform:'scale('+(1-.08*Math.sin(Math.PI*sstep(t)))+')'})),lockAt,490);
+    if (nativePath) for (const {path,key,lock} of paths) {
+      animate(path,[{d:'path("'+key+'")'},{d:'path("'+lock+'")'}],lockAt,490,smooth);
+    }
+    animate(note,textFrames,760+offset,420);
+    animate(detail,textFrames,1110+offset,420);
+    animate(promise,textFrames,1570+offset,420);
+    // Set an explicit start time so a delayed frame never changes the
+    // material spacing, including on mobile Safari.
+    const time = document.timeline && document.timeline.currentTime;
+    if (time != null) for (const animation of animations) animation.startTime = time;
+  }
+  let noMotion;
+  function reset() {
+    noMotion = reduced.matches;
+    settle(noMotion ? 'done' : 'ready');
+  }
+  if (reduced.addEventListener) reduced.addEventListener('change',reset);
+  else if (reduced.addListener) reduced.addListener(reset);
+  reset();
+  AV.tick(ms => {
+    if (noMotion !== reduced.matches) reset();
+    if (noMotion) return;
+    const y = AV.SY(), vh = AV.vh;
+    // Keep the final state on the way back. Rearm only after the entire
+    // scene, including the text above the folder, has left the viewport.
+    if (sceneTop-y > vh+16) { settle('ready'); return }
+    if (bottom-y < -16) { settle('done'); return }
+    if (state === 'done') return;
+    if (state === 'playing') {
+      const elapsed = ms-started;
+      if (elapsed >= duration) { settle('done'); return }
+      // Only the two tiny SVG paths need the fallback on older WebKit.
+      if (!nativePath && elapsed >= lockAt) {
+        const k = sstep(clamp((elapsed-lockAt)/490));
+        bow(k); body(k);
+      }
+      return;
+    }
+    const position = top-y;
+    if (position + height*.81 <= vh-78) {
+      try { begin(ms) } catch (_) { settle('done') }
+      return;
+    }
+    const next = 90*clamp((vh-position)/Math.max(1,height*.7));
+    if (next === preview) return;
+    preview = next;
+    const frame = openFrame(eOutQuart(preview/420));
+    folder.style.opacity = frame.opacity;
+    folder.style.transform = frame.transform;
+  });
+
 })();
 
 ;
