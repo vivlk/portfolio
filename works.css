@@ -275,3 +275,171 @@
 @media (prefers-reduced-motion:reduce) {
   #wk *, #wk *::before, #wk *::after { transition:none }
 }
+
+/* Expanded gallery only. The fly-through holds on to its original miniature. */
+#wk:not(.is-mini) {
+  --upper:0px;
+  --lower:82px;
+  --well:calc(100vh - var(--upper) - var(--lower));
+  --L:min(40vw, calc(var(--well) * .765), 796px);
+  --cy:calc(var(--upper) + var(--well) * .5);
+  --ly:calc(var(--cy) - var(--L) * .05);
+  --slot:calc((var(--well) - var(--L) * .82) * .5);
+  --pitch:calc((var(--well) - var(--slot)) * .5);
+  --peek-h:min(calc(var(--slot) * .67),calc(var(--L) * .23));
+  --peek-w:min(calc(var(--peek-h) * 2.45),calc(var(--L) * .61));
+}
+#wk:not(.is-mini) .wk__reel {
+  --reel-mask:linear-gradient(transparent var(--upper), #000 calc(var(--upper) + var(--slot) * .22),
+                 #000 calc(var(--upper) + var(--well) - var(--slot) * .22), transparent calc(var(--upper) + var(--well)));
+}
+#wk:not(.is-mini) .wcard {
+  width:var(--peek-w);
+  height:var(--pitch);
+  margin:calc(var(--pitch) * -.5) 0 0 calc(var(--peek-w) * -.5);
+  overflow:visible;
+  background:none;
+  box-shadow:none;
+  pointer-events:none;
+}
+#wk:not(.is-mini) .wcard::after { content:none }
+#wk:not(.is-mini) .wcard__ph {
+  position:absolute;
+  inset:50% 0 auto;
+  height:var(--peek-h);
+  transform:translateY(-50%);
+  border-radius:clamp(12px,calc(var(--peek-h) * .2),24px);
+  background:linear-gradient(150deg,#ffffffed,#ffffff5e 60%,#ffffffe3);
+  box-shadow:inset 0 0 0 1px #ffffffc2, 0 2px 6px #21203d0a, 0 10px 23px -7px #1e21523b;
+  pointer-events:none;
+  transition:scale .22s var(--e-out);
+}
+#wk:not(.is-mini) .wcard.is-neighbour .wcard__ph { pointer-events:auto }
+#wk:not(.is-mini) .wcard__ph img { display:none }
+#wk:not(.is-mini) .wcard__ph::before {
+  content:"";
+  position:absolute;
+  --rim:clamp(2px, calc(var(--peek-h) * .034), 4px);
+  inset:var(--rim);
+  border-radius:clamp(10px,calc(var(--peek-h) * .166),20px);
+  background:var(--cover) 50% 50% / cover no-repeat;
+  box-shadow:inset 0 0 0 1px #17204412;
+}
+@media (hover:hover) {
+  #wk:not(.is-mini) .wcard__ph:hover { scale:1.04 }
+}
+#wk:not(.is-mini) .wcard__ph:active { scale:.98 }
+
+/* Graphite chassis. Each face shares the same thickness and hinge axis. */
+#wk:not(.is-mini) .wk__lt {
+  --t:calc(var(--L) * .0155);
+  --edge:max(1px,calc(var(--L) * .0032));
+  --lip:calc(var(--L) * .032);
+  perspective:max(4300px,calc(var(--L) * 9.5));
+}
+#wk:not(.is-mini) .wkl__rig { rotate:x 3.2deg }
+#wk:not(.is-mini) .wkl__lid {
+  transform:rotateX(8.8deg);
+  border-radius:var(--lip) var(--lip) calc(var(--L) * .008) calc(var(--L) * .008);
+  background:linear-gradient(115deg,#858992 0%,#d1d6e0 16%,#525662 31%,#9397a0 78%,#303137 97%);
+  box-shadow:0 0 0 .55px #121319b3,inset 0 1px .5px #f7fbff91,0 6px 16px -6px #1f26435c;
+}
+#wk:not(.is-mini) .wkl__glass, #wk:not(.is-mini) .wkl__fx {
+  left:var(--edge);
+  right:var(--edge);
+  top:var(--edge);
+  bottom:calc(var(--L) * .004);
+  border-radius:calc(var(--lip) - var(--edge)) calc(var(--lip) - var(--edge)) 3px 3px;
+}
+#wk:not(.is-mini) .wkl__glass {
+  background:linear-gradient(178deg,#121318 0%,#08090b 40%,#101115 92%,#030306 100%);
+}
+#wk:not(.is-mini) .wkl__fx {
+  background:linear-gradient(115deg,#e1e9ff13 0%,#ffffff04 28%,transparent 40% 77%,#dce4ff08);
+  box-shadow:inset 0 1px 1px #ffffff21,inset 0 0 0 .6px #111217b8;
+}
+#wk:not(.is-mini) .wkl__scr {
+  inset:calc(var(--L) * .016) calc(var(--L) * .015) calc(var(--L) * .036);
+  border-radius:calc(var(--L) * .018) calc(var(--L) * .018) 1px 1px;
+}
+#wk:not(.is-mini) .wkl__cam {
+  top:var(--edge);
+  width:calc(var(--L) * .093);
+  margin-left:calc(var(--L) * -.0465);
+  height:calc(var(--L) * .021);
+  background:#101115;
+  border-radius:0 0 calc(var(--L) * .007) calc(var(--L) * .007);
+}
+#wk:not(.is-mini) .wkl__deck {
+  background:linear-gradient(102deg,#d9e3ff0b,#fff0 22%,#0913260a 74%,#fffffe0e),
+    url("img/works-keyboard.svg") center/100% 100% no-repeat, #62666f;
+  border-radius:0 0 calc(var(--L)*.024) calc(var(--L)*.024);
+  box-shadow:inset 0 -2px 1px #f4f6ff6e,inset 1px 0 1px #dce5fc52,inset -1px 0 1px #0000003b;
+}
+#wk:not(.is-mini) .wkl__spill {
+  background:radial-gradient(76% 88% at 50% 0%,var(--sp),transparent 90%);
+}
+#wk:not(.is-mini) .wkl__fr {
+  background:linear-gradient(90deg,#18191e 0%,#767a84 1%,#3d4048 2.8%,#484c54 22%,#3b3e45 58%,#52565f 94%,#898e96 99%,#282a33 100%);
+  border-radius:1px 1px calc(var(--L)*.02) calc(var(--L)*.02);
+  box-shadow:inset 0 .65px .5px #fff9,inset 0 -1px 1px #11131c94,0 1.5px 2px #20243738;
+}
+#wk:not(.is-mini) .wkl__fr::before {
+  content:"";
+  position:absolute;
+  inset:0 41% 47%;
+  border-radius:0 0 12% 12% / 0 0 100% 100%;
+  background:linear-gradient(#12131a,#292c33 72%,#636872);
+  box-shadow:0 .7px .6px #d5dbe770;
+}
+#wk:not(.is-mini) :is(.wkl__sl,.wkl__sr) {
+  width:calc(var(--D) - var(--t) * .7);
+  border-bottom-right-radius:var(--t);
+  background:linear-gradient(#777b82,#373a41 35%,#24262b 91%,#101116);
+}
+#wk:not(.is-mini) .wkl__shd {
+  top:calc(100% - var(--L)*.008);
+  left:-12%; right:-12%;
+  height:calc(var(--L)*.27);
+  background:radial-gradient(48% 11% at 50% 47%,#14162e57,transparent),
+             radial-gradient(closest-side,#12163d45,#191b4517 62%,transparent);
+}
+#wk:not(.is-mini) .wks__it video { transition-duration:.32s }
+@media (max-width:1099px) and (min-width:900px) {
+  #wk:not(.is-mini) { --lower:100px; --L:min(53vw,calc(var(--well) * .736),640px) }
+}
+@media (max-width:899px) {
+  #wk:not(.is-mini) {
+    --upper:calc(142px + env(safe-area-inset-top));
+    --lower:calc(148px + env(safe-area-inset-bottom));
+    --well:calc(100svh - var(--upper) - var(--lower));
+    --L:min(84vw,calc(var(--well) * .759),510px);
+    --peek-w:min(calc(var(--peek-h) * 2.45),calc(var(--L) * .66));
+  }
+  #wk:not(.is-mini) .wk__fade { height:144px }
+}
+@media (max-width:899px) and (max-height:660px) {
+  #wk:not(.is-mini) {
+    --upper:calc(117px + env(safe-area-inset-top));
+    --lower:calc(129px + env(safe-area-inset-bottom));
+  }
+  #wk:not(.is-mini) .wk__fade { height:120px }
+}
+@media (max-height:530px) and (min-width:540px) {
+  #wk:not(.is-mini) { --upper:0px; --lower:76px; --well:calc(100svh - 76px); --L:min(39vw,calc(var(--well) * .82)) }
+}
+@media (max-height:450px) {
+  #wk:not(.is-mini) .wk__reel { visibility:hidden; opacity:0; pointer-events:none }
+  #wk:not(.is-mini) .wcard.is-neighbour .wcard__ph { pointer-events:none }
+  #wk:not(.is-mini) { --L:min(39vw,calc(var(--well) * 1.02)) }
+}
+
+@media (min-width:540px) and (max-width:660px) and (max-height:530px) {
+  #wk:not(.is-mini) { --L:min(33vw,calc(var(--well) * .85)) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #wk:not(.is-mini) .wk__reel { animation:wk-neighbours .34s var(--e-out) both }
+  #wk:not(.is-mini) .wkl__rig { transition:rotate .42s var(--e-out) }
+  #wk:not(.is-mini) .wkl__lid { transition:transform .42s var(--e-out) }
+}
+@keyframes wk-neighbours { from { opacity:0 } }
