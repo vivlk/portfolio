@@ -31,6 +31,16 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/onest-400.c8eed65a.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/onest-500.518f217e.woff2">
 <noscript><style>
+#hv-next{margin:0;min-height:0;border-radius:0;box-shadow:none}
+#hero-pin,#top{min-height:0}
+#hv-next .about,#talk,#numbers{position:relative;min-height:0}
+#works{margin-top:0;scroll-margin-top:0}
+#works .wk__paper,#wk,#wk-spacer,#works .fc-nav,.talk__spacer,.dock-wrap,[data-cookie-settings],.pp__st,.fly-layer{display:none!important}
+#featured .fgrid{scroll-behavior:auto}
+#postpay .pp__col{opacity:1}
+#hv-track .hv-slot{order:initial}
+.plain-work{display:block;width:fit-content;margin:30px auto 10px;padding:14px 22px;background:#141416;color:white;border-radius:28px;font-size:16px;text-decoration:none}
+
 #top,#hero-pin,#hv-fg,#hv-stage,#hv-stage .hv-stage__mask,#hv-stage-in,#hv-track,#hv-tail{position:relative;inset:auto;height:auto;transform:none}
 #hv-fg{display:flex;flex-direction:column;align-items:center;gap:26px;padding-bottom:32px}
 #hv-text{padding-top:0;gap:24px}
@@ -38,7 +48,7 @@
 #hv-track{width:100%;display:flex;overflow-x:auto;gap:12px;padding:12px 0;scroll-snap-type:x proximity}
 #hv-track .hv-slot{position:relative;inset:auto;--cw:clamp(170px,20vw,300px);width:var(--cw);height:auto;aspect-ratio:3/4;flex:none;scroll-snap-align:start}
 #hv-track .hv-card__in{background-position:center;background-size:cover}
-#hv-track img[data-src],#hv-dock,#hv-stage-in-d,#hv-cap,#hv-next,.ftr [data-brief-open],.js-service{display:none!important}.plain-service{display:inline!important}
+#hv-track img[data-src],#hv-dock,#hv-stage-in-d,#hv-cap,.ftr [data-brief-open],.js-service{display:none!important}.plain-service{display:inline!important}
 #hv-track .hv-slot:nth-child(3) .hv-card__in{background-image:url("img/hv/arca-c.c7dc24a4.webp")}#hv-track .hv-slot:nth-child(4) .hv-card__in{background-image:url("img/hv/apnea-c.2cb1c278.webp")}#hv-track .hv-slot:nth-child(5) .hv-card__in{background-image:url("img/hv/zaria-c.9cf9e4a7.webp")}#hv-track .hv-slot:nth-child(6) .hv-card__in{background-image:url("img/hv/kadr-c.ad16eb38.webp")}#hv-track .hv-slot:nth-child(7) .hv-card__in{background-image:url("img/hv/keld-c.79d8c782.webp")}#hv-track .hv-slot:nth-child(8) .hv-card__in{background-image:url("img/hv/charge-c.654b48f1.webp")}#hv-track .hv-slot:nth-child(9) .hv-card__in{background-image:url("img/hv/northwall-c.444d29ff.webp")}#hv-track .hv-slot:nth-child(10) .hv-card__in{background-image:url("img/hv/sylva-c.e0192d08.webp")}#hv-track .hv-slot:nth-child(11) .hv-card__in{background-image:url("img/hv/uniform-c.b5fe5da3.webp")}#hv-track .hv-slot:nth-child(12) .hv-card__in{background-image:url("img/hv/strata-c.362a50d8.webp")}#hv-track .hv-slot:nth-child(13) .hv-card__in{background-image:url("img/hv/skylingua-c.b9d8667b.webp")}</style></noscript>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="alternate" type="text/plain" title="Путеводитель по портфолио" href="https://vivlk.github.io/portfolio/llms.txt">
@@ -565,6 +575,7 @@
         <button type="button" class="rbtn" aria-controls="fgrid" aria-label="Следующий кейс"><svg class="i" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5"/></svg></button>
       </div>
     </div>
+  <noscript><a href="projects.html" class="plain-work">Смотреть все 14 кейсов</a></noscript>
   </section>
 </div>
 <div class="layer talk-layer">
@@ -947,10 +958,10 @@
           <div class="ftr__col">
             <h3>Услуги</h3>
             <ul>
-              <li><button class="js-service" type="button" data-brief="Лендинг">Лендинг</button><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%9B%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3">Лендинг</a></li>
-              <li><button class="js-service" type="button" data-brief="Интернет-магазин">Интернет-магазин</button><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD">Интернет-магазин</a></li>
-              <li><button class="js-service" type="button" data-brief="Корпоративный сайт">Корпоративный сайт</button><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82">Корпоративный сайт</a></li>
-              <li><button class="js-service" type="button" data-brief="Редизайн">Редизайн</button><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%A0%D0%B5%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD">Редизайн</a></li>
+              <li><button class="js-service" type="button" data-brief="Лендинг">Лендинг</button><noscript><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%9B%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3">Лендинг</a></noscript></li>
+              <li><button class="js-service" type="button" data-brief="Интернет-магазин">Интернет-магазин</button><noscript><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD">Интернет-магазин</a></noscript></li>
+              <li><button class="js-service" type="button" data-brief="Корпоративный сайт">Корпоративный сайт</button><noscript><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82">Корпоративный сайт</a></noscript></li>
+              <li><button class="js-service" type="button" data-brief="Редизайн">Редизайн</button><noscript><a class="plain-service" style="display:none" href="mailto:angeloffvlad@yandex.ru?subject=%D0%A0%D0%B5%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD">Редизайн</a></noscript></li>
             </ul>
           </div>
           <div class="ftr__col">
