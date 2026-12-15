@@ -62,7 +62,94 @@
   speed.classList.add('is-ready');
   if (!reduced.matches) render(0);
   onView(gauge, () => { if (!started) show('m', true); }, '0px 0px -8% 0px');
+
+  // The marker follows the drawn curve and stops under the existing August label.
   const graph = section.querySelector('.plot');
-  graph.classList.add('is-ready');
-  onView(graph, () => graph.classList.add('is-on'), '0px 0px -6% 0px');
+  const line = graph.querySelector('.plot__line');
+  const marker = graph.querySelector('.plot__dot');
+  if (!reduced.matches) {
+    graph.classList.add('is-ready');
+    onView(graph, () => {
+      const length = line.getTotalLength();
+      const bounds = line.ownerSVGElement.viewBox.baseVal;
+      const start = performance.now();
+      function trace(now) {
+        const t = reduced.matches ? 1 : Math.max(0, Math.min(1, (now - start) / 1350));
+        const point = line.getPointAtLength(length * (1 - (1 - t) ** 2));
+        const x = point.x / bounds.width;
+        graph.style.setProperty('--reveal', (x * 106 + 1) + '%');
+        if (point.x < 643) {
+          marker.style.left = x * 100 + '%';
+          marker.style.top = point.y / bounds.height * 100 + '%';
+        } else if (!graph.classList.contains('is-on')) {
+          marker.style.removeProperty('left');
+          marker.style.removeProperty('top');
+          graph.classList.add('is-on');
+        }
+        if (t < 1) requestAnimationFrame(trace);
+        else graph.classList.remove('is-tracing');
+      }
+      graph.classList.add('is-tracing');
+      requestAnimationFrame(trace);
+    }, '0px 0px -6% 0px');
+  }
+
+  // A pair always changes together. Wait for both images on slower connections.
+  const card = section.querySelector('.bc--screens');
+  const nav = card.querySelector('.devs__nav');
+  const preview = card.querySelector('.devs__pair');
+  const link = nav.querySelector('a');
+  const desktop = Array.from(preview.querySelectorAll('.dev--lap img'));
+  const mobile = preview.querySelectorAll('.dev--ph img');
+  const controls = nav.querySelectorAll('button');
+  let selected = 0;
+  let request = 0;
+
+  async function step(direction, remaining = desktop.length) {
+    const id = ++request;
+    selected = (selected + direction + desktop.length) % desktop.length;
+    const pair = [desktop[selected], mobile[selected]];
+    try {
+      await Promise.all(pair.map(image => {
+        image.loading = 'eager';
+        return image.decode?.();
+      }));
+    } catch {
+      if (id === request && remaining > 1) return step(direction, remaining - 1);
+      return;
+    }
+    if (id !== request) return;
+    const { project, name } = pair[0].dataset;
+    card.dataset.example = project;
+    preview.querySelectorAll('img').forEach(image => image.classList.toggle('is-shown', pair.includes(image)));
+    link.setAttribute('href', 'case-' + project + '.html');
+    link.querySelector('b').textContent = name;
+  }
+
+  controls.forEach((button, i) => {
+    button.hidden = false;
+    button.addEventListener('click', () => step(i ? 1 : -1));
+  });
+  nav.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+
+  // Preserve native vertical scrolling and pinch zoom on touch screens.
+  let drag = null;
+  preview.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = { x:event.clientX, y:event.clientY, id:event.pointerId };
+    preview.setPointerCapture(event.pointerId);
+  });
+  preview.addEventListener('pointerup', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    drag = null;
+    if (Math.abs(dx) > Math.max(32, Math.abs(dy) * 1.4)) step(dx < 0 ? 1 : -1);
+  });
+  preview.addEventListener('lostpointercapture', () => { drag = null; });
 })();
