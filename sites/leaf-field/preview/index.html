@@ -8,8 +8,8 @@
 <title>Leaf&amp;Field — Чайная коллекция и ферма под Петербургом</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/onest-cyrillic.14u7fdx.woff2">
 <link rel="preload" as="image" href="assets/hero-evening.1lf02ic.webp" fetchpriority="high">
-<link rel="stylesheet" href="layout.1bu7rbj.css">
-<script defer src="leaf.2igaup.js"></script>
+<link rel="stylesheet" href="layout.17ms7b2.css">
+<script defer src="leaf.taa746.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
@@ -174,7 +174,7 @@
  <div class="year-table" role="group" aria-label="Месяцы и сроки сбора"><div class="year-months"></div><div class="year-plants"></div></div>
  <div class="table-key"><span>Основной сбор</span><span>Поздний или повторный</span></div>
  <div class="year-foot"><a href="#approach">Собрать свой чай<svg style="transform:rotate(90deg)" aria-hidden="true"><use href="#arrow"/></svg></a>
-  <a href="https://vivlk.github.io/portfolio/sites/leaf-field/index.html#catalog" target="_blank" rel="noopener noreferrer">В каталог<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a href="#catalog">В каталог<svg aria-hidden="true"><use href="#arrow"/></svg></a>
  </div>
  </div>
 </dialog>
@@ -186,12 +186,72 @@
 <section id="advantages" class="details" aria-labelledby="detail-brand" tabindex="-1">
   <div class="leaf-stage"><div class="leaf-window"><div class="leaf-cut"><div id="detail-root"></div></div></div></div>
 </section>
+<section id="catalog" class="shelf" data-product="evening" tabindex="-1" aria-labelledby="shop-heading">
+ <div class="shop-stock" aria-hidden="true"><div class="shop-shadow"></div><div class="shop-tones"></div></div>
+ <div class="shop-page">
+  <header class="shop-cap">
+   <h2 id="shop-heading"><svg viewBox="0 0 46 36" aria-hidden="true"><use href="#mark"/></svg>Чайная коллекция</h2>
+   <div role="group" aria-label="Категории" class="shop-tabs">
+    <button data-range="all" aria-pressed="true">Все<sup>5</sup></button>
+    <button data-range="tea" aria-pressed="false">Чай<sup>4</sup></button>
+    <button data-range="set" aria-pressed="false">Наборы<sup>1</sup></button>
+    <i aria-hidden="true"></i>
+   </div>
+   <button data-catalog-cart aria-controls="cart" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#bag"/></svg>Корзина<b>0</b></button>
+  </header>
+  <div class="shop-gallery" role="group" aria-label="Выбор чая" aria-roledescription="Карусель">
+   <div class="shop-sweep">
+    <div class="shop-orbit" aria-hidden="true"></div>
+    <div class="shop-stage"></div>
+    <div class="shop-controls">
+     <button type="button" class="shop-arrow" data-catalog-prev aria-label="Предыдущий товар"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button type="button" class="shop-arrow" data-catalog-next aria-label="Следующий товар"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+   <div class="shop-legend">
+    <div class="shop-word" aria-live="polite" aria-atomic="true">
+     <h3 id="shop-name">Тёплый <em>вечер</em></h3>
+     <p class="shop-notes"><span>Мелисса, ромашка и лаванда</span><i></i><span>50 г</span>
+      <button data-info aria-label="Подробнее о чае" aria-controls="tea-sheet" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="7.9" r="1.1" fill="currentColor" stroke="none"/></svg></button>
+     </p>
+    </div>
+    <div class="shop-order">
+     <button data-catalog-buy><svg aria-hidden="true"><use href="#bag"/></svg><span>В корзину</span><i></i><strong>420 ₽</strong></button>
+     <div class="shop-stepper" hidden>
+      <button data-less aria-label="Убрать одну упаковку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button data-review aria-haspopup="dialog" aria-controls="cart"><span></span><i></i><strong></strong></button>
+      <button data-more aria-label="Добавить одну упаковку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="shop-bottom">
+   <a class="shop-mix" href="#approach"><svg viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21c3-4 9-5 15-12M6 17C3 9 9 6 15 5c4-.6 6-1.6 7.7-2.4-1.1 3-.1 10-3.5 14.3-2.1 2.7-6.3 4.2-10.9 2.3"/></svg>Собрать свой чай<svg class="shop-up" aria-hidden="true"><use href="#arrow"/></svg></a>
+   <button class="shop-shipping" aria-haspopup="dialog" aria-controls="shop-post"><svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m3.3 7 9.7-4.9L22.7 7v11.6l-9.7 5.2-9.7-5.2zM3.3 7l9.7 5.1L22.7 7M13 12.1v11.7M8.2 4.55l9.7 5.1v4.1"/></svg>Доставка<svg class="shop-up" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+  <span class="for-reader" role="status" id="shop-status"></span>
+ </div>
+ <dialog id="tea-sheet" class="shop-modal" aria-labelledby="sheet-name">
+  <header><span>О сборе</span><button class="shop-close" aria-label="Закрыть" autofocus></button></header>
+  <div class="sheet-hero" aria-hidden="true"></div>
+  <h3 id="sheet-name"></h3>
+  <p class="sheet-body"></p>
+  <dl><div><dt>Вес</dt><dd class="sheet-size"></dd></div><div><dt>Крепость</dt><dd class="sheet-strength"></dd></div></dl>
+  <button class="sheet-buy"></button>
+ </dialog>
+ <dialog id="shop-post" class="shop-modal" aria-labelledby="post-heading">
+  <header><span>Leaf&amp;Field</span><button class="shop-close" aria-label="Закрыть" autofocus></button></header>
+  <h3 id="post-heading">Доставка</h3>
+  <p>Отправляем заказы по всей России через СДЭК и Почту России.</p>
+  <dl><div><dt>Бесплатная доставка</dt><dd>от 1 500 ₽</dd></div><div><dt>Отправка</dt><dd>в день заказа</dd></div><div><dt>Часы работы</dt><dd>9:00–19:00</dd></div></dl>
+ </dialog>
+</section>
 </main>
 <dialog id="menu" aria-labelledby="menu-head">
  <header><h2 id="menu-head">Сборы</h2><button class="dismiss" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
  <nav aria-label="Коллекция чая" id="teas"></nav>
  <nav class="full" aria-label="На сайте Leaf&Field">
-  <a href="https://vivlk.github.io/portfolio/sites/leaf-field/index.html#catalog" target="_blank" rel="noopener noreferrer">Весь каталог<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="jumpCatalog" href="#catalog">Весь каталог<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   <a href="#why" class="jumpFarm">О ферме<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   <a class="jumpSeason" href="#season">Календарь сбора<svg aria-hidden="true"><use href="#arrow"/></svg></a>
   <a href="#approach">Собрать свой чай<svg aria-hidden="true"><use href="#arrow"/></svg></a>
