@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="shift-build" content="flow-1">
+<meta name="shift-build" content="imprint-1">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="media/silver.webp">
 <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="media/cobalt.webp">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="media/inter-tight.woff2">
@@ -1336,6 +1336,107 @@ dialog:has(.format-detail) .panel-top{margin-bottom:clamp(19px,3.4svh,48px);bord
 }
 @keyframes sheet-content{from{opacity:0;transform:translateY(7px)}}
 
+/* Colophon — a final pair of prints, set on the same axis as the flip. */
+.closing-invitation{display:grid;justify-items:start;gap:clamp(10px,1.7svh,32px)}
+.closing-note{font-size:clamp(15px,1.23vw,24px);font-weight:420;letter-spacing:-.014em;line-height:1.28;color:rgb(255 255 255 / .82);text-wrap:balance}
+.closing-line{align-items:flex-start}
+.closing-links{margin-top:calc(min(4.65vw,7.42svh)*.59 - 22px)}
+.closing-mark{top:50.1%}
+.closing-base{grid-template-columns:1fr auto;bottom:clamp(16px,3.8svh,80px);font-size:clamp(14px,1.09vw,22px)}
+.closing-base:before{content:'';position:absolute;inset:auto 0 calc(100% + clamp(6px,1.3svh,28px));height:1px;background:rgb(255 255 255 / .29)}
+.closing-base small{opacity:.81}
+.closing-proof{position:absolute;inset:81.25% var(--inset) auto;translate:0 -50%;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3.5vw,95px);font-size:var(--end-text);line-height:1.1;letter-spacing:-.015em}
+.print-pair{display:flex;align-items:center;text-align:left;gap:clamp(14px,1.39vw,32px);transition:transform .26s var(--curve)}
+.print-pair-art{position:relative;display:block;height:clamp(42px,min(4.25vw,6.6svh),106px);aspect-ratio:1.3}
+.print-pair-art img{position:absolute;inset:0 auto auto 7%;height:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid #ffffffcf;border-radius:2px;box-shadow:0 2px 6px #05133729;transform:rotate(-10deg);transition:transform .45s var(--curve)}
+.print-pair-art img+img{left:34%;transform:rotate(8deg)}
+.print-pair-info{display:grid;gap:.24em;white-space:nowrap;letter-spacing:-.015em}
+.pair-name{display:flex;align-items:center;gap:.36em;font:510 1.32em/1.04 Optics,Shift,sans-serif;letter-spacing:-.045em}
+.pair-name svg{width:.68em;height:.68em;fill:none;stroke:currentColor;stroke-width:1.65;transition:transform .33s var(--curve)}
+.pair-format{font-size:.91em;font-weight:433;opacity:.8}
+.pair-format span:before{content:"·";margin:0 .36em}
+.print-register{flex:1;display:flex;align-items:center;gap:1em;opacity:.67}
+.print-register i{width:.75em;height:.75em;background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat}
+.print-register b{position:relative;flex:1;overflow:hidden;height:1.18em;--ribs:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 8px);--major:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 40px);background:var(--ribs) left center/100% 38% no-repeat,var(--major) left center/100% 83% no-repeat;color:#ffffff91}
+.print-register b:after{content:'';position:absolute;inset:0 auto 0 0;width:28%;background:linear-gradient(90deg,transparent,#fff,transparent);mask-image:var(--ribs);transform:translateX(var(--beam,-104%));opacity:.95}
+.colophon .closing-flip{box-sizing:border-box;gap:.52em;font-weight:480;letter-spacing:-.015em;min-height:max(46px,3.03em);padding:0 1.2em;border-radius:99px;border:1px solid #ffffff85;transition:transform .24s var(--curve),background-color .25s,border-color .25s}
+.closing-flip span{min-width:3.88em;text-align:center}
+.turn-mark{width:1.44em;height:1.21em;stroke-width:1.65}
+.closing-flip[aria-pressed=true]{background:rgb(255 255 255/.14);border-color:#ffffffd9}
+.print-pair:active,.closing-flip:active{transform:scale(.965)}
+@media(hover:hover) and (pointer:fine){
+ .print-pair:hover .print-pair-art img{transform:translate(-5%,-4%) rotate(-15deg)}
+ .print-pair:hover .print-pair-art img+img{transform:translate(6%,-5%) rotate(12deg)}
+ .print-pair:hover .pair-name svg{transform:translate(9%,-9%)}
+ .closing-flip:hover{background:#ffffff18;border-color:#fff}
+}
+@media(min-aspect-ratio:1/1) and (max-height:740px){
+ .closing-line{top:4.7%}
+ .closing-base{bottom:2.35%}
+ .closing-mark{top:49%}
+ .closing-proof{top:79.4%}
+}
+@media(min-aspect-ratio:1/1) and (max-height:590px){
+ .closing-mark{top:47.9%;--logo-size:min(calc(100vw - 2 * var(--inset) - 13px),148svh)}
+ .closing-line{top:3.1%}
+ .closing-links{margin-top:0}
+ .closing-proof{top:77.6%}
+ .closing-base{bottom:1.4%}
+ .closing-base:before{bottom:100%}
+ .closing-invitation{gap:4px}
+ .closing-note{font-size:13px}
+ .print-pair-art{height:36px}
+ .colophon .closing-flip{min-height:42px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:450px){
+ .closing-note,.closing-base:before{display:none}
+ .closing-mark{top:43.9%;--logo-size:min(calc(100vw - 2 * var(--inset) - 13px),139svh)}
+ .closing-proof{top:74%}
+ .closing-base{bottom:max(0px,var(--chin));font-size:12px}
+ .colophon .closing-flip{border:0;padding:0;min-height:44px}
+ .print-pair-art{height:31px}
+ .pair-format span{display:none}
+}
+@media(max-aspect-ratio:9/10),(max-width:760px) and (orientation:portrait){
+ .closing-invitation{position:absolute;inset:max(5.35%,var(--crown)) 0 auto;gap:clamp(7px,1.15svh,16px)}
+ .closing-invitation .closing-brief{position:relative;top:auto}
+ .closing-note{font-size:clamp(14px,3.86vw,21px);line-height:1.26;max-width:18.5em}
+ .closing-links{bottom:max(12.1%,calc(var(--chin) + 52px));margin-top:0}
+ .closing-mark{top:45.6%;--logo-size:min(calc(100vw - 2 * var(--inset)),46svh)}
+ .closing-proof{top:74.3%;font-size:clamp(14px,3.8vw,22px);gap:10px}
+ .print-pair{gap:clamp(12px,3.3vw,20px)}
+ .print-pair-art{height:clamp(36px,5.75svh,66px)}
+ .pair-format span,.print-register{display:none}
+ .print-pair-info{gap:.23em}
+ .colophon .closing-flip{padding:0 1em;min-height:44px;gap:.42em}
+ .closing-base{bottom:max(3%,var(--chin));font-size:var(--end-text)}
+ .closing-base:before{bottom:calc(100% + 1.44svh)}
+}
+@media(orientation:portrait) and (max-height:745px){
+ .closing-mark{top:45%;--logo-size:min(calc(100vw - 2 * var(--inset)),43svh)}
+ .closing-invitation{top:max(3.2%,var(--crown));gap:5px}
+ .closing-proof{top:73.3%}
+ .closing-base{bottom:max(1.7%,var(--chin))}
+ .closing-base:before{bottom:calc(100% + .8svh)}
+ .closing-links{bottom:max(11.9%,calc(var(--chin) + 49px))}
+}
+@media(orientation:portrait) and (max-height:599px){
+ .closing-invitation{top:max(2.1%,var(--crown))}
+ .closing-invitation .closing-brief{font-size:5.8svh}
+ .closing-note{font-size:13px}
+ .closing-mark{top:44.2%;--logo-size:min(calc(100vw - 2 * var(--inset)),39.5svh)}
+ .closing-base{bottom:max(.8%,var(--chin))}
+ .closing-proof{top:71.9%}
+ .closing-links{bottom:max(10.3%,calc(var(--chin) + 48px))}
+ .closing-base:before{bottom:calc(100% + .6svh)}
+}
+@media(max-width:355px),(orientation:portrait) and (max-height:599px){
+ .print-pair-art{height:35px}
+ .colophon .closing-flip{padding:0 .85em;font-size:13px}
+ .pair-name{font-size:1.19em}
+ .pair-format{font-size:12.5px}
+}
+
 </style>
 </head>
 <body class="boot waiting">
@@ -1619,10 +1720,13 @@ dialog:has(.format-detail) .panel-top{margin-bottom:clamp(19px,3.4svh,48px);bord
 <div class="press-pass" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <footer class="colophon" id="colophon" aria-label="Shift studio" inert>
   <div class="closing-line">
+    <div class="closing-invitation">
     <button class="closing-brief" type="button" data-panel="project" aria-haspopup="dialog">
       <span>Start a <em>project</em></span>
       <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M5 37 37 5M6 5h31v31"/></svg>
     </button>
+      <p class="closing-note">Custom lenticular prints for artists, labels and brands.</p>
+    </div>
     <div role="navigation" aria-label="Explore Shift" class="closing-links">
       <button type="button" data-panel="work">Selected work</button>
       <button type="button" data-panel="process">Process</button>
@@ -1642,12 +1746,28 @@ dialog:has(.format-detail) .panel-top{margin-bottom:clamp(19px,3.4svh,48px);bord
       </svg>
     </span>
   </button>
-  <div class="closing-base">
-    <small>© Shift Studio 2026</small>
+  <div class="closing-proof">
+    <button class="print-pair" type="button" aria-haspopup="dialog" data-panel="edition">
+      <span class="print-pair-art" aria-hidden="true">
+        <img alt="" draggable="false" decoding="async">
+        <img alt="" draggable="false" decoding="async">
+      </span>
+      <span class="print-pair-info">
+        <span class="pair-name"><span>Iris</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3.3 3H13v9.7"/></svg></span>
+        <span class="pair-format"></span>
+      </span>
+    </button>
+    <div class="print-register" aria-hidden="true"><i></i><b></b><i></i></div>
     <button type="button" class="closing-flip" aria-pressed="false" aria-label="Flip logo">
-      <svg class="turn-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M12 3 4 6v14l8-3zM20 3l8 3v14l-8-3z"/><path d="M16 1v21" stroke-dasharray="2 3"/></svg>
+      <svg class="turn-mark" viewBox="0 0 28 24" aria-hidden="true">
+        <path d="M10.5 3.8 3 6.4v14l7.5-2.6zM17.5 3.8 25 6.4v14l-7.5-2.6z"/>
+        <path d="M14 1v22" stroke-dasharray="2.2 2.8"/>
+      </svg>
       <span>Flip logo</span>
     </button>
+  </div>
+  <div class="closing-base">
+    <small>© Shift Studio 2026</small>
     <button type="button" class="closing-top">Back to top<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button>
   </div>
 </footer>
@@ -3320,6 +3440,9 @@ function paintFormats(t,g){
 const ending=$('#colophon'), pressPass=$('.press-pass'), floods=$$('.press-pass i');
 const closingMark=$('.closing-mark'), closingType=$('.word-space'), finSpace=$('.fin-space');
 const closingBar=$('.closing-line'), closingBase=$('.closing-base'), swapMark=$('.closing-flip');
+const imprintRow=$('.closing-proof'),imprintButton=$('.print-pair');
+const imprintPhotos=$$('.print-pair-art img'),imprintName=$('.pair-name span'),imprintLabel=$('.pair-format');
+const shimmer=$('.print-register b');
 const spare=document.createElement('span');
 spare.className='closing-spare';spare.setAttribute('aria-hidden','true');
 products[4].space.prepend(spare);
@@ -3352,6 +3475,7 @@ function closingKeys(e){
   return e.key==='ArrowRight'||e.key==='ArrowLeft';
 }
 function finishLight(){
+  if(!mobile&&!reduce.matches)shimmer.style.setProperty('--beam',precision((inkSide*4.65-1.04)*100)+'%');
   for(const [i,f] of fins.entries()){
     const n=step(i*.074,.625+i*.074,inkSide);
     const glint=clamp(.19+.63*lightX+.134*(i-2.5)+Math.sin(n*Math.PI)*.33);
@@ -3416,6 +3540,13 @@ function paintClosing(u,w,h){
   }
   if(active!==markSource){
     markSource=active;
+    const picked=works[active],edition=editions[active];
+    imprintName.textContent=picked.title;
+    imprintButton.setAttribute('aria-label','View project, '+picked.title+', '+edition.label+', '+edition.size);
+    imprintLabel.textContent=edition.label;
+    const dimensions=document.createElement('span');
+    dimensions.textContent=edition.size;imprintLabel.append(dimensions);
+    imprintPhotos[0].src=picked.a.src;imprintPhotos[1].src=picked.b.src;
     for(const f of fins)f.img.src=works[active].b.src;
     closingMark.setAttribute('aria-label','Reveal '+works[active].title+' inside the Shift logo');
   }
@@ -3431,6 +3562,9 @@ function paintClosing(u,w,h){
   closingBar.style.transform=barIn===1?'':translate(0,-(1-barIn)*Math.min(36,h*.058),1);
   closingBase.style.opacity=precision(baseIn);
   closingBase.style.transform=baseIn===1?'':translate(0,(1-baseIn)*Math.min(31,h*.056),1);
+  const strip=step(.696,.941,u);
+  imprintRow.style.opacity=precision(strip);
+  imprintRow.style.transform=strip===1?'':translate(0,(1-strip)*Math.min(22,h*.04),1);
   // Reveal the letters from the moving edge of the mark, keeping the design gap.
   const leadX=Math.max(0,cx+targetW*.5-(s.x+s.w*.5));
   const leadY=Math.max(0,cy+targetH*.5-(s.y+s.h*.5));
